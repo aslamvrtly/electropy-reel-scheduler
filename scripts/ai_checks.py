@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prepare import resolve_visual  # noqa: E402
 from verify import screen_texts  # noqa: E402
 import electro as E  # noqa: E402
-from models import pick  # noqa: E402
+from models import candidates  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = {"type": "OBJECT", "properties": {
@@ -28,6 +28,23 @@ SCHEMA = {"type": "OBJECT", "properties": {
 
 
 def gemini(parts, model, key, temperature=0.0):
+    """model may be a list: each is tried in turn; a refused/unknown model (400/403/404) moves to the next."""
+    last = None
+    for m in (model if isinstance(model, list) else [model]):
+        try:
+            out = _gemini_one(parts, m, key, temperature)
+            print("Gemini review model used:", m)
+            return out
+        except _Refused as e:
+            print(f"model {m} refused: {e}"); last = e
+    raise RuntimeError(f"no Gemini model accepted the request: {last}")
+
+
+class _Refused(Exception):
+    pass
+
+
+def _gemini_one(parts, model, key, temperature):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
@@ -40,6 +57,8 @@ def gemini(parts, model, key, temperature=0.0):
             last = str(e); time.sleep(20); continue
         if r.status_code in (429, 500, 503):
             last = f"{r.status_code} {r.text[:200]}"; time.sleep(30 * (attempt + 1)); continue
+        if r.status_code in (400, 403, 404):
+            raise _Refused(f"{r.status_code} {r.text[:300]}")
         r.raise_for_status()
         txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
         return json.loads(txt)
@@ -142,7 +161,7 @@ def review(reel_dir):
     facts = "\n".join(f"[{f['id']}] {f['claim']} (sources: {', '.join(f['sources'])})" for f in reel["fact_sheet"])
     prompt = REVIEW_PROMPT.format(topic=reel["topic"], facts=facts, reel=summary(reel))
     try:
-        model = pick("review", cfg()["checks"].get("review_model"))
+        model = candidates("review", cfg()["checks"].get("review_model"))
         res = result(gemini([{"text": prompt}], model, os.environ["GEMINI_API_KEY"]))
     except Exception as e:
         res = {"ok": False, "verdict": "fail", "issues": [{"severity": "error", "where": "ai review", "problem": f"could not run: {e}"}]}
@@ -161,7 +180,7 @@ def audio(reel_dir, lang):
     parts = [{"text": AUDIO_PROMPT.format(language=language, script=script)},
              {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav).decode()}}]
     try:
-        model = pick("review", cfg()["checks"].get("review_model"))
+        model = candidates("review", cfg()["checks"].get("review_model"))
         res = result(gemini(parts, model, os.environ["GEMINI_API_KEY"]))
     except Exception as e:
         res = {"ok": False, "verdict": "fail", "issues": [{"severity": "error", "where": "audio check", "problem": f"could not run: {e}"}]}

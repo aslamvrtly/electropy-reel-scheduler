@@ -24,12 +24,12 @@
     }
   },
   "voice": {
-    "tts_model": "gemini-2.5-flash-preview-tts",
+    "tts_model": "",
     "speaker": "Sadaltager",
     "tags": "<short pause>, <medium pause>, <long pause>"
   },
   "checks": {
-    "review_model": "gemini-2.5-flash",
+    "review_model": "",
     "require_all_layers": true
   },
   "timezone_offset": "+05:30",

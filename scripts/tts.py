@@ -90,8 +90,15 @@ def main():
         n = sum(weight(l) for ls in scenes for l in ls)
         pcm = b"\x00\x00" * int(n * (0.062 if lang == "en" else 0.07) * RATE)
     else:
-        from models import pick
-        pcm = gemini_tts(text, c["voice"]["speaker"], pick("tts", c["voice"].get("tts_model")), os.environ["GEMINI_API_KEY"])
+        from models import candidates
+        pcm, last = None, None
+        for m in candidates("tts", c["voice"].get("tts_model")):
+            try:
+                pcm = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"]); print("TTS model used:", m); break
+            except requests.HTTPError as e:
+                last = f"{m}: {e} {e.response.text[:300] if e.response is not None else ''}"; print("TTS model refused:", last)
+        if pcm is None:
+            raise RuntimeError(f"no TTS model worked: {last}")
     raw = out / "voice_raw.wav"
     with wave.open(str(raw), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm)

@@ -32,6 +32,8 @@ def _version(name):
 
 def _rank(name, kind):
     n = name.lower()
+    if n.endswith("-latest"):            # Google's moving aliases: always current
+        return 10000 + (50 if ("flash" in n and "lite" not in n) else 20 if "pro" in n else 0)
     score = _version(n) * 100
     if kind == "tts":
         score += 20 if "flash" in n else 10 if "pro" in n else 0
@@ -40,6 +42,22 @@ def _rank(name, kind):
     score -= 8 if "preview" in n or "exp" in n else 0
     score -= 30 if re.search(r"-\d{2}-\d{2}$|-\d{4}$|-\d{3}$", n) else 0  # dated snapshots rank below the main alias
     return score
+
+
+def candidates(kind, preferred=None):
+    """All usable models for this job, best first (the caller tries them in order)."""
+    env = os.environ.get("GEMINI_TTS_MODEL" if kind == "tts" else "GEMINI_REVIEW_MODEL")
+    names = [m["name"].split("/", 1)[1] for m in available()]
+    if kind == "tts":
+        c = [n for n in names if "tts" in n.lower()]
+    else:
+        c = [n for n in names if n.lower().startswith("gemini") and "tts" not in n.lower()
+             and not any(x in n.lower() for x in SKIP) and "lite" not in n.lower()]
+    c = sorted(c, key=lambda n: _rank(n, kind), reverse=True)
+    for first in (preferred, env):
+        if first:
+            c = [first] + [n for n in c if n != first]
+    return c
 
 
 def pick(kind, preferred=None):
