@@ -142,8 +142,8 @@ function visComponent(v) {
   const b = part.big(c);
   const showSym = v.symbol !== false && part.sym;
   const wide = b.w > b.h * 1.4;
-  const boxH = showSym ? 560 : 780, boxW = wide ? 820 : 470;
-  const s = fitBig(b, boxW, wide ? 300 : boxH);
+  const boxH = showSym ? 560 : 780, boxW = part.fitW || (wide ? 820 : 470);
+  const s = fitBig(b, boxW, part.fitH || (wide ? 300 : boxH));
   const ox = (VW - b.w * s) / 2, oy = (boxH - b.h * s) / 2 + 10;
   const tf = ([x, y]) => [ox + x * s, oy + y * s];
   let out = `<svg width="${VW}" height="${VH}"><g class="a part" data-k="up" data-d="0" data-id="${c.id || 'c'}"><g transform="translate(${ox},${oy}) scale(${s})">${b.svg}</g></g>`;

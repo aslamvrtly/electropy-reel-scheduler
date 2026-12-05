@@ -1,0 +1,53 @@
+{
+  "reviewer": "independent-agent",
+  "verdict": "pass",
+  "issues": [
+    {
+      "where": "scene 6 (en line 0-2, ml line 0-2)",
+      "severity": "warning",
+      "problem": "\"These long lines on each side are the POWER RAILS\" / \"The red line is marked plus\": strictly, the rails are the long rows of holes; the red and blue lines are printed markings beside them. Slightly loose for a beginner but not false.",
+      "fix": "Optionally: \"These long rows of holes on each side are the POWER RAILS. The red line marks plus, the blue line marks minus.\" (and the same in Malayalam)."
+    },
+    {
+      "where": "scene 6",
+      "severity": "warning",
+      "problem": "No caveat that rails are separate on each side and that some (mostly full-size) boards split each rail in the middle (Adafruit, SparkFun, Wikipedia). The reel does not claim full-length rails and half-size 400-point boards normally have full-length rails (ProtoSupplies, Little Bird), so nothing is false.",
+      "fix": "Optional future line or caption note: top and bottom rails are not joined; on long boards check that a rail is not split in the middle."
+    },
+    {
+      "where": "fact sheet f4",
+      "severity": "warning",
+      "problem": "The PSU source supports that DIP chips straddle the divider, but does not literally say each pin gets its own strip; SparkFun 12002 supports straddling only. The 'each pin its own strip' part is confirmed by Wikipedia (Breadboard) and the SparkFun 'How to use a breadboard' anatomy page.",
+      "fix": "Add https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard (already in f7) to f4."
+    },
+    {
+      "where": "fact sheet URLs (f1, f5, f7, f8)",
+      "severity": "warning",
+      "problem": "Several source URLs are non-canonical: pololu.com:444 port, 'www.Wikipedia.com' / 'Www.Wikipedia.org' (redirect to en.wikipedia.org), '?gQT=1' tracking parameter, a .json product endpoint, and Pololu #351 is a discontinued product page. All resolved and supported the claims, but they are fragile.",
+      "fix": "Use canonical links: https://en.wikipedia.org/wiki/Breadboard, https://www.pololu.com/product/4000, https://www.pololu.com/file/0J1701/pololu-400pt-breadboard-dimensions.pdf, the plain Little Bird product page."
+    },
+    {
+      "where": "scene 2 ml line 2",
+      "severity": "warning",
+      "problem": "\"കുത്തിവെച്ചാൽ\" (literally 'inject/insert by pricking') reads slightly odd; spoken Kerala Malayalam would say \"കുത്തിയാൽ മതി\".",
+      "fix": "Optional: \"ഈ holes-ൽ കുത്തിയാൽ മതി, solder വേണ്ട.\""
+    }
+  ],
+  "checked_sources": [
+    "https://www.pololu.com/product/4000?gQT=1",
+    "https://www.pololu.com/product/351",
+    "https://littlebirdelectronics.com.au/products/400-point-breadboard.json",
+    "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+    "https://www.sparkfun.com/tutorials/261",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/setup-circuit/breadboard",
+    "https://sparkfun.com/products/12002",
+    "https://www.pololu.com:444/file/0J1701/pololu-400pt-breadboard-dimensions.pdf",
+    "https://protosupplies.com/product/solderless-breadboard-400-pro-series/",
+    "https://www.Wikipedia.com/wiki/Breadboard (redirects to en.wikipedia.org; content read via en.wikipedia-on-ipfs.org mirror)",
+    "https://thepihut.com/collections/tools-prototyping/products/raspberry-pi-breadboard-half-size",
+    "https://www.adafruit.com/products/64",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "glossary.json",
+    "template/components.js (breadboard drawing: 30 columns, 25 holes per rail x 4 = 100, 300 + 100 = 400)"
+  ]
+}

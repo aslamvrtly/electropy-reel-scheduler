@@ -1,0 +1,452 @@
+{
+ "date": "2026-12-05",
+ "sheet_row": 22,
+ "chapter": 21,
+ "topic": "What is a Breadboard?",
+ "publish_at": "2026-12-05T17:00:00+05:30",
+ "title": {
+  "en": "What is a Breadboard? | Electronics Chapter 21",
+  "ml": "Breadboard എന്താണ്? | Electronics Chapter 21"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A solderless breadboard is used for prototyping: you build temporary circuits by pushing component leads and wires into its holes, without soldering, and can take the circuit apart and reuse the board.",
+   "sources": [
+    "https://www.pololu.com/product/4000",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "The middle section of a breadboard is made of terminal strips of 5 holes that are connected together inside; each side of a row (either side of the centre gap) is disconnected from the other.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+    "https://www.sparkfun.com/tutorials/261"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Power rails are long rows of holes along the sides used to distribute power and ground; they are marked with a red line for + and a blue line for -. The markings are a reference and good practice.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+    "https://www.sparkfun.com/tutorials/261"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The centre gap (ravine) lets a dual in-line package IC (chip) sit across it, so the pins on each side go into separate strips and each pin gets its own strip.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "https://en.wikipedia.org/wiki/Breadboard",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/setup-circuit/breadboard"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Breadboard holes (tie points) are spaced 0.1 inch (2.54 mm) apart, the standard pitch used by IC pins and headers.",
+   "sources": [
+    "https://www.pololu.com/file/0J1701/pololu-400pt-breadboard-dimensions.pdf",
+    "https://protosupplies.com/product/solderless-breadboard-400-pro-series/",
+    "https://en.wikipedia.org/wiki/Breadboard"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "A half-size breadboard has 400 tie points: a 30 x 10 grid (300) plus power rails (100).",
+   "sources": [
+    "https://thepihut.com/collections/tools-prototyping/products/raspberry-pi-breadboard-half-size",
+    "https://www.adafruit.com/products/64"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "Inside a solderless breadboard, metal strips with spring clips under the holes connect the holes together.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "https://en.wikipedia.org/wiki/Breadboard"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "IC stands for Integrated Circuit, often called a chip.",
+   "sources": [
+    "glossary.json",
+    "https://en.wikipedia.org/wiki/Breadboard"
+   ]
+  }
+ ],
+ "terms": {
+  "IC": "Integrated Circuit"
+ },
+ "scenes": [
+  {
+   "heading": "Circuits **without solder**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb"
+    }
+   },
+   "en": [
+    "What if you could build a circuit",
+    "without any soldering,",
+    "and change it anytime?"
+   ],
+   "ml": [
+    "Soldering ഇല്ലാതെ ഒരു circuit",
+    "ഉണ്ടാക്കാൻ പറ്റിയാലോ,",
+    "എപ്പോൾ വേണമെങ്കിലും മാറ്റാനും?"
+   ]
+  },
+  {
+   "heading": "Meet the **breadboard**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb"
+    },
+    "labels": [
+     {
+      "anchor": "holes",
+      "text": "Push legs in here",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "This is a BREADBOARD.",
+    "You push part legs and wires",
+    "into these holes, no solder needed.",
+    "Pull them out, and reuse it."
+   ],
+   "ml": [
+    "ഇതാണ് ഒരു BREADBOARD.",
+    "Parts-ന്റെ legs-ഉം wires-ഉം",
+    "ഈ holes-ൽ കുത്തിയാൽ മതി, solder വേണ്ട.",
+    "ഊരിയെടുത്ത് വീണ്ടും ഉപയോഗിക്കാം."
+   ]
+  },
+  {
+   "heading": "Groups of **five**",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "highlight": [
+      {
+       "kind": "strip",
+       "col": 8,
+       "half": "top"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "strip_top",
+      "text": "5 holes, connected",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "In the middle, holes come in groups.",
+    "Each group of 5 holes",
+    "is connected inside.",
+    "Put legs in the same group,",
+    "and they are joined."
+   ],
+   "ml": [
+    "നടുവിൽ holes ചെറിയ groups ആയിട്ടാണ്.",
+    "ഓരോ group-ലെയും 5 holes",
+    "ഉള്ളിൽ connected ആണ്.",
+    "ഒരേ group-ൽ legs കുത്തിയാൽ,",
+    "അവ തമ്മിൽ join ആകും."
+   ]
+  },
+  {
+   "heading": "Mind the **gap**",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "highlight": [
+      {
+       "kind": "strip",
+       "col": 8,
+       "half": "top"
+      },
+      {
+       "kind": "strip",
+       "col": 8,
+       "half": "bottom"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "gap",
+      "text": "Centre gap",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "strip_bottom",
+      "text": "Not connected across",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "This gap down the middle",
+    "splits the board into two halves.",
+    "A group above the gap",
+    "and a group below it",
+    "are NOT connected."
+   ],
+   "ml": [
+    "നടുവിലെ ഈ gap",
+    "board-നെ രണ്ട് ഭാഗമാക്കുന്നു.",
+    "gap-ന് മുകളിലെ group-ഉം",
+    "താഴെയുള്ള group-ഉം",
+    "തമ്മിൽ connected അല്ല."
+   ]
+  },
+  {
+   "heading": "Made for **chips**",
+   "facts": [
+    "f4",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "chip": {
+      "col": 13,
+      "pins": 8
+     }
+    },
+    "labels": [
+     {
+      "anchor": "chip",
+      "text": "IC across the gap",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "That gap is made for chips.",
+    "An IC, a small chip, sits across it,",
+    "so every pin gets its own group."
+   ],
+   "ml": [
+    "ആ gap chips-ന് വേണ്ടിയാണ്.",
+    "ഒരു IC, അതായത് ഒരു ചെറിയ chip, gap-ന് കുറുകെ ഇരിക്കും,",
+    "അപ്പോൾ ഓരോ pin-നും സ്വന്തം group കിട്ടും."
+   ]
+  },
+  {
+   "heading": "The **power rails**",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "highlight": [
+      {
+       "kind": "rail",
+       "which": "top_plus"
+      },
+      {
+       "kind": "rail",
+       "which": "top_minus"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "top_plus",
+      "text": "+ rail (red line)",
+      "side": "top",
+      "at": 2
+     },
+     {
+      "anchor": "top_minus",
+      "text": "− rail (blue line)",
+      "side": "top",
+      "at": 3
+     }
+    ]
+   },
+   "en": [
+    "These long rows of holes on each side",
+    "are the POWER RAILS.",
+    "The red line marks plus,",
+    "and the blue line marks minus.",
+    "So many parts can share power."
+   ],
+   "ml": [
+    "ഓരോ side-ലുമുള്ള ഈ നീളൻ hole rows",
+    "ആണ് POWER RAILS.",
+    "Red line plus-നെ mark ചെയ്യുന്നു,",
+    "blue line minus-നെയും.",
+    "അപ്പോൾ പല parts-നും power share ചെയ്യാം."
+   ]
+  },
+  {
+   "heading": "Standard **spacing**",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb"
+    },
+    "labels": [
+     {
+      "anchor": "hole",
+      "text": "2.54 mm (0.1 inch) apart",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "bottom_plus",
+      "text": "Half size: 400 holes",
+      "side": "bottom",
+      "at": 3
+     }
+    ]
+   },
+   "en": [
+    "The holes are 2.54 mm apart,",
+    "that is 0.1 inch,",
+    "made to fit standard chip pins.",
+    "A half-size board has 400 holes."
+   ],
+   "ml": [
+    "Holes തമ്മിൽ 2.54 mm അകലം,",
+    "അതായത് 0.1 inch,",
+    "standard chip pins-ന് പാകത്തിന്.",
+    "ഒരു half-size board-ൽ 400 holes ഉണ്ട്."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Same group of 5 is **connected**. Across the gap is not."
+   },
+   "en": [
+    "So remember: same group of 5,",
+    "always CONNECTED.",
+    "Across the gap, not connected."
+   ],
+   "ml": [
+    "ഓർക്കുക: ഒരേ 5 hole group,",
+    "എപ്പോഴും CONNECTED.",
+    "gap-ന് അപ്പുറം, connected അല്ല."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f7"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "What's **inside** a breadboard",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: what's inside,",
+    "the metal clips that join the holes.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ: ഉള്ളിൽ എന്താണ്,",
+    "holes-നെ join ചെയ്യുന്ന metal clips.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "The basics",
+  "pre": "What is a",
+  "title": "Breadboard?",
+  "subtitle": "Build circuits without soldering",
+  "hero": [
+   {
+    "kind": "breadboard",
+    "id": "bb",
+    "chip": {
+     "col": 13,
+     "pins": 8
+    }
+   }
+  ]
+ },
+ "caption": {
+  "en": "What is a breadboard? 🔌\n\nBuild and change circuits without soldering. Each group of 5 holes is connected inside, the centre gap splits the board for chips, and the red and blue lines are the power rails.\n\nChapter 21 of learning electronics from zero. Save it for your first build ⚡",
+  "ml": "Breadboard എന്താണ്? 🔌\n\nSoldering ഇല്ലാതെ circuits ഉണ്ടാക്കാനും മാറ്റാനും. ഓരോ 5 hole group-ഉം ഉള്ളിൽ connected ആണ്, നടുവിലെ gap chips-ന് വേണ്ടിയാണ്, red-ഉം blue-ഉം lines ആണ് power rails.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 21. Save ചെയ്ത് വെക്കൂ ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#breadboard",
+   "#arduino",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#prototyping",
+   "#engineering",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#breadboard",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#engineering",
+   "#electropy"
+  ]
+ }
+}

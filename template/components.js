@@ -298,6 +298,74 @@
     }
   };
 
+
+  // ------------------------------------------------------------------ breadboard (half size, 30 columns, top view)
+  // c.cols (30), c.highlight: [{kind:'strip', col:8, half:'top'|'bottom'}, {kind:'rail', which:'top_plus'|'top_minus'|'bottom_plus'|'bottom_minus'}]
+  // c.chip: {col: 14, pins: 8, label: ''}  (a DIP chip straddling the centre gap)
+  P.breadboard = {
+    name: 'Breadboard', fitW: 900, fitH: 600,
+    geo(c) {
+      const n = c.cols || 30, p = 26, x0 = 66;
+      const X = i => x0 + i * p;
+      const R = { top_plus: 46, top_minus: 72, a: 128, b: 154, c: 180, d: 206, e: 232, f: 300, g: 326, h: 352, i: 378, j: 404, bottom_plus: 460, bottom_minus: 486 };
+      return { n, p, x0, X, R, w: X(n - 1) + 52, h: 530 };
+    },
+    big(c) {
+      const G = this.geo(c), { n, p, X, R } = G;
+      const hole = (x, y) => `<rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="11" rx="2.5" fill="#3b4048"/><rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="4" rx="2" fill="#23272d"/>`;
+      let s = `<rect x="0" y="0" width="${G.w}" height="${G.h}" rx="18" fill="#efece4"/>
+        <rect x="0" y="0" width="${G.w}" height="${G.h}" rx="18" fill="none" stroke="#cfcac0" stroke-width="3"/>
+        <rect x="8" y="${(R.e + R.f) / 2 - 15}" width="${G.w - 16}" height="30" rx="6" fill="#d6d1c6"/>
+        <rect x="8" y="${(R.e + R.f) / 2 - 3}" width="${G.w - 16}" height="6" rx="3" fill="#bfb9ad"/>`;
+      // rail stripes (+ red, - blue) and holes in groups of 5
+      [['top_plus', -15, '#d23b3b'], ['top_minus', 15, '#2f62c9'], ['bottom_plus', -15, '#d23b3b'], ['bottom_minus', 15, '#2f62c9']].forEach(([k, dy, col]) => {
+        s += `<rect x="${X(0) - 8}" y="${R[k] + dy - 2}" width="${X(n - 1) - X(0) + 16}" height="4" rx="2" fill="${col}"/>`;
+        const sign = k.endsWith('plus') ? '+' : '−';
+        s += `<text x="${X(0) - 34}" y="${R[k] + 9}" font-size="26" font-family="Nunito" font-weight="900" fill="${col}" text-anchor="middle">${sign}</text>`;
+        s += `<text x="${X(n - 1) + 30}" y="${R[k] + 9}" font-size="26" font-family="Nunito" font-weight="900" fill="${col}" text-anchor="middle">${sign}</text>`;
+        for (let i = 0; i < n; i++) if (i % 6 !== 5) s += hole(X(i) + p / 2, R[k]);
+      });
+      // terminal area
+      'abcdefghij'.split('').forEach(r => {
+        s += `<text x="${X(0) - 34}" y="${R[r] + 7}" font-size="18" font-family="Nunito" font-weight="800" fill="#8f897d" text-anchor="middle">${r}</text>`;
+        for (let i = 0; i < n; i++) s += hole(X(i), R[r]);
+      });
+      [1, 5, 10, 15, 20, 25, 30].filter(k => k <= n).forEach(k => {
+        s += `<text x="${X(k - 1)}" y="${R.a - 24}" font-size="17" font-family="Nunito" font-weight="800" fill="#8f897d" text-anchor="middle">${k}</text>`;
+        s += `<text x="${X(k - 1)}" y="${R.j + 36}" font-size="17" font-family="Nunito" font-weight="800" fill="#8f897d" text-anchor="middle">${k}</text>`;
+      });
+      // highlights: yellow outline + soft fill
+      (c.highlight || []).forEach(h => {
+        let x, y, w, hh;
+        if (h.kind === 'strip') { x = X(h.col - 1) - 15; w = 30; y = (h.half === 'bottom' ? R.f : R.a) - 15; hh = R.e - R.a + 30; }
+        else { x = X(0) - 6; w = X(n - 1) - X(0) + p / 2 + 18; y = R[h.which] - 14; hh = 28; }
+        s += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="12" fill="#FFD400" fill-opacity=".18" stroke="#FFD400" stroke-width="5"/>`;
+      });
+      // DIP chip across the gap
+      if (c.chip) {
+        const k = (c.chip.pins || 8) / 2, xa = X(c.chip.col - 1) - 16, xb = X(c.chip.col - 1 + k - 1) + 16;
+        for (let i = 0; i < k; i++) {
+          const x = X(c.chip.col - 1 + i);
+          s += `<rect x="${x - 5}" y="${R.e - 6}" width="10" height="22" rx="2" fill="#c3c8cf"/><rect x="${x - 5}" y="${R.f - 16}" width="10" height="22" rx="2" fill="#c3c8cf"/>`;
+        }
+        s += `<rect x="${xa}" y="${R.e + 12}" width="${xb - xa}" height="${R.f - R.e - 24}" rx="6" fill="#1b1d21"/>
+          <path d="M${xa},${(R.e + R.f) / 2 - 10} a10,10 0 0 1 0,20" fill="#3a3d42"/>
+          <circle cx="${xa + 22}" cy="${R.f - 26}" r="5" fill="#3a3d42"/>
+          ${c.chip.label ? `<text x="${(xa + xb) / 2 + 6}" y="${(R.e + R.f) / 2 + 7}" font-size="18" font-family="Nunito" font-weight="800" fill="#9aa0a8" text-anchor="middle">${esc(c.chip.label)}</text>` : ''}`;
+      }
+      const hl = c.highlight || [];
+      const sc = (hl.find(h => h.kind === 'strip') || { col: 8 }).col;
+      const anchors = {
+        strip_top: [X(sc - 1), R.a - 16], strip_bottom: [X(sc - 1), R.j + 16],
+        top_plus: [X(Math.floor(n * .45)) + p / 2, R.top_plus], top_minus: [X(Math.floor(n * .8)) + p / 2, R.top_minus],
+        bottom_plus: [X(Math.floor(n * .45)) + p / 2, R.bottom_plus], bottom_minus: [X(Math.floor(n * .8)) + p / 2, R.bottom_minus],
+        gap: [X(Math.floor(n * .75)), (R.e + R.f) / 2], hole: [X(3), R.c], holes: [X(3) + p / 2, R.c],
+        chip: c.chip ? [X(c.chip.col - 1 + (c.chip.pins || 8) / 4), (R.e + R.f) / 2] : [X(15), (R.e + R.f) / 2]
+      };
+      return { w: G.w, h: G.h, svg: s, anchors };
+    }
+  };
+
   window.EPY_PARTS = P;
   window.EPY_DEFS = DEFS;
   window.EPY_esc = esc;
