@@ -26,7 +26,9 @@ def director_notes():
 
 def gemini_tts(text, voice, model, key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    prompt = f"{director_notes()}\n\nTRANSCRIPT:\n{text}"
+    prompt = ("STYLE NOTES (for how to speak; never read these aloud):\n" + director_notes() +
+              "\n\nNow speak ONLY the transcript below, word for word, starting with its first word. "
+              "Do not say anything from the style notes.\n\nTRANSCRIPT:\n" + text)
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
@@ -91,14 +93,26 @@ def main():
         pcm = b"\x00\x00" * int(n * (0.062 if lang == "en" else 0.07) * RATE)
     else:
         from models import candidates
+        # expected speech length from the script; a take far longer (instructions read aloud, repeats)
+        # or far shorter (lines skipped) is re-recorded
+        n = sum(weight(l) for ls in scenes for l in ls)
+        expect = n * (0.062 if lang == "en" else 0.07)
         pcm, last = None, None
         for m in candidates("tts", c["voice"].get("tts_model")):
             try:
-                pcm = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"]); print("TTS model used:", m); break
+                for take in range(3):
+                    got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"])
+                    secs = len(got) / 2 / RATE
+                    print(f"TTS model {m}, take {take + 1}: {secs:.1f}s (script suggests about {expect:.0f}s)")
+                    if 0.55 * expect <= secs <= 1.45 * expect:
+                        pcm = got; break
+                    last = f"take {take + 1} was {secs:.0f}s for a script of about {expect:.0f}s"
+                if pcm is not None:
+                    break
             except requests.HTTPError as e:
                 last = f"{m}: {e} {e.response.text[:300] if e.response is not None else ''}"; print("TTS model refused:", last)
         if pcm is None:
-            raise RuntimeError(f"no TTS model worked: {last}")
+            raise RuntimeError(f"no usable voice take: {last}")
     raw = out / "voice_raw.wav"
     with wave.open(str(raw), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm)
