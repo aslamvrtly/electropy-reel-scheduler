@@ -11,8 +11,8 @@ from this repo. **Accuracy beats everything: if unsure about a fact, leave it ou
 
 ## Daily steps (scheduled task)
 1. `git pull`. Read `schedule.json` (synced from the Google Sheet each morning).
-   Target = the row whose `date` is **tomorrow** (IST) with `status` empty or "Pending" and no folder in `reels/`
-   for that date. If none, stop and report "nothing to build". If `schedule.json` is missing, stop and report it.
+   Target = the row whose `date` is **today** (IST) with `status` empty or "Pending" and no folder in `reels/`
+   for that date. It posts this evening at the row's post time, so work steadily but without delay. If none, stop and report "nothing to build". If `schedule.json` is missing, stop and report it.
    `chapter` = the row's `chapter`. Next episode = the next row's topic.
 2. **Research first (Layer 1).** Search the web for the topic. Build the `fact_sheet`: one entry per claim,
    number, abbreviation, formula and safety point you will use, each with source links. Prefer manufacturer
@@ -53,7 +53,7 @@ run automatically in the Action.
 ```jsonc
 {
   "date": "2026-12-06", "sheet_row": 2, "chapter": 1, "topic": "<sheet topic>",
-  "publish_at": "2026-12-06T19:00:00+05:30",             // row date + post_time, IST
+  "publish_at": "2026-12-06T17:00:00+05:30",             // row date + post_time from the sheet, IST
   "title": {"en": "...", "ml": "..."},                    // YouTube titles
   "fact_sheet": [{"id": "f1", "claim": "...", "sources": ["https://...", "https://..."]}],
   "terms": {"LED": "Light Emitting Diode"},              // abbreviations used and what they stand for

@@ -5,9 +5,9 @@ posted to Instagram, YouTube and Facebook through your own portal. Free to run: 
 plan), GitHub Actions (free minutes), Gemini free tier (voice + checks), Apps Script (sheet).
 
 ```
-05:10 IST  GitHub Action      Google Sheet -> schedule.json
-~06:40 IST Claude (scheduled) research -> fact sheet -> EN + ML script -> animation data -> code checks
-                              -> independent reviewer -> push reels/<tomorrow>-<slug>/
+04:30 IST  GitHub Action      Google Sheet -> schedule.json
+~05:52 IST Claude (scheduled) research -> fact sheet -> EN + ML script -> animation data -> code checks
+                              -> independent reviewer -> push reels/<today>-<slug>/ (posts this evening)
 on push    GitHub Action      code checks -> Gemini review -> Gemini voice (EN, ML, Sadaltager)
                               -> Gemini listens to each voice -> render 2 videos + thumbnails
                               -> portal (only if every layer passed) -> Sheet Status = "Uploaded" / "Held: why"

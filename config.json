@@ -33,7 +33,7 @@
     "require_all_layers": true
   },
   "timezone_offset": "+05:30",
-  "default_post_time": "19:00",
+  "default_post_time": "17:00",
   "build_days_ahead": 1,
   "portal": {
     "url": "https://studio.youknowwhy.co/api/v1/posts"

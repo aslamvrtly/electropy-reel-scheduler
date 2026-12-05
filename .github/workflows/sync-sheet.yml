@@ -2,7 +2,7 @@ name: Sync topics from Google Sheet
 
 on:
   schedule:
-    - cron: "40 23 * * *"   # 05:10 IST, before Claude's daily run
+    - cron: "0 23 * * *"    # 04:30 IST, well before Claude's daily run (~05:52 IST); GitHub cron can start late
   workflow_dispatch:
 
 permissions:

@@ -25,13 +25,15 @@ def norm_date(s):
 
 
 def norm_time(s, default="19:00"):
-    s = str(s or "").strip().upper()
+    s = re.sub(r"\b(IST|HRS?|HOURS?)\b", "", str(s or "").upper()).replace(".", ":").strip()
+    s = re.sub(r"\s+", " ", s)
     if not s:
         return default
-    m = re.match(r"^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(AM|PM)?$", s)
+    m = re.match(r"^(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(AM|PM|A M|P M)?$", s)
     if not m:
         return default
     h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3)
+    ap = (ap or "").replace(" ", "") or None
     if ap == "PM" and h < 12:
         h += 12
     if ap == "AM" and h == 12:
@@ -66,6 +68,10 @@ def pull():
                      "status": str(r.get("status", "")).strip()})
     for i, r in enumerate(rows):
         r["chapter"] = i + 1
+    if j.get("headers"):
+        print("sheet headers:", j["headers"])
+    if rows and all(not str(r.get("post_time", "")).strip() for r in j["rows"] if str(r.get("topic", "")).strip()):
+        print("::warning::no post time found in the sheet; using default", cfg["default_post_time"])
     new = {"rows": rows}
     p = ROOT / "schedule.json"
     old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}

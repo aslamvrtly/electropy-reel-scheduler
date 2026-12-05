@@ -15,13 +15,13 @@ function sheet_() {
 }
 function cols_(sh) {
   var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  var map = {};
+  var map = { headers: head };
   head.forEach(function (h, i) {
     var k = String(h).toLowerCase().replace(/[^a-z]/g, '');
-    if (k === 'date' || k === 'day') map.date = i;
-    else if (k === 'topic' || k === 'title') map.topic = i;
-    else if (k === 'posttime' || k === 'time') map.post_time = i;
-    else if (k === 'status') map.status = i;
+    if (map.status === undefined && k.indexOf('status') >= 0) map.status = i;
+    else if (map.post_time === undefined && k.indexOf('time') >= 0) map.post_time = i;      // "Post Time", "Posting time (IST)"
+    else if (map.date === undefined && (k.indexOf('date') >= 0 || k === 'day')) map.date = i;
+    else if (map.topic === undefined && (k.indexOf('topic') >= 0 || k.indexOf('title') >= 0)) map.topic = i;
   });
   return map;
 }
@@ -33,7 +33,7 @@ function ok_(e, body) {
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function fmt_(v, kind) {
   if (v instanceof Date) {
-    var tz = Session.getScriptTimeZone();
+    var tz = SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone();
     return Utilities.formatDate(v, tz, kind === 'time' ? 'HH:mm' : 'yyyy-MM-dd');
   }
   return String(v);
@@ -42,13 +42,13 @@ function doGet(e) {
   if (!ok_(e)) return out_({ ok: false, error: 'bad token' });
   var sh = sheet_(), c = cols_(sh), n = sh.getLastRow();
   if (c.date === undefined || c.topic === undefined || c.status === undefined)
-    return out_({ ok: false, error: 'need Date, Topic and Status headers', found: c });
+    return out_({ ok: false, error: 'need Date, Topic and Status headers', headers: c.headers });
   var vals = n > 1 ? sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues() : [];
   var rows = vals.map(function (r, i) {
     return { row: i + 2, date: fmt_(r[c.date], 'date'), topic: String(r[c.topic]),
              post_time: c.post_time === undefined ? '' : fmt_(r[c.post_time], 'time'), status: String(r[c.status]) };
   });
-  return out_({ ok: true, rows: rows });
+  return out_({ ok: true, headers: c.headers, rows: rows });
 }
 function doPost(e) {
   var body = JSON.parse(e.postData.contents);
