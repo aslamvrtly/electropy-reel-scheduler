@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-05T06:40:50+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": true,
+  "audio_check_ml": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "ml audio: 00:43: \"plus-നെ\" was misread as \"പ്രസിനെ\" (press-ine / prasine) instead of \"പ്ലസിനെ\" (plus-ine)."
+ ]
+}
