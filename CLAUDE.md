@@ -11,8 +11,8 @@ from this repo. **Accuracy beats everything: if unsure about a fact, leave it ou
 
 ## Daily steps (scheduled task)
 1. `git pull`. Read `schedule.json` (synced from the Google Sheet each morning).
-   Target = the row whose `date` is **tomorrow** (IST) with empty `status` and no folder in `reels/` for that
-   date. If none, stop and report "nothing to build". If `schedule.json` is missing, stop and report it.
+   Target = the row whose `date` is **tomorrow** (IST) with `status` empty or "Pending" and no folder in `reels/`
+   for that date. If none, stop and report "nothing to build". If `schedule.json` is missing, stop and report it.
    `chapter` = the row's `chapter`. Next episode = the next row's topic.
 2. **Research first (Layer 1).** Search the web for the topic. Build the `fact_sheet`: one entry per claim,
    number, abbreviation, formula and safety point you will use, each with source links. Prefer manufacturer

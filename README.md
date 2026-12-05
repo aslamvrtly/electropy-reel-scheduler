@@ -33,6 +33,7 @@ overridden; code checks never can): Actions -> "Check, build and post reels" -> 
 1. **Google Sheet**: headers in row 1: `Date | Topic | Post Time | Status`. Extensions -> Apps Script -> paste
    `apps-script/Code.gs` -> Save. Project Settings -> Script properties -> `TOKEN` = a long random password.
    Deploy -> New deployment -> Web app -> Execute as **Me**, access **Anyone** -> copy the URL.
+   Status: leave it empty or "Pending" for reels still to make; the automation writes Uploaded / Held / Failed.
 2. **GitHub secrets** (repo Settings -> Secrets and variables -> Actions):
    `GEMINI_API_KEY`, `SHEET_WEBAPP_URL`, `SHEET_TOKEN`, `YKW_API_TOKEN` (make it in your studio: API page).
    Optional variables: `GEMINI_TTS_MODEL`, `GEMINI_REVIEW_MODEL` (to switch models without code changes).
