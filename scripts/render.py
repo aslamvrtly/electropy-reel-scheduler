@@ -48,7 +48,7 @@ def render_cover(p, reel_dir, reel, path):
     page.evaluate("document.fonts.ready"); page.wait_for_timeout(400)
     if errors:
         raise RuntimeError("thumbnail template error: " + "; ".join(errors))
-    page.screenshot(path=str(path), type="jpeg" if str(path).endswith(".jpg") else "png", **({"quality": 93} if str(path).endswith(".jpg") else {}))
+    page.screenshot(path=str(path), type="jpeg" if str(path).endswith(".jpg") else "png", **({"quality": 88} if str(path).endswith(".jpg") else {}))
     browser.close()
 
 
