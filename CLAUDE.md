@@ -67,7 +67,8 @@ run automatically in the Action.
   }],
   "thumbnail": {"tag": "The basics", "pre": "What is a", "title": "Relay?",       // owner's cover template:
                 "subtitle": "The technology behind everyday life",                 // logo, "Electronics | <chapter>",
-                "hero": [{...component...}]},                                      // yellow title, hero part(s), "Save for later"
+                "hero": [{...main part...}, {...optional smaller part...}]},       // first = big sharp hero (set "on": true to light an LED/bulb),
+                                                                                   // second = smaller supporting part; bench props are added automatically
                                                                                    // optional "image": "cover.jpg" (photo in the reel folder) instead of hero
   "caption": {"en": "...", "ml": "..."},                 // simple paragraph, a few emoji, no hashtags
   "hashtags": {"en": ["#electronics", "..."], "ml": ["#electronicsmalayalam", "..."]}

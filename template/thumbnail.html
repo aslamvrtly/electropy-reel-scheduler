@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <style>
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:italic;src:url(fonts/barlow-condensed-latin-700-italic.woff2)}
 @font-face{font-family:Montserrat;font-weight:500;font-style:italic;src:url(fonts/montserrat-latin-500-italic.woff2)}
 @font-face{font-family:Montserrat;font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2)}
 @font-face{font-family:Montserrat;font-weight:600;font-style:italic;src:url(fonts/montserrat-latin-600-italic.woff2)}
@@ -28,13 +32,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#06090e;font-fam
 #title{position:absolute;top:462px;left:30px;right:30px;text-align:center;font-weight:900;font-style:italic;color:#FFD400;line-height:1;letter-spacing:-.025em;text-shadow:0 6px 24px rgba(0,0,0,.55)}
 #sub{position:absolute;left:40px;right:40px;text-align:center;font-weight:500;font-style:italic;font-size:38px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 #bar{position:absolute;left:50%;width:134px;height:10px;margin-left:-67px;background:#FFD400;border-radius:5px}
-#hero{position:absolute;left:0;right:0;top:760px;height:960px}
+#hero{position:absolute;left:0;right:0;top:760px;height:960px;overflow:hidden}
 #hero svg{position:absolute;inset:0;overflow:visible}
-#save{position:absolute;right:66px;bottom:112px;display:flex;align-items:center;gap:26px;font-weight:500;font-size:37px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#save{position:absolute;z-index:3;right:66px;bottom:112px;display:flex;align-items:center;gap:26px;font-weight:500;font-size:37px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 </style></head>
 <body>
 <div id="bg"></div><div id="photo"></div><div id="shade"></div>
-<div id="hero"></div>
+<div id="hero"></div><div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(5,7,10,0),rgba(5,7,10,.85));z-index:2"></div>
 <img id="logo" src="logo.png">
 <div id="series"><span>Electronics</span><span class="sep"></span><span class="n" id="num"></span></div>
 <div id="tag"></div><div id="pre"></div><div id="title"></div><div id="sub"></div><div id="bar"></div>
@@ -52,7 +56,7 @@ $('#pre').textContent = (T.pre || '').toUpperCase();
 const title = (T.title || '').toUpperCase();
 // fit the big yellow title on one or two lines
 const ctx = document.createElement('canvas').getContext('2d');
-let fs = 150; const maxW = 900;
+let fs = 150; const maxW = 840;
 const fits = s => { ctx.font = `italic 900 ${s}px Montserrat`; return title.split('\n').every(l => ctx.measureText(l).width <= maxW); };
 while (fs > 90 && !fits(fs)) fs -= 4;
 let lines = 1;
@@ -77,18 +81,43 @@ const heroTop = titleBottom + (T.subtitle ? 140 : 80);
 
 if (T.image) {           // a real photo: full-bleed behind everything, darkened at the top for the text
   const p = $('#photo'); p.style.display = 'block'; p.style.backgroundImage = `url("${T.image}")`;
-} else {                 // drawn hero: the chapter's main part, big, with a soft glow and floor reflection
+} else {                 // drawn hero: one big sharp main part, blurred bench props behind it, warm light
   const items = Array.isArray(T.hero) ? T.hero : (T.hero ? [T.hero] : []);
-  const H = 1720 - heroTop, W = 1080; let svg = `<svg width="${W}" height="${H}">`;
-  svg += `<ellipse cx="${W / 2}" cy="${H * .52}" rx="420" ry="360" fill="rgba(90,120,170,.18)" style="filter:blur(40px)"/>`;
-  const n = items.length;
-  items.forEach((c, i) => {
-    const b = P[c.kind].big(c); const slotW = (W - 120) / n;
-    const s = Math.min((slotW - 40) / b.w, (H - 140) / b.h, 1.9);
-    const x = 60 + slotW * i + (slotW - b.w * s) / 2, y = (H - 60 - b.h * s) / 2 + 10;
-    svg += `<ellipse cx="${x + b.w * s / 2}" cy="${y + b.h * s + 24}" rx="${b.w * s * .45}" ry="22" fill="rgba(0,0,0,.55)" style="filter:blur(10px)"/>`;
-    svg += `<g transform="translate(${x},${y}) scale(${s})" style="filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))">${b.svg}</g>`;
-  });
+  const W = 1080, H = 1920 - heroTop;
+  const kinds = new Set(items.map(c => c.kind));
+  const big = (c, maxW, maxH, cap) => { const b = P[c.kind].big(c); const sc = Math.min(maxW / b.w, maxH / b.h, cap); return { b, sc, w: b.w * sc, h: b.h * sc }; };
+  let svg = `<svg width="${W}" height="${H}"><defs>
+    <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1118" stop-opacity="0"/><stop offset=".25" stop-color="#0e131b"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+    <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".22"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rim" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#7fa6e0" stop-opacity=".34"/><stop offset="1" stop-color="#7fa6e0" stop-opacity="0"/></radialGradient>
+    <filter id="dof" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="dof2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>`;
+  const floorY = H * 0.80;
+  svg += `<rect x="0" y="${floorY - 140}" width="${W}" height="${H - floorY + 140}" fill="url(#tbl)"/>`;
+  svg += `<ellipse cx="${W / 2}" cy="${floorY + 10}" rx="520" ry="110" fill="url(#pool)"/>`;
+  if (!kinds.has('multimeter')) { const m = big({ kind: 'multimeter', mode: 'V', reading: '5.02' }, 420, 720, 1);
+    svg += `<g opacity=".55" filter="url(#dof)" transform="translate(${W - m.w * .55},${floorY - m.h * .92}) rotate(-8) scale(${m.sc})">${m.b.svg}</g>`; }
+  if (!kinds.has('led')) { const l = big({ kind: 'led', color: 'yellow', _on: true }, 120, 220, 1);
+    svg += `<g opacity=".85" filter="url(#dof2)" transform="translate(${W * .7},${floorY - l.h + 30}) scale(${l.sc})">${l.b.svg}</g>`; }
+  else { const r = big({ kind: 'resistor', _bands: ['brown', 'black', 'red', 'gold'] }, 300, 120, 1);
+    svg += `<g opacity=".5" filter="url(#dof)" transform="translate(40,${floorY - 60}) rotate(-14) scale(${r.sc})">${r.b.svg}</g>`; }
+  if (items.length) {
+    const main = items[0], mb = P[main.kind].big(main), wide = mb.w > mb.h * 1.4;
+    const m = big(main, wide ? 820 : 560, wide ? 340 : (floorY - 40), wide ? 1.7 : 1.6);
+    const cx = items.length > 1 ? W * 0.42 : W / 2;
+    const x = cx - m.w / 2, y = floorY - m.h - (wide ? 120 : 10);
+    svg += `<ellipse cx="${cx}" cy="${y + m.h * .45}" rx="${Math.max(m.w, 300) * .75}" ry="${m.h * .6 + 80}" fill="url(#rim)"/>`;
+    svg += `<ellipse cx="${cx}" cy="${floorY + 8}" rx="${Math.min(m.w * .5, 330)}" ry="26" fill="#000" opacity=".7" style="filter:blur(12px)"/>`;
+    svg += `<g transform="translate(${x},${y}) rotate(${wide ? -10 : 0} ${m.w / 2} ${m.h / 2}) scale(${m.sc})" style="filter:drop-shadow(0 30px 40px rgba(0,0,0,.65)) drop-shadow(0 0 2px rgba(255,255,255,.15))">${m.b.svg}</g>`;
+    items.slice(1, 3).forEach((c, i) => {
+      const cb = P[c.kind].big(c), sw = cb.w > cb.h * 1.4;
+      const sp = big(c, sw ? 420 : 240, sw ? 150 : 430, 1.2);
+      const sx = W * (0.74 - i * 0.1) - sp.w / 2, sy = floorY - sp.h + (sw ? -30 : 40);
+      svg += `<ellipse cx="${sx + sp.w / 2}" cy="${floorY + 40}" rx="${sp.w * .45}" ry="16" fill="#000" opacity=".6" style="filter:blur(10px)"/>`;
+      svg += `<g transform="translate(${sx},${sy}) rotate(${sw ? -16 : 0} ${sp.w / 2} ${sp.h / 2}) scale(${sp.sc})" style="filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))">${sp.b.svg}</g>`;
+    });
+  }
   $('#hero').style.top = heroTop + 'px'; $('#hero').style.height = H + 'px';
   $('#hero').innerHTML = svg + '</svg>';
 }

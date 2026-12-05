@@ -476,15 +476,15 @@
   "subtitle": "And the tiny part that saves them",
   "hero": [
    {
-    "kind": "resistor",
-    "id": "r1",
-    "ohms": 390
-   },
-   {
     "kind": "led",
     "id": "d1",
     "color": "red",
     "on": true
+   },
+   {
+    "kind": "resistor",
+    "id": "r1",
+    "ohms": 390
    }
   ]
  },
