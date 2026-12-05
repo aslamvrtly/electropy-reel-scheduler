@@ -1,0 +1,12 @@
+{
+ "ok": false,
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "ai review",
+   "problem": "could not run: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+  }
+ ],
+ "model": "gemini-2.5-flash"
+}
