@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-05T06:38:49+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "ai review: could not run: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+ ]
+}
