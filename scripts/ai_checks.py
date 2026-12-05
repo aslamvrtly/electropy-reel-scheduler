@@ -58,7 +58,10 @@ def _gemini_one(parts, model, key, temperature):
         if r.status_code == 429 and ("quota" in r.text.lower() or attempt >= 1):
             raise _Refused(f"429 quota used up for {model}")          # daily free quota: try the next model
         if r.status_code in (429, 500, 503):
-            last = f"{r.status_code} {r.text[:200]}"; time.sleep(30 * (attempt + 1)); continue
+            last = f"{r.status_code} {r.text[:200]}"
+            if attempt >= 2:
+                raise _Refused(f"{model} busy: {last}")              # overloaded: try the next model
+            time.sleep(20 * (attempt + 1)); continue
         if r.status_code in (400, 403, 404):
             raise _Refused(f"{r.status_code} {r.text[:300]}")
         r.raise_for_status()
@@ -173,6 +176,13 @@ def review(reel_dir):
     return res
 
 
+def _twice(fn):
+    res = fn()
+    if not res["ok"] and any("could not run" in i.get("problem", "") for i in res.get("issues", [])):
+        print("check could not run; trying again in 90 s"); time.sleep(90); res = fn()
+    return res
+
+
 def audio(reel_dir, lang):
     reel = json.loads((Path(reel_dir) / "reel.json").read_text(encoding="utf-8"))
     script = "\n".join(f"{i + 1}.{j + 1} {l}" for i, s in enumerate(reel["scenes"]) for j, l in enumerate(s[lang]))
@@ -194,5 +204,5 @@ def audio(reel_dir, lang):
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    r = review(sys.argv[2]) if cmd == "review" else audio(sys.argv[2], sys.argv[3])
+    r = _twice(lambda: review(sys.argv[2])) if cmd == "review" else _twice(lambda: audio(sys.argv[2], sys.argv[3]))
     sys.exit(0 if r["ok"] else 1)
