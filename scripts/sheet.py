@@ -75,12 +75,9 @@ def pull():
     new = {"rows": rows}
     p = ROOT / "schedule.json"
     old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    if old.get("rows") != rows:
-        new["synced_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        p.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"schedule.json updated: {len(rows)} rows")
-    else:
-        print("schedule unchanged")
+    new["synced_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")  # every sync, so freshness is visible
+    p.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"schedule.json: {len(rows)} rows" + ("" if old.get("rows") != rows else " (unchanged)"))
 
 
 def set_status(row, text):
