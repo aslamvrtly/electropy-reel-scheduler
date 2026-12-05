@@ -1,0 +1,31 @@
+{"reviewer":"independent-agent","verdict":"pass","issues":[
+{"where":"scene 3 (compare point 'About 20 mA is safe', en line 2, ml line 2) / fact f1","severity":"warning","problem":"SparkFun COM-09590 lists 20 mA as the MAXIMUM rated forward current (suggested operating current 16-18 mA); Cirkit lists 20 mA as typical with 30 mA max. Calling 20 mA 'safe' is acceptable for a beginner but sits at the SparkFun max rating.","fix":"Optional: say 'up to about 20 mA' / 'ഏകദേശം 20 mA വരെ', or reword f1 to 'rated (maximum) forward current of 20 mA'. The final 390 ohm circuit (about 18 mA) is within the suggested range either way."},
+{"where":"scene 7 (en lines 1-3, ml lines 1-3)","severity":"warning","problem":"The charger indicator example is not directly backed by f9's sources (Firgelli, SunFounder). It is true in general: Wikipedia 'LED circuit' says miniature indicator LEDs are 'normally driven from low voltage DC via a current-limiting resistor' and that the series resistor is 'commonly used for indicators ... in many consumer appliances'.","fix":"Add https://en.wikipedia.org/wiki/LED_circuit as a source on f9 (or a new fact) for the indicator-LED example."},
+{"where":"fact f7 sources","severity":"warning","problem":"The only source is internal code ('code: electro.in_series'). The claim itself is correct (390 = 39 x 10 is in E12; 350 is in neither E12 nor E24).","fix":"Add an external reference, e.g. https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/"},
+{"where":"fact f8 sources","severity":"warning","problem":"https://Www.Wikipedia.org/wiki/9-volt is a non-canonical URL that 302-redirects. The content (small circular male terminal = +, larger hexagonal female = -, PP3) is correct on the canonical page.","fix":"Use https://en.wikipedia.org/wiki/Nine-volt_battery"},
+{"where":"scene 4 ml line 2","severity":"warning","problem":"'എത്ര current ഒഴുകണം എന്ന് അത് limit ചെയ്യും' literally reads 'it will limit how much current should flow', which is a little stiff for spoken Malayalam. The meaning still matches the English.","fix":"Optional: 'ഒഴുകുന്ന current-നെ അത് limit ചെയ്യും,'"},
+{"where":"scene 6 ml line 3","severity":"warning","problem":"verify.py warning: the line '390 ohm.' has no Malayalam text. It is fine spoken, but it is the only line without any Malayalam.","fix":"Optional: '390 ohm ആണ് നമ്മൾ എടുക്കുന്നത്.' (if changed, keep the line split in step with the English)"},
+{"where":"caption ml","severity":"warning","problem":"It drops 'for your next circuit' from the English CTA ('Save ചെയ്ത് വെക്കൂ'). This is style only, with no factual difference.","fix":"Optional: 'അടുത്ത circuit-നായി Save ചെയ്ത് വെക്കൂ ⚡'"}
+],
+"checked_sources":[
+"https://sparkfun.com/products/9590 (Vf typ 2.0 V, 1.8-2.2 V; 20 mA max, 16-18 mA suggested) - supports f1",
+"https://docs.cirkitdesigner.com/component/6a1de34e-f94b-4998-b9b6-4303352adc9a/red-led-5mm (Vf 1.8-2.2 V, If 20 mA typical) - supports f1",
+"https://docs.cirkitdesigner.com/component/14302b38-7fcb-482c-a5f4-ce86a35dcdc2/led-two-pin-red-long-pins (longer pin anode, shorter cathode, flat edge cathode) - supports f2",
+"https://www.taylorfrancis.com/chapters/mono/10.4324/9780080574714-23/light-emitting-diodes-owen-bishop (rim flat nearer cathode; series resistor essential; may burn out) - supports f2 flat edge and f4; no leg-length statement",
+"https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity (second source: longer leg anode, flat edge cathode) - supports f2",
+"https://docs.cirkitdesigner.com/component/2d16fc13-871b-470c-918a-e2d038c31040/led-two-pin-red (no resistor -> excessive current, burning out) - supports f4",
+"https://uk.farnell.com/led-series-resistor-calculator (R = (Vs - Vf) / If) - supports f5",
+"https://www.firgelliauto.com/blogs/engineering-calculators/led-resistor-calculator-current-limiting (R = (Vs - Vf)/I; bare LED needs resistor or other current-limiting device; next E12/E24 value at or above) - supports f5, f6, f9",
+"https://www.jameco.com/Jameco/conversion-calculators/led-series-resistor-calculator.html (next higher standard value keeps current at or below target) - supports f6",
+"https://www.electro-tech-online.com/pages/led-series-resistor-calculator/ (pick next higher standard value) - supports f6",
+"https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/ (E12/E24 lists: 39 in both, 35 in neither) - supports f7",
+"https://protosupplies.com/product/resistor-390-5/ (390 ohm 5% = Orange/White/Brown/Gold) - confirms scene 6 bands",
+"https://Www.Wikipedia.org/wiki/9-volt -> redirect; checked canonical https://en.wikipedia.org/wiki/Nine-volt_battery (smaller circular male = +, larger hexagonal/octagonal female = -, PP3) - supports f8",
+"https://www.etechnophiles.com/electronics-course/battery-sizes-and-types/ (smaller circular +, larger hexagonal -) - supports f8",
+"https://docs.sunfounder.com/projects/raphael-kit/en/latest/_shared/component/cpn_led.html (connect current-limiting resistor in series; longer leg anode) - supports f9, f2",
+"https://en.wikipedia.org/wiki/LED_circuit (indicator LEDs normally driven via a current-limiting resistor) - supports scene 7 example",
+"glossary.json (LED = Light Emitting Diode) - supports f3",
+"Recomputed: (9-2)/0.02 = 350 ohm; 7/390 = 17.95 mA (about 18 mA, matches electro.solve_circuit label 'I = 18 mA'); worst case 5% low R and Vf 1.8 V gives 7.2/370.5 = 19.4 mA < 20 mA; electro.resistor_bands(390,5) = orange, white, brown, gold",
+"Visual code check (template/components.js, reel.html): 9 V block small round snap labelled +, hex labelled -; current dots run from + along the top rail through r1 and down through d1 (anode leg toward + rail) back to -; LED long leg = anode and flat edge on the cathode side",
+"verify.py --no-review: OK; warnings: scene 6 ml line 3 no Malayalam text; review.json missing (now written)"
+]}

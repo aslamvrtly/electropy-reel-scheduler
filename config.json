@@ -1,0 +1,30 @@
+{
+  "accounts": {
+    "en": {
+      "language": "English",
+      "handle": "@electropy_",
+      "portal_account": "electropy_",
+      "platforms": ["instagram", "youtube", "facebook"],
+      "cta": "Follow Electropy and learn electronics from zero."
+    },
+    "ml": {
+      "language": "Malayalam",
+      "handle": "@electropy.malayalam",
+      "portal_account": "electropy.malayalam",
+      "platforms": ["instagram", "youtube", "facebook"],
+      "cta": "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+    }
+  },
+  "voice": {
+    "tts_model": "gemini-2.5-flash-preview-tts",
+    "speaker": "Sadaltager",
+    "tags": "<short pause>, <medium pause>, <long pause>"
+  },
+  "checks": {
+    "review_model": "gemini-2.5-flash",
+    "require_all_layers": true
+  },
+  "timezone_offset": "+05:30",
+  "default_post_time": "19:00",
+  "build_days_ahead": 1
+}

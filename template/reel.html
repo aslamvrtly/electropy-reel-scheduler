@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:italic;src:url(fonts/barlow-condensed-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:italic;src:url(fonts/barlow-condensed-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(fonts/barlow-condensed-latin-800-italic.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:500;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:900;src:url(fonts/nunito-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Malayalam";font-weight:500;src:url(fonts/noto-sans-malayalam-malayalam-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Malayalam";font-weight:700;src:url(fonts/noto-sans-malayalam-malayalam-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Malayalam";font-weight:800;src:url(fonts/noto-sans-malayalam-malayalam-800-normal.woff2) format("woff2")}
+:root{--bg:#0A0E14;--y:#FFD400;--w:#ffffff;--muted:#8f9bab;--card:#121924;--line:#243042}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:Nunito,"Noto Sans Malayalam",sans-serif;color:var(--w);position:relative}
+#bg{position:absolute;inset:0;background:var(--bg)}
+#grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(140,165,200,.055) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(140,165,200,.055) 1.5px,transparent 1.5px);
+  background-size:72px 72px;background-position:-18px 12px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 62% at 50% 48%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 75% 62% at 50% 48%,#000 45%,transparent 100%)}
+#centerglow{position:absolute;left:50%;top:52%;width:1100px;height:1100px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(70,95,140,.20),rgba(70,95,140,0) 62%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#brand{position:absolute;top:118px;left:80px;display:flex;align-items:center;gap:14px;font-weight:900;font-size:28px;letter-spacing:.32em;color:rgba(255,255,255,.72)}
+#brand i{width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:0 0 14px rgba(255,212,0,.6)}
+#handle{position:absolute;top:118px;right:80px;font-weight:800;font-size:26px;color:rgba(255,255,255,.45);letter-spacing:.04em}
+.scene{position:absolute;inset:0;opacity:0}
+.tag{position:absolute;top:238px;left:0;right:0;text-align:center;font-weight:900;font-size:30px;letter-spacing:.42em;color:var(--y);padding-left:.42em}
+.heading{position:absolute;top:290px;left:90px;right:90px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:104px;line-height:.98;text-transform:uppercase;letter-spacing:.005em}
+.heading b,.heading .k{color:var(--y);font-weight:800}
+.vis{position:absolute;left:80px;top:560px;width:920px;height:840px}
+.vis svg{position:absolute;left:0;top:0;overflow:visible}
+.pilltxt{font-family:Nunito;font-weight:900}
+/* equation card */
+.eqcard{position:absolute;left:20px;right:20px;top:0px;background:linear-gradient(180deg,#141c28,#0f1520);border:2px solid var(--line);border-radius:44px;padding:46px 46px 40px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:10px;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:92px;line-height:1}
+.chip{display:inline-flex;align-items:center;justify-content:center;background:var(--y);color:#0A0E14;border-radius:22px;padding:4px 20px 8px;min-width:80px}
+.chip sub,.vchip sub{font-size:.5em;vertical-align:baseline;position:relative;top:.18em}
+.op{color:var(--w);padding:0 4px}
+.vars{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.vrow{display:flex;align-items:center;gap:24px;font-size:40px;font-weight:800}
+.vchip{flex:0 0 auto;min-width:96px;text-align:center;background:var(--y);color:#0A0E14;border-radius:20px;padding:0 16px 4px;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:50px}
+.vname{color:var(--w)}
+.vunit{margin-left:auto;color:var(--muted);font-weight:800}
+.ex{margin-top:34px;padding-top:28px;border-top:2px dashed var(--line)}
+.extag{font-weight:900;font-size:26px;letter-spacing:.38em;color:var(--y);margin-bottom:18px}
+.exline{font-family:"Barlow Condensed";font-style:italic;font-weight:700;font-size:60px;line-height:1.22;color:var(--w);white-space:nowrap}
+.exline.ans{font-weight:800}
+.exline.ans .v{color:var(--y)}
+/* compare cards */
+.cmp{position:absolute;left:0;right:0;top:40px;display:flex;gap:30px}
+.ccard{flex:1;background:linear-gradient(180deg,#141c28,#0f1520);border:2px solid var(--line);border-radius:40px;padding:44px 34px 40px;min-height:560px}
+.ctitle{display:inline-block;background:var(--y);color:#0A0E14;font-weight:900;font-size:36px;letter-spacing:.06em;border-radius:40px;padding:8px 30px 10px;text-transform:uppercase}
+.cpt{display:flex;gap:18px;align-items:flex-start;margin-top:34px;font-size:42px;font-weight:800;line-height:1.2}
+.cpt .ck{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:rgba(255,212,0,.14);color:var(--y);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;margin-top:2px}
+.cpt .ck.x{background:rgba(255,255,255,.08);color:var(--muted)}
+.cvis{height:330px;position:relative;margin-top:22px}
+/* takeaway */
+.take{position:absolute;left:30px;right:30px;top:170px;background:linear-gradient(180deg,#141c28,#0f1520);border:2px solid var(--line);border-left:14px solid var(--y);border-radius:40px;padding:60px 54px}
+.take .tt{font-weight:900;font-size:28px;letter-spacing:.38em;color:var(--y);margin-bottom:24px}
+.take .tx{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:86px;line-height:1.02;text-transform:uppercase}
+.take .tx b{color:var(--y)}
+/* outro */
+.out{position:absolute;left:0;right:0;top:120px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.out .nx{font-weight:900;font-size:30px;letter-spacing:.42em;color:var(--y)}
+.out .nt{margin-top:26px;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:96px;line-height:1;text-transform:uppercase;padding:0 40px}
+.out .nt b{color:var(--y)}
+.out .fl{margin-top:90px;display:flex;align-items:center;gap:22px;background:var(--y);color:#0A0E14;font-weight:900;font-size:46px;border-radius:70px;padding:22px 56px}
+.out .hd{margin-top:30px;font-weight:800;font-size:40px;color:rgba(255,255,255,.8)}
+/* subtitles */
+#sub{position:absolute;left:90px;right:90px;top:1452px;height:170px;display:flex;align-items:center;justify-content:center;text-align:center}
+#sub p{font-weight:800;font-size:50px;line-height:1.28;color:var(--w);text-shadow:0 3px 14px rgba(0,0,0,.8)}
+#sub p .k{color:var(--y)}
+body.ml #sub p{font-family:"Noto Sans Malayalam",Nunito;font-weight:700;font-size:46px;line-height:1.4}
+/* thumbnail */
+#thumb{position:absolute;inset:0;display:none}
+.thumb #thumb{display:block}
+.thumb .scene,.thumb #sub{display:none}
+#thumb .tpill{position:absolute;top:330px;left:50%;transform:translateX(-50%);background:var(--y);color:#0A0E14;font-weight:900;font-size:34px;letter-spacing:.3em;padding:12px 34px 12px 44px;border-radius:50px;white-space:nowrap}
+#thumb .th{position:absolute;top:420px;left:60px;right:60px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:150px;line-height:.92;text-transform:uppercase}
+#thumb .th b{color:var(--y)}
+#thumb .vis{top:790px}
+</style>
+</head>
+<body>
+<div id="bg"><div id="centerglow"></div><div id="grid"></div><div id="vig"></div></div>
+<div id="brand"><i></i>ELECTROPY</div>
+<div id="handle"></div>
+<div id="stage"></div>
+<div id="sub"><p></p></div>
+<div id="thumb"></div>
+<script src="components.js"></script>
+<script>
+// window.REEL is injected by render.py: {lang, handle, total, scenes:[{tag, heading, visual, lines, timing:{start,end,lines:[{start,end}]}}], thumbnail}
+const R = window.REEL, P = EPY_PARTS, esc = EPY_esc;
+document.body.insertAdjacentHTML('afterbegin', EPY_DEFS);
+if (R.lang === 'ml') document.body.classList.add('ml');
+document.getElementById('handle').textContent = R.handle || '';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const sub_ = s => esc(s).replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>');
+const VW = 920, VH = 840;
+const ctx = document.createElement('canvas').getContext('2d');
+function textW(t, size, weight = 900, fam = 'Nunito') { ctx.font = `${weight} ${size}px ${fam}`; return ctx.measureText(t).width; }
+
+// ---------------------------------------------------------------- label pills
+function pill(text, x, y, ax, ay, opts = {}) {
+  // pill centred at (x,y) with a thin straight leader line to anchor (ax,ay)
+  const fs = opts.size || 34, w = textW(text, fs) + 46, h = fs + 26;
+  let lx = x, ly = y;
+  // leader starts at the pill edge nearest the anchor
+  const dx = ax - x, dy = ay - y;
+  if (Math.abs(dx) * h > Math.abs(dy) * w) lx = x + Math.sign(dx) * w / 2; else ly = y + Math.sign(dy) * h / 2;
+  const lead = (ax == null) ? '' : `<line x1="${lx}" y1="${ly}" x2="${ax}" y2="${ay}" stroke="#FFD400" stroke-width="3" stroke-opacity=".85"/><circle cx="${ax}" cy="${ay}" r="7" fill="#FFD400"/>`;
+  return `<g class="a" data-k="fade" ${opts.at != null ? `data-line="${opts.at}"` : ''} data-d="${opts.d ?? 0}">${lead}
+    <rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#FFD400"/>
+    <text x="${x}" y="${y + fs * .36}" font-size="${fs}" class="pilltxt" fill="#0A0E14" text-anchor="middle">${esc(text)}</text></g>`;
+}
+function layoutSide(labels, side, x, minY, maxY, gap) {
+  // stack labels on one side, ordered by anchor y, never overlapping
+  const L = labels.filter(l => l._side === side).sort((a, b) => a._ay - b._ay);
+  let y = minY;
+  L.forEach(l => { l._y = Math.max(y, Math.min(maxY, l._ay)); y = l._y + gap; });
+  // if we overflowed, shift up
+  const over = (L.length ? L[L.length - 1]._y : 0) - maxY;
+  if (over > 0) L.forEach(l => l._y -= over);
+  L.forEach(l => l._x = x);
+}
+
+// ---------------------------------------------------------------- visual builders
+function fitBig(b, boxW, boxH) { return Math.min(boxW / b.w, boxH / b.h, 1.25); }
+
+function visComponent(v) {
+  const c = v.component, part = P[c.kind];
+  const b = part.big(c);
+  const showSym = v.symbol !== false && part.sym;
+  const wide = b.w > b.h * 1.4;
+  const boxH = showSym ? 560 : 780, boxW = wide ? 820 : 470;
+  const s = fitBig(b, boxW, wide ? 300 : boxH);
+  const ox = (VW - b.w * s) / 2, oy = (boxH - b.h * s) / 2 + 10;
+  const tf = ([x, y]) => [ox + x * s, oy + y * s];
+  let out = `<svg width="${VW}" height="${VH}"><g class="a part" data-k="up" data-d="0" data-id="${c.id || 'c'}"><g transform="translate(${ox},${oy}) scale(${s})">${b.svg}</g></g>`;
+  const labels = (v.labels || []).map(l => { const a = tf(b.anchors[l.anchor] || [b.w / 2, b.h / 2]);
+    let side = l.side || (wide ? (a[1] < oy + b.h * s / 2 ? 'top' : 'bottom') : (a[0] < VW / 2 ? 'left' : 'right'));
+    if (wide && side === 'left') side = 'top'; if (wide && side === 'right') side = 'bottom';
+    // bottom labels attach to the lower edge of a band, so the leader never crosses the body
+    const ay = (side === 'bottom' && /^band/.test(l.anchor || '')) ? a[1] + 100 * s : a[1];
+    return { ...l, _ax: a[0], _ay: ay, _side: side }; });
+  layoutSide(labels, 'left', 0, 40, boxH - 20, 96);
+  layoutSide(labels, 'right', 0, 40, boxH - 20, 96);
+  // top / bottom rows: spread horizontally, ordered by anchor x, no overlaps
+  ['top', 'bottom'].forEach(sd => {
+    const L = labels.filter(l => l._side === sd).sort((a, b) => a._ax - b._ax);
+    const ws = L.map(l => textW(l.text, 34) + 46), gap = 24;
+    const total = ws.reduce((a, b) => a + b, 0) + gap * Math.max(0, L.length - 1);
+    // start each pill under its anchor, then push apart left-to-right, then pull back inside the frame
+    let xs = L.map((l, i) => l._ax), prevR = -1e9;
+    xs = xs.map((x, i) => { const nx = Math.max(x, prevR + gap + ws[i] / 2); prevR = nx + ws[i] / 2; return nx; });
+    const over = L.length ? (xs[L.length - 1] + ws[L.length - 1] / 2) - VW : 0;
+    if (over > 0) xs = xs.map(x => x - over);
+    for (let i = L.length - 2; i >= 0; i--) xs[i] = Math.min(xs[i], xs[i + 1] - (ws[i] + ws[i + 1]) / 2 - gap);
+    L.forEach((l, i) => { l._x = Math.max(ws[i] / 2, xs[i]); l._y = sd === 'top' ? oy - 120 : oy + b.h * s + 120; });
+  });
+  labels.forEach((l, i) => {
+    const w = textW(l.text, 34) + 46;
+    let x = l._x;
+    if (l._side === 'left') x = Math.max(w / 2, ox - 40 - w / 2);
+    if (l._side === 'right') x = Math.min(VW - w / 2, ox + b.w * s + 40 + w / 2);
+    out += pill(l.text, x, l._y, l._ax, l._ay, { at: l.at, d: l.at == null ? 0.6 + i * 0.5 : 0.1 + i * 0.25 });
+  });
+  if (showSym) {
+    const L = 300, sy = 700;
+    out += `<g class="a" data-k="fade" ${v.symbol_at != null ? `data-line="${v.symbol_at}"` : ''} data-d="${v.symbol_at != null ? 0.1 : 1.2}">
+      <rect x="${VW / 2 - 300}" y="${sy - 110}" width="600" height="220" rx="34" fill="#0f1520" stroke="#243042" stroke-width="2"/>
+      <text x="${VW / 2 - 270}" y="${sy - 66}" font-size="24" fill="#FFD400" font-family="Nunito" font-weight="900" letter-spacing="8">SYMBOL</text>
+      <g transform="translate(${VW / 2 - L / 2 + 40},${sy + 18})">${part.sym(c, L).svg}</g></g>`;
+  }
+  return out + '</svg>';
+}
+
+function visParts(v) {
+  const items = v.parts || [], n = items.length;
+  const slotW = VW / n, boxH = v.symbols ? 520 : 660;
+  let out = `<svg width="${VW}" height="${VH}">`;
+  items.forEach((it, i) => {
+    const c = it.component || it, part = P[c.kind], b = part.big(c);
+    const s = fitBig(b, slotW - 60, boxH - 40);
+    const cx = slotW * (i + .5), ox = cx - b.w * s / 2, oy = 20 + (boxH - 40 - b.h * s);
+    const at = it.at != null ? `data-line="${it.at}" data-d="0.05"` : `data-d="${0.15 + i * 0.45}"`;
+    out += `<g class="a part" data-k="up" ${at} data-id="${c.id || 'p' + i}"><g transform="translate(${ox},${oy}) scale(${s})">${b.svg}</g></g>`;
+    const name = it.name || part.name;
+    out += pill(name, cx, boxH + 30, null, null, { at: it.at, d: it.at != null ? 0.3 : 0.4 + i * 0.45, size: 32 });
+    if (v.symbols && part.sym) out += `<g class="a" data-k="fade" ${it.at != null ? `data-line="${it.at}"` : ''} data-d="${it.at != null ? 0.6 : 1 + i * .45}"><g transform="translate(${cx - 110},${boxH + 160})">${part.sym(c, 220).svg}</g></g>`;
+  });
+  return out + '</svg>';
+}
+
+function visEquation(v) {
+  const tok = (v._tokens || []).map(t => t.chip ? `<span class="chip">${sub_(t.text)}</span>` : `<span class="op">${esc(t.text)}</span>`).join('');
+  const rows = (v.vars || []).map((r, i) => `<div class="vrow a" data-k="left" ${r.at != null ? `data-line="${r.at}" data-d="0.05"` : `data-d="${0.6 + i * 0.45}"`}>
+     <span class="vchip">${sub_(r.sym)}</span><span class="vname">${esc(r.name)}</span><span class="vunit">${esc(r.unit_name || r.unit || '')}</span></div>`).join('');
+  let ex = '';
+  if (v._example) {
+    const e = v._example, at = v.example.at;
+    ex = `<div class="ex a" data-k="fade" ${at != null ? `data-line="${at}"` : ''} data-d="${at != null ? 0.05 : 2}"><div class="extag">EXAMPLE</div>
+      <div class="exline">${sub_(e.substitution)}</div>
+      <div class="exline ans a" data-k="up" ${e.answer_at != null ? `data-line="${e.answer_at}" data-d="0.1"` : `data-d="${at != null ? 1.2 : 3}" data-rel="1"`}>${sub_(e.find)} = <span class="v">${esc(e.answer)}</span></div></div>`;
+  }
+  return `<div class="eqcard a" data-k="up" data-d="0"><div class="eq">${tok}</div><div class="vars">${rows}</div>${ex}</div>`;
+}
+
+function visCompare(v) {
+  const card = (c, side, d) => `<div class="ccard a" data-k="${side}" ${c.at != null ? `data-line="${c.at}" data-d="0.05"` : `data-d="${d}"`}>
+     <span class="ctitle">${esc(c.title)}</span>
+     ${c.component ? `<div class="cvis">${miniPart(c.component, 370, 330)}</div>` : ''}
+     ${(c.points || []).map((p, i) => { const x = typeof p === 'object' && p.cross; const t = typeof p === 'object' ? p.text : p;
+       return `<div class="cpt a" data-k="fade" ${c.at != null ? `data-line="${c.at}"` : ''} data-d="${(c.at != null ? 0.3 : d + 0.3) + i * 0.35}"><span class="ck ${x ? 'x' : ''}">${x ? '✕' : '✓'}</span><span>${esc(t)}</span></div>`; }).join('')}</div>`;
+  return `<div class="cmp">${card(v.left, 'left', 0.2)}${card(v.right, 'right', 0.7)}</div>`;
+}
+function miniPart(c, w, h) {
+  const b = P[c.kind].big(c), s = fitBig(b, w, h);
+  return `<svg width="${w}" height="${h}"><g transform="translate(${(w - b.w * s) / 2},${(h - b.h * s) / 2}) scale(${s})">${b.svg}</g></svg>`;
+}
+
+function visTakeaway(v) {
+  return `<div class="take a" data-k="up" data-d="0.1"><div class="tt">${esc(v.label || 'REMEMBER')}</div><div class="tx">${rich(v.text)}</div></div>`;
+}
+function visOutro(v) {
+  return `<div class="out"><div class="nx a" data-k="fade" data-d="0">NEXT EPISODE</div><div class="nt a" data-k="up" data-d="0.15">${rich(v.next || '')}</div>
+    <div class="fl a pulse" data-k="up" ${v.cta_at != null ? `data-line="${v.cta_at}"` : ''} data-d="${v.cta_at != null ? 0.05 : 0.8}">FOLLOW</div><div class="hd a" data-k="fade" ${v.cta_at != null ? `data-line="${v.cta_at}"` : ''} data-d="${v.cta_at != null ? 0.3 : 1}">${esc(R.handle || '')}</div></div>`;
+}
+
+// ---------------------------------------------------------------- circuit (ladder layout)
+function visCircuit(v, scene) {
+  const yT = 70, yB = 790, Lc = 230;
+  const bat = v.battery, top = v.top || [], br = v.branches || [];
+  const nb = br.length;
+  const xsB = nb === 0 ? [] : nb === 1 ? [810] : nb === 2 ? (top.length ? [620, 830] : [560, 820]) : (top.length ? [560, 700, 840] : [480, 660, 840]);
+  // battery
+  const bb = P.battery.big(bat), bs = 0.62, bx = 30, by = (yT + yB) / 2 - bb.h * bs / 2 + 20;
+  const bpt = n => [bx + bb.anchors[n][0] * bs, by + bb.anchors[n][1] * bs];
+  const plus = bpt('plus'), minus = bpt('minus'), block = P.battery.isBlock(bat);
+  let parts = `<g class="a part" data-k="fade" data-d="0" data-id="${bat.id || 'bat'}"><g transform="translate(${bx},${by}) scale(${bs})">${bb.svg}</g></g>`;
+  const wires = []; // polylines
+  const loops = []; // per branch: {pts:[], hide:[[s0,s1]], I}
+  const xJ = nb ? xsB[0] : 860;
+  // top rail
+  const topStart = [plus[0], yT];
+  let topSeq = [];   // [x0,x1] spans of components along the top rail
+  if (top.length) {
+    const x0 = 230, x1 = (nb ? xsB[0] : 860) - 50, slot = (x1 - x0) / top.length;
+    top.forEach((c, i) => { const cx = x0 + slot * (i + .5); topSeq.push([cx - Lc / 2, cx + Lc / 2, c]); });
+  }
+  const labelsOut = [];
+  const place = (c, gx, gy, vertical) => {
+    const r = (P[c.kind].inline || P[c.kind].sym).call(P[c.kind], c, Lc);
+    const tf = vertical ? `translate(${gx},${gy}) rotate(90) scale(1,-1)` : `translate(${gx},${gy})`;
+    const at = c.at != null ? `data-line="${c.at}" data-d="0.05"` : `data-d="${(0.7 + 0.25 * (window.__pc = (window.__pc || 0) + 1) % 6).toFixed(2)}"`;
+    parts += `<g class="a part" data-k="fade" ${at} data-id="${c.id}"><g transform="${tf}">${r.svg}</g></g>`;
+    const an = (r.anchors && (r.anchors.body || r.anchors.dome)) || [Lc / 2, -30];
+    const g = vertical ? [gx + an[1], gy + an[0]] : [gx + an[0], gy + an[1]];
+    labelsOut.push({ id: c.id, ax: g[0], ay: g[1], vertical, perp: r.perp, thick: r.thick || 40, gx, gy });
+    return r;
+  };
+  // wire path along the top rail with gaps for components
+  let wp = [[plus[0], plus[1] - 6], topStart];
+  let cur = topStart[0];
+  const topHide = [];
+  topSeq.forEach(([a, b, c]) => { wires.push([[cur, yT], [a, yT]]); place(c, a, yT, false); topHide.push([a, b]); cur = b; });
+  const railEnd = nb ? xsB[nb - 1] : 860;
+  wires.push([[plus[0], plus[1] - 4], [plus[0], yT], [cur, yT]]);
+  wires.push([[cur, yT], [railEnd, yT]]);
+  // branches
+  const vHide = [];
+  br.forEach((comps, i) => {
+    const x = xsB[i], y0 = yT + 70, y1 = yB - 70, slot = (y1 - y0) / Math.max(1, comps.length);
+    let yy = yT; const hides = [];
+    comps.forEach((c, k) => { const cy = y0 + slot * (k + .5), a = cy - Lc / 2; wires.push([[x, yy], [x, a]]); place(c, x, a, true); hides.push([a, a + Lc]); yy = a + Lc; });
+    wires.push([[x, yy], [x, yB]]);
+    vHide.push(hides);
+  });
+  if (!nb) wires.push([[860, yT], [860, yB]]);
+  // bottom rail back to battery −
+  let bottomEnd;
+  if (block) {
+    const mx = bx + bb.w * bs + 34;
+    wires.push([[railEnd, yB], [mx, yB], [mx, minus[1] - 34], [minus[0], minus[1] - 34], [minus[0], minus[1] - 4]]);
+    bottomEnd = [[mx, yB], [mx, minus[1] - 34], [minus[0], minus[1] - 34], [minus[0], minus[1]]];
+  } else {
+    wires.push([[railEnd, yB], [minus[0], yB], [minus[0], minus[1] + 4]]);
+    bottomEnd = [[minus[0], yB], [minus[0], minus[1]]];
+  }
+  // junction dots
+  let jd = '';
+  if (nb > 1) xsB.slice(0, -1).forEach(x => { jd += `<circle cx="${x}" cy="${yT}" r="10" fill="#fff"/><circle cx="${x}" cy="${yB}" r="10" fill="#fff"/>`; });
+  // current loops (conventional current: out of + , clockwise)
+  const res = v._solution || {};
+  const Imax = Math.max(1e-12, ...(res.branch_I || [res.I || 0]));
+  (nb ? br : [null]).forEach((comps, i) => {
+    const x = nb ? xsB[i] : 860;
+    const pts = [[plus[0], plus[1]], [plus[0], yT], [x, yT], [x, yB], ...bottomEnd];
+    const hides = []; // in path-length coordinates
+    const segLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const s0 = segLen(pts[0], pts[1]);
+    topHide.forEach(([a, b]) => hides.push([s0 + a - plus[0], s0 + b - plus[0]]));
+    const s1 = s0 + segLen(pts[1], pts[2]);
+    (vHide[i] || []).forEach(([a, b]) => hides.push([s1 + a - yT, s1 + b - yT]));
+    const I = nb ? (res.branch_I || [])[i] || 0 : res.I || 0;
+    loops.push({ pts, hides, I });
+  });
+  const wireSvg = wires.map((w, i) => `<polyline class="a" data-k="draw" data-d="${0.15 + i * 0.12}" data-dur="0.55" points="${w.map(p => p.join(',')).join(' ')}" pathLength="1" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+  // labels
+  let lab = '';
+  (v.labels || []).forEach((l, i) => {
+    let t = labelsOut.find(o => o.id === l.target);
+    let ax, ay, x, y;
+    if (l.target === 'battery' || l.target === (bat.id || 'bat')) { ax = bx + bb.w * bs / 2; ay = by + bb.h * bs * .62; x = ax; y = by + bb.h * bs + 70; }
+    else if (l.target === 'current') { ax = (plus[0] + (topSeq[0] ? topSeq[0][0] : railEnd)) / 2; ay = yT; x = ax + 40; y = yT + 120; }
+    else if (t) {
+      ax = t.ax; ay = t.ay;
+      const side = l.side || (t.vertical ? 'left' : (t.perp ? 'below' : 'below'));
+      const w = textW(l._text, 34) + 46;
+      if (side === 'left') { x = t.gx - (t.perp ? 220 : 80) - w / 2; y = ay; }
+      else if (side === 'right') { x = Math.min(VW - w / 2, t.gx + 80 + w / 2); y = ay; }
+      else if (side === 'above') { x = ax; y = t.gy - (t.perp ? 230 : 110); }
+      else { x = ax; y = t.gy + 110; ay = t.gy + (t.perp ? 0 : 26); }
+      x = Math.max(w / 2, Math.min(VW - w / 2, x));
+    } else return;
+    lab += pill(l._text, x, y, ax, ay, { at: l.at, d: l.at != null ? (l.at === 0 ? 1.5 + i * 0.25 : 0.4) : 1.8 + i * 0.4 });
+  });
+  scene.loops = loops; scene.Imax = Imax; scene.dotsFrom = v.current_at;
+  return `<svg width="${VW}" height="${VH}">${wireSvg}${jd}${parts}<g class="dots"></g>${lab}</svg>`;
+}
+
+const BUILD = { component: visComponent, parts: visParts, equation: visEquation, compare: visCompare, takeaway: visTakeaway, outro: visOutro, circuit: visCircuit };
+
+// ---------------------------------------------------------------- scenes
+const stage = document.getElementById('stage');
+const scenes = R.scenes.map((s, i) => {
+  const el = document.createElement('div'); el.className = 'scene';
+  const sc = { s, el, T: s.timing };
+  el.innerHTML = `<div class="tag">${esc(s.tag || '')}</div><div class="heading a" data-k="up" data-d="0"><span>${rich(s.heading || '')}</span></div>
+    <div class="vis">${s.visual ? BUILD[s.visual.type](s.visual, sc) : ''}</div>`;
+  stage.appendChild(el);
+  sc.anims = [...el.querySelectorAll('.a')].map(a => {
+    const line = a.dataset.line != null ? +a.dataset.line : null;
+    const lt = line != null && sc.T.lines[line] ? sc.T.lines[line].start - sc.T.start : 0;
+    return { a, k: a.dataset.k, t0: lt + (+a.dataset.d || 0), dur: +(a.dataset.dur || 0.55), pulse: a.classList.contains('pulse') };
+  });
+  sc.dots = el.querySelector('.dots');
+  sc.partsEls = [...el.querySelectorAll('.part')];
+  if (s.highlight) {
+    const hl = s.highlight, line = hl.at;
+    sc.hl = { id: hl.target, t0: (line != null && sc.T.lines[line] ? sc.T.lines[line].start - sc.T.start : 0) + (hl.d || 0) };
+  }
+  return sc;
+});
+
+function pointAt(pts, s) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [a, b] = [pts[i], pts[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (s <= L) return [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L];
+    s -= L;
+  }
+  return pts[pts.length - 1];
+}
+function pathLen(pts) { let L = 0; for (let i = 0; i < pts.length - 1; i++) L += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); return L; }
+
+function renderScene(sc, t) {
+  const lt = t - sc.T.start;
+  sc.anims.forEach(({ a, k, t0, dur, pulse }) => {
+    const p = ease((lt - t0) / dur);
+    if (k === 'draw') { a.style.strokeDasharray = '1'; a.style.strokeDashoffset = String(1 - p); return; }
+    a.style.opacity = p;
+    const d = 1 - p;
+    let tf = '';
+    if (k === 'up') tf = `translateY(${d * 40}px)`;
+    if (k === 'left') tf = `translateX(${-d * 50}px)`;
+    if (k === 'right') tf = `translateX(${d * 50}px)`;
+    if (pulse && p >= 1) tf += ` scale(${1 + 0.035 * Math.sin((lt - t0) * 4)})`;
+    if (a instanceof SVGElement) a.setAttribute('transform', tf.replace(/px/g, ''));
+    else a.style.transform = tf;
+  });
+  // highlight: glow the target, dim the rest a little
+  if (sc.hl) {
+    const p = ease((lt - sc.hl.t0) / 0.5);
+    sc.partsEls.forEach(e => {
+      const on = e.dataset.id === sc.hl.id;
+      const base = parseFloat(e.style.opacity || 1);
+      if (on) e.style.filter = p > 0 ? `drop-shadow(0 0 ${10 + 8 * Math.sin(lt * 3) * p + 10 * p}px rgba(255,212,0,${0.75 * p}))` : '';
+      else e.style.opacity = base * (1 - 0.55 * p);
+    });
+  }
+  // current dots
+  if (sc.loops && sc.dots) {
+    const from = sc.dotsFrom != null && sc.T.lines[sc.dotsFrom] ? sc.T.lines[sc.dotsFrom].start - sc.T.start : 1.6;
+    let h = '';
+    if (lt > from) {
+      const fade = clamp((lt - from) / 0.6);
+      sc.loops.forEach((L, i) => {
+        if (!(L.I > 0)) return;
+        const len = pathLen(L.pts), sp = 150 * Math.max(0.35, L.I / sc.Imax), gap = 64;
+        const off = ((lt - from) * sp) % gap;
+        for (let s = off + i * 13; s < len; s += gap) {
+          if (L.hides.some(([a, b]) => s > a - 8 && s < b + 8)) continue;
+          const [x, y] = pointAt(L.pts, s);
+          h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#FFD400" opacity="${fade}"/>`;
+        }
+      });
+      h = `<g style="filter:drop-shadow(0 0 6px rgba(255,212,0,.8))">${h}</g>`;
+    }
+    sc.dots.innerHTML = h;
+  }
+}
+
+// subtitles: the line being spoken; English words in CAPITALS turn yellow; <tags> are never shown
+const subP = document.querySelector('#sub p');
+let lastSub = null;
+function setSub(text) {
+  if (text === lastSub) return; lastSub = text;
+  const clean = String(text || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  subP.innerHTML = esc(clean).replace(/\b([A-Z][A-Z'’]{1,}[A-Z]?)\b/g, m => /[A-Z]{2,}/.test(m) ? `<span class="k">${m}</span>` : m);
+}
+
+window.renderAt = function (t) {
+  let spoken = '';
+  scenes.forEach((sc, i) => {
+    const { start, end } = sc.T, last = i === scenes.length - 1;
+    const fin = clamp((t - start) / 0.35), fout = last ? 0 : clamp((t - end) / 0.35);
+    const vis = t >= start && (last || t < end + 0.35);
+    sc.el.style.opacity = vis ? (fin * (1 - fout)) : 0;
+    if (!vis) return;
+    renderScene(sc, t);
+    sc.T.lines.forEach((ln, k) => { if (t >= ln.start && t < ln.end + 0.15) spoken = sc.s.lines[k]; });
+  });
+  setSub(spoken);
+  document.getElementById('sub').style.opacity = spoken ? 1 : 0;
+};
+
+window.renderThumb = function () {
+  document.body.classList.add('thumb');
+  const th = R.thumbnail || {};
+  const fake = { T: { start: 0, end: 99, lines: [] } };
+  const box = document.getElementById('thumb');
+  box.innerHTML = `<div class="tpill">${esc(th.tag || '')}</div><div class="th"><span>${rich(th.heading || '')}</span></div><div class="vis">${th.visual ? BUILD[th.visual.type](th.visual, fake) : ''}</div>`;
+  box.querySelectorAll('.a').forEach(a => { a.style.opacity = 1; if (a.dataset.k === 'draw') { a.style.strokeDasharray = 1; a.style.strokeDashoffset = 0; } });
+  if (fake.loops) { // static dots for a lit circuit
+    const g = box.querySelector('.dots'); let h = '';
+    fake.loops.forEach(L => { if (!(L.I > 0)) return; const len = pathLen(L.pts); for (let s = 20; s < len; s += 64) { if (L.hides.some(([a, b]) => s > a - 8 && s < b + 8)) continue; const [x, y] = pointAt(L.pts, s); h += `<circle cx="${x}" cy="${y}" r="8" fill="#FFD400"/>`; } });
+    if (g) g.innerHTML = h;
+  }
+};
+window.renderAt(0);
+</script>
+</body>
+</html>

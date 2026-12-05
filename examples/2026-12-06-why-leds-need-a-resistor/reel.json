@@ -1,0 +1,533 @@
+{
+ "date": "2026-12-06",
+ "sheet_row": 0,
+ "chapter": 1,
+ "topic": "Why an LED needs a resistor",
+ "publish_at": "2026-12-06T19:00:00+05:30",
+ "title": {
+  "en": "Why does an LED need a resistor? | Electronics Chapter 1",
+  "ml": "LED-ന് resistor എന്തിന്? | Electronics Chapter 1"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A basic red 5 mm LED has a typical forward voltage of about 2.0 V (range 1.8-2.2 V); 20 mA is its rated/maximum forward current (SparkFun suggests 16-18 mA).",
+   "sources": [
+    "https://sparkfun.com/products/9590",
+    "https://docs.cirkitdesigner.com/component/6a1de34e-f94b-4998-b9b6-4303352adc9a/red-led-5mm"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "On an LED the longer leg is the anode (+) and the shorter leg is the cathode (-); the flat edge on the rim marks the cathode side.",
+   "sources": [
+    "https://docs.cirkitdesigner.com/component/14302b38-7fcb-482c-a5f4-ce86a35dcdc2/led-two-pin-red-long-pins",
+    "https://www.taylorfrancis.com/chapters/mono/10.4324/9780080574714-23/light-emitting-diodes-owen-bishop",
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "Connecting an LED directly to a voltage source higher than its forward voltage, without a current-limiting resistor, lets excessive current flow and can burn the LED out.",
+   "sources": [
+    "https://docs.cirkitdesigner.com/component/2d16fc13-871b-470c-918a-e2d038c31040/led-two-pin-red",
+    "https://www.taylorfrancis.com/chapters/mono/10.4324/9780080574714-23/light-emitting-diodes-owen-bishop"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The series resistor for an LED is R = (Vs - Vf) / I.",
+   "sources": [
+    "https://uk.farnell.com/led-series-resistor-calculator",
+    "https://www.firgelliauto.com/blogs/engineering-calculators/led-resistor-calculator-current-limiting"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Choose a standard resistor value at or above the calculated value, so the current stays at or below the target.",
+   "sources": [
+    "https://www.jameco.com/Jameco/conversion-calculators/led-series-resistor-calculator.html",
+    "https://www.electro-tech-online.com/pages/led-series-resistor-calculator/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "390 ohm is a standard E12 value; 350 ohm is not an E12 or E24 value.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+    "code: electro.in_series"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "On a 9 V (PP3) battery the smaller circular snap terminal is positive and the larger hexagonal one is negative.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nine-volt_battery",
+    "https://www.etechnophiles.com/electronics-course/battery-sizes-and-types/"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "A bare LED connected to a voltage source needs a resistor or another suitable current-limiting device; most LEDs are used with a current-limiting resistor in series.",
+   "sources": [
+    "https://www.firgelliauto.com/blogs/engineering-calculators/led-resistor-calculator-current-limiting",
+    "https://docs.sunfounder.com/projects/raphael-kit/en/latest/_shared/component/cpn_led.html",
+    "https://en.wikipedia.org/wiki/LED_circuit"
+   ]
+  }
+ ],
+ "terms": {
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "Why do LEDs **burn out**?",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 9
+      },
+      "name": "9 V battery"
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red"
+      },
+      "name": "Red LED"
+     }
+    ]
+   },
+   "en": [
+    "Connect an LED straight",
+    "to a 9 volt battery,",
+    "and it can burn out.",
+    "So what went wrong?"
+   ],
+   "ml": [
+    "ഒരു LED നേരിട്ട്",
+    "9 volt battery-യിൽ connect ചെയ്താൽ,",
+    "അത് burn out ആകാം.",
+    "എന്താണ് പ്രശ്നം?"
+   ]
+  },
+  {
+   "heading": "Meet the **LED**",
+   "facts": [
+    "f2",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "led",
+     "id": "d1",
+     "color": "red"
+    },
+    "labels": [
+     {
+      "anchor": "anode_leg",
+      "text": "Anode (+)",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "cathode_leg",
+      "text": "Cathode (−)",
+      "side": "right",
+      "at": 2
+     },
+     {
+      "anchor": "flat_edge",
+      "text": "Flat edge",
+      "side": "right",
+      "at": 3
+     }
+    ],
+    "symbol_at": 3
+   },
+   "en": [
+    "LED means Light Emitting Diode.",
+    "The long leg is the ANODE, plus.",
+    "The short leg is the cathode, minus.",
+    "And the flat edge marks the cathode side."
+   ],
+   "ml": [
+    "LED എന്നാൽ Light Emitting Diode.",
+    "നീളമുള്ള കാൽ ആണ് ANODE, അതായത് plus.",
+    "നീളം കുറഞ്ഞ കാൽ cathode, അതായത് minus.",
+    "ഈ flat edge cathode side കാണിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "What the LED **needs**",
+   "facts": [
+    "f1",
+    "f4"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Red LED",
+     "component": {
+      "kind": "led",
+      "id": "d1",
+      "color": "red"
+     },
+     "points": [
+      "About 2 V to light",
+      "Up to about 20 mA"
+     ],
+     "at": 0
+    },
+    "right": {
+     "title": "9 V battery",
+     "component": {
+      "kind": "battery",
+      "id": "b1",
+      "volts": 9
+     },
+     "points": [
+      "Pushes 9 V",
+      {
+       "text": "Nothing limits current",
+       "cross": true
+      }
+     ],
+     "at": 2
+    }
+   },
+   "en": [
+    "A red LED lights at about 2 volt,",
+    "and up to about 20 mA is safe.",
+    "But the battery pushes 9 volt,",
+    "and nothing limits the CURRENT."
+   ],
+   "ml": [
+    "ഒരു red LED ഏകദേശം 2 volt-ൽ തെളിയും,",
+    "ഏകദേശം 20 mA വരെ current അതിന് safe ആണ്.",
+    "പക്ഷേ battery തള്ളുന്നത് 9 volt ആണ്,",
+    "CURRENT-നെ limit ചെയ്യാൻ ഒന്നുമില്ല."
+   ]
+  },
+  {
+   "heading": "Add a **resistor**",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "highlight": {
+    "target": "r1",
+    "at": 0,
+    "d": 0.6
+   },
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 3,
+    "labels": [
+     {
+      "target": "r1",
+      "show": "value",
+      "side": "below",
+      "at": 0
+     },
+     {
+      "target": "b1",
+      "show": "value",
+      "at": 0
+     },
+     {
+      "target": "d1",
+      "show": "text",
+      "text": "Red LED",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "target": "current",
+      "show": "current",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "<short pause> The fix is a RESISTOR in series.",
+    "It limits how much current flows,",
+    "so only about 18 mA flows here.",
+    "These yellow dots are the current."
+   ],
+   "ml": [
+    "<short pause> ഇതിനുള്ള പരിഹാരം series-ൽ ഒരു RESISTOR.",
+    "ഒഴുകുന്ന current-നെ അത് limit ചെയ്യും,",
+    "അപ്പോൾ ഇവിടെ ഏകദേശം 18 mA മാത്രം ഒഴുകും.",
+    "ഈ yellow dots ആണ് current."
+   ]
+  },
+  {
+   "heading": "Find the **value**",
+   "facts": [
+    "f5",
+    "f1"
+   ],
+   "visual": {
+    "type": "equation",
+    "formula": "R = (V_s - V_f) / I",
+    "vars": [
+     {
+      "sym": "R",
+      "name": "Resistance",
+      "unit": "Ω",
+      "unit_name": "ohm",
+      "at": 0
+     },
+     {
+      "sym": "V_s",
+      "name": "Supply voltage",
+      "unit": "V",
+      "unit_name": "volt",
+      "at": 1
+     },
+     {
+      "sym": "V_f",
+      "name": "LED forward voltage",
+      "unit": "V",
+      "unit_name": "volt",
+      "at": 1
+     },
+     {
+      "sym": "I",
+      "name": "Current",
+      "unit": "A",
+      "unit_name": "ampere",
+      "at": 2
+     }
+    ],
+    "example": {
+     "given": {
+      "V_s": "9 V",
+      "V_f": "2 V",
+      "I": "0.02 A"
+     },
+     "find": "R",
+     "answer": "350 Ω",
+     "at": 3,
+     "answer_at": 5
+    }
+   },
+   "en": [
+    "To find the resistor, use this.",
+    "Supply voltage minus LED voltage,",
+    "divided by the current.",
+    "9 minus 2 is 7 volt.",
+    "7 divided by 0.02 ampere",
+    "gives 350 ohm."
+   ],
+   "ml": [
+    "Resistor value കണ്ടുപിടിക്കാൻ ഈ formula.",
+    "Supply voltage-ൽ നിന്ന് LED voltage കുറയ്ക്കുക,",
+    "എന്നിട്ട് current കൊണ്ട് ഹരിക്കുക.",
+    "9 minus 2 എന്നാൽ 7 volt.",
+    "7-നെ 0.02 ampere കൊണ്ട് ഹരിച്ചാൽ",
+    "കിട്ടുന്നത് 350 ohm."
+   ]
+  },
+  {
+   "heading": "Pick **390 Ω**",
+   "facts": [
+    "f6",
+    "f7"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "resistor",
+     "id": "r1",
+     "ohms": 390,
+     "tolerance": 5,
+     "standard": "E12"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "band1",
+      "show": "band",
+      "side": "left",
+      "at": 3
+     },
+     {
+      "anchor": "band2",
+      "show": "band",
+      "side": "left",
+      "at": 3
+     },
+     {
+      "anchor": "band3",
+      "show": "band",
+      "side": "right",
+      "at": 3
+     },
+     {
+      "anchor": "band4",
+      "show": "band",
+      "side": "right",
+      "at": 3
+     }
+    ]
+   },
+   "en": [
+    "But 350 ohm is not a common value,",
+    "so we pick a common value above it:",
+    "390 ohm.",
+    "Its bands read orange, white, brown, gold.",
+    "Now the current stays below 20 mA."
+   ],
+   "ml": [
+    "പക്ഷേ 350 ohm ഒരു common value അല്ല,",
+    "അതുകൊണ്ട് അതിന് മുകളിലുള്ള ഒരു common value എടുക്കാം:",
+    "390 ohm.",
+    "ഇതിന്റെ bands: orange, white, brown, gold.",
+    "ഇപ്പോൾ current 20 mA-ക്ക് താഴെ നിൽക്കും."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f9"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Every LED needs something to **limit its current**"
+   },
+   "en": [
+    "That's why small indicator LEDs,",
+    "like the one on a charger,",
+    "usually come with a resistor.",
+    "Remember: an LED always needs",
+    "something to limit its CURRENT."
+   ],
+   "ml": [
+    "അതുകൊണ്ടാണ് charger-ലെ പോലെയുള്ള",
+    "ചെറിയ indicator LED-കൾക്കൊപ്പം",
+    "സാധാരണ ഒരു resistor ഉണ്ടാകുന്നത്.",
+    "ഓർക്കുക: ഒരു LED-ക്ക് എപ്പോഴും",
+    "CURRENT limit ചെയ്യാൻ എന്തെങ്കിലും വേണം."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Read any **resistor** from its colour bands",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: how to read any resistor",
+    "from its colour bands.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ: colour bands നോക്കി",
+    "ഏത് resistor-ഉം വായിക്കാൻ പഠിക്കാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "heading": "Why LEDs **burn out**",
+  "visual": {
+   "type": "circuit",
+   "battery": {
+    "kind": "battery",
+    "id": "b1",
+    "volts": 9
+   },
+   "top": [
+    {
+     "kind": "resistor",
+     "id": "r1",
+     "ohms": 390
+    }
+   ],
+   "branches": [
+    [
+     {
+      "kind": "led",
+      "id": "d1",
+      "color": "red",
+      "vf": 2.0
+     }
+    ]
+   ],
+   "labels": [
+    {
+     "target": "r1",
+     "show": "value",
+     "side": "below"
+    }
+   ]
+  }
+ },
+ "caption": {
+  "en": "Why does an LED burn out on a 9 V battery? 🔴\n\nIt needs about 2 V and up to about 20 mA. Without a resistor, nothing limits the current. Here's how to pick the right resistor with R = (Vs − Vf) / I.\n\nChapter 1 of learning electronics from zero. Save it for your next circuit ⚡",
+  "ml": "9 V battery-യിൽ LED നേരിട്ട് കൊടുത്താൽ എന്തുകൊണ്ട് burn out ആകുന്നു? 🔴\n\nLED-ന് ഏകദേശം 2 V-ഉം 20 mA വരെ current-ഉം മതി. Resistor ഇല്ലെങ്കിൽ current limit ചെയ്യാൻ ഒന്നുമില്ല. R = (Vs − Vf) / I ഉപയോഗിച്ച് ശരിയായ resistor എങ്ങനെ കണ്ടുപിടിക്കാം എന്ന് നോക്കാം.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 1. Save ചെയ്ത് വെക്കൂ ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#LED",
+   "#resistor",
+   "#ohmslaw",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#engineering",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#LED",
+   "#resistor",
+   "#learnelectronics",
+   "#kerala",
+   "#engineering",
+   "#electropy"
+  ]
+ }
+}

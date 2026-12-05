@@ -1,0 +1,119 @@
+# Electropy daily reel: how Claude makes it
+
+Electropy teaches electronics "from 0 to 100"; every reel is one chapter. Two pages get the same reel:
+@electropy_ (English voice) and @electropy.malayalam (Malayalam voice). The video is identical and
+English-only on screen; only the voice and the subtitles change.
+
+Claude writes `reels/<date>-<slug>/reel.json` (+ `review.json` from an independent reviewer) and pushes it.
+GitHub Actions then runs every check, makes both voiceovers (Gemini TTS, voice Sadaltager), renders both
+videos, and posts them through the owner's portal **only if every check passes**. Never call a paid AI API
+from this repo. **Accuracy beats everything: if unsure about a fact, leave it out or rewrite the scene.**
+
+## Daily steps (scheduled task)
+1. `git pull`. Read `schedule.json` (synced from the Google Sheet each morning).
+   Target = the row whose `date` is **tomorrow** (IST) with empty `status` and no folder in `reels/` for that
+   date. If none, stop and report "nothing to build". If `schedule.json` is missing, stop and report it.
+   `chapter` = the row's `chapter`. Next episode = the next row's topic.
+2. **Research first (Layer 1).** Search the web for the topic. Build the `fact_sheet`: one entry per claim,
+   number, abbreviation, formula and safety point you will use, each with source links. Prefer manufacturer
+   datasheets, textbooks, university pages, standards bodies, Wikipedia for definitions; two independent
+   sources for every number or non-obvious claim. Never state a fact that is not in the fact sheet.
+3. Write `reel.json` (format below) following `style/voice.md` (both languages) and `style/video.md`.
+   Use `{language}` = English / Malayalam, `{tags}` = `<short pause>, <medium pause>, <long pause>`,
+   `{cta}` = `config.json` accounts.<lang>.cta.
+4. Run `python3 scripts/verify.py reels/<dir> --no-review` (Layer 3, code checks). Fix every ERROR.
+   Treat warnings seriously too.
+5. Look at it: `python3 scripts/tts.py reels/<dir> en --dry && python3 scripts/render.py reels/<dir> en --stills`,
+   then Read each PNG in `reels/<dir>/out/en/stills/`. Fix overlaps, text running into the subtitle zone
+   (below y=1400), cut-off labels, or anything that looks wrong. Delete `out/` afterwards (it is git-ignored anyway).
+6. **Independent review (Layer 2).** Start a fresh agent (Agent tool, general-purpose) that has NOT seen your
+   drafting, with the prompt in "Reviewer prompt" below. It writes `reels/<dir>/review.json`.
+   If it fails, fix the reel and run a new reviewer (max 3 rounds). If it still fails, push anyway: the
+   Action will hold the reel and mark the sheet "Held", which is the correct outcome.
+7. Run `python3 scripts/verify.py reels/<dir>` (now including the review). Commit `Add reel: <topic>` and push to `main`.
+8. Report in one short message: chapter, topic, publish time, and check results.
+
+Layers 4 (Gemini script review) and 5 (Gemini listens to each voiceover and compares it to the script)
+run automatically in the Action.
+
+## Content rules
+- One concept per reel, 35-60 s of English speech (about 6-9 scenes). Hook first, outro last.
+- Each line is one subtitle chunk of 3-8 words. English and Malayalam must have the SAME number of lines
+  in every scene (visual cues use line numbers), and the same numbers.
+- Numbers as digits in the voice ("9 volt", "220 ohm", "20 mA"). Every number must come from the fact
+  sheet, a component value, the circuit solver or the equation's worked example.
+- Abbreviations: use `glossary.json` expansions exactly; anything else goes into `terms` with a sourced fact.
+- On-screen text: English only, few words. Write it in normal case (CSS makes headings uppercase);
+  `**word**` = yellow keyword. Acronyms in capitals.
+- Mains voltage (230 V etc.) always gets a safety line in both languages.
+- Malayalam: natural spoken Kerala Malayalam, tech terms in English letters, as in `style/voice.md`.
+- Never invent values. Prefer "about" with a typical value from a datasheet.
+
+## reel.json format
+```jsonc
+{
+  "date": "2026-12-06", "sheet_row": 2, "chapter": 1, "topic": "<sheet topic>",
+  "publish_at": "2026-12-06T19:00:00+05:30",             // row date + post_time, IST
+  "title": {"en": "...", "ml": "..."},                    // YouTube titles
+  "fact_sheet": [{"id": "f1", "claim": "...", "sources": ["https://...", "https://..."]}],
+  "terms": {"LED": "Light Emitting Diode"},              // abbreviations used and what they stand for
+  "scenes": [{
+    "heading": "Add a **resistor**",                      // max ~5 words
+    "tag": "CHAPTER 01",                                  // optional, default CHAPTER <nn>
+    "facts": ["f5"],                                      // fact ids that back this scene (all but outro)
+    "highlight": {"target": "r1", "at": 0, "d": 0.6},     // optional glow on a part from line <at>
+    "visual": { ... one of the types below ... },
+    "en": ["line", "line"], "ml": ["line", "line"]
+  }],
+  "thumbnail": {"heading": "Why LEDs **burn out**", "visual": { ... }},
+  "caption": {"en": "...", "ml": "..."},                 // simple paragraph, a few emoji, no hashtags
+  "hashtags": {"en": ["#electronics", "..."], "ml": ["#electronicsmalayalam", "..."]}
+}
+```
+`at` everywhere = index of the line (0-based) at which that element appears, so the picture lands with the words.
+
+### Visual types
+- `parts`: row of 1-3 realistic parts: `{"type":"parts","parts":[{"component":{...},"name":"9 V battery","at":0}],"symbols":false}`
+- `component`: one part, realistic + schematic symbol (first introduction!):
+  `{"type":"component","component":{...},"labels":[{"anchor":"anode_leg","text":"Anode (+)","side":"left","at":1}],"symbol_at":3}`
+  Resistor band labels: `{"anchor":"band1","show":"band"}` (text computed). `"symbol": false` to hide the symbol.
+- `circuit`: battery (+ at top) -> `top` parts in series -> `branches` (parallel paths, each a list in series):
+  `{"type":"circuit","battery":{...},"top":[...],"branches":[[...],[...]],"current_at":2,
+    "labels":[{"target":"r1","show":"value|current|voltage|text","side":"below|above|left|right","at":1},
+              {"target":"current","show":"current"}]}`
+  Current/voltage labels are computed by the solver. A short circuit or an over-current LED fails the checks
+  (set `expect_short` / `expect_damage` only when showing that on purpose).
+- `equation`: `{"type":"equation","formula":"V = I * R","vars":[{"sym":"V","name":"Voltage","unit":"V","unit_name":"volt","at":0}],
+  "example":{"given":{"I":"0.02 A","R":"220 Ω"},"find":"V","answer":"4.4 V","at":3,"answer_at":4}}`
+  Use `_` for subscripts (`V_s`). Units: V, A, Ω, W, F, H, Hz, s, C, J.
+- `compare`: `{"type":"compare","left":{"title":"Series","component":{...},"points":["...", {"text":"...","cross":true}],"at":0},"right":{...}}`
+- `takeaway`: `{"type":"takeaway","text":"Every LED needs something to **limit its current**"}`
+- `outro` (last scene): `{"type":"outro","next":"Read any **resistor** from its colour bands","cta_at":2}`
+
+### Components (all drawn in detail by `template/components.js`)
+`{"kind":"resistor","id":"r1","ohms":390,"tolerance":5,"standard":"E12"}` (bands computed from the value) ·
+`{"kind":"led","id":"d1","color":"red|green|blue|yellow|white|orange","vf":2.0,"imax":0.02,"reversed":false}` ·
+`{"kind":"battery","id":"b1","volts":9}` (1.5 = AA cell, 3.7 = Li-ion cell, others = 9 V-style block) ·
+`{"kind":"capacitor","type":"electrolytic|ceramic","label":"100µF 16V","code":"104"}` ·
+`{"kind":"diode","part":"1N4007"}` · `{"kind":"bulb","ohms":30}` · `{"kind":"switch","closed":true}` ·
+`{"kind":"multimeter","mode":"V|A|Ω","reading":"4.40"}`
+LED/diode/bulb anchors: dome, anode_leg, cathode_leg, flat_edge, flange · resistor: band1..band5, body ·
+battery: plus, minus, body · capacitor: body, stripe, plus_leg, minus_leg · multimeter: display, dial, com, v_jack, probes.
+If a chapter needs a part that is not in the library (transistor, IC...), add an accurate drawing to
+`template/components.js` (big + inline + sym) in the same commit, check its stills carefully, and add the
+part's facts (pinout etc.) to the fact sheet.
+
+## Reviewer prompt (Layer 2: give this to a fresh agent)
+> You are an independent electronics fact-checker. Read `reels/<dir>/reel.json`, `glossary.json`,
+> `style/voice.md`, `style/video.md` in this repo. You did not write this reel; assume it may contain errors.
+> 1. Open every source URL in the fact sheet (WebFetch) and confirm each claim is actually supported.
+>    Search for a second source when a number or claim rests on one.
+> 2. Check every voice line (English and Malayalam) and every on-screen text against the fact sheet:
+>    physics, values, units, polarity, abbreviations, formulas, worked examples (recompute), colour codes.
+> 3. Check that the Malayalam says exactly what the English says (no added/dropped claims) and reads as
+>    natural Kerala Malayalam with English tech terms.
+> 4. Check the visuals describe physically correct circuits (current direction, polarity, right parts).
+> 5. Run `python3 scripts/verify.py reels/<dir> --no-review` and include any errors.
+> Write `reels/<dir>/review.json`:
+> `{"reviewer":"independent-agent","verdict":"pass|fail","issues":[{"where":"scene 3","problem":"...","fix":"..."}],"checked_sources":["..."]}`
+> verdict is "pass" only if you found nothing false, unsupported, unsafe or mismatched. Do not edit reel.json.

@@ -1,0 +1,304 @@
+// Electropy component library: realistic drawings + schematic symbols, all as SVG strings.
+// big(c)        -> {w, h, svg, anchors:{name:[x,y]}}           upright/standalone view, origin top-left
+// inline(c, L)  -> {svg, anchors, span:[x0,x1]}                 for circuits: terminals at (0,0) and (L,0)
+// sym(c, L)     -> {svg}                                        schematic symbol, terminals at (0,0) and (L,0)
+// Values shown on parts (bands, readings) are computed in Python (prepare.py), never typed by hand.
+(function () {
+  const BAND = { black: '#1b1b1b', brown: '#7b4a1f', red: '#d42a2a', orange: '#f0801b', yellow: '#f2d21b',
+    green: '#2f9e49', blue: '#2b60d8', violet: '#8b3fd2', grey: '#8d8d8d', white: '#f1f1f1',
+    gold: 'url(#gGold)', silver: 'url(#gSilver)' };
+  const LEDC = { red: ['#ff3b30', '#b3161b'], green: ['#3ddc68', '#14803a'], blue: ['#4c8dff', '#1d4fc2'],
+    yellow: ['#ffd84a', '#c29b00'], white: ['#f4f7ff', '#b9c3d6'], orange: ['#ff9a2e', '#c25f00'] };
+  const LEAD = '#b9bec6', LEAD_D = '#8a9099', W = '#ffffff';
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let uid = 0; const id = p => `${p}${++uid}`;
+
+  // shared gradients, injected once into the page
+  const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc8a"/><stop offset=".5" stop-color="#c79a2e"/><stop offset="1" stop-color="#8a6516"/></linearGradient>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#aeb4bb"/><stop offset="1" stop-color="#6d737a"/></linearGradient>
+    <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1deb8"/><stop offset=".45" stop-color="#d7bf92"/><stop offset="1" stop-color="#9f8155"/></linearGradient>
+    <linearGradient id="gShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+    <linearGradient id="gLead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e9ee"/><stop offset="1" stop-color="#8a9099"/></linearGradient>
+    <linearGradient id="gLeadV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6e9ee"/><stop offset="1" stop-color="#8a9099"/></linearGradient>
+    <linearGradient id="gCase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c323b"/><stop offset=".5" stop-color="#3a414c"/><stop offset="1" stop-color="#242930"/></linearGradient>
+    <linearGradient id="gCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <radialGradient id="gGlow"><stop offset="0" stop-color="#ffb347" stop-opacity=".85"/><stop offset=".4" stop-color="#ff9a1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gGlass" cx=".4" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#cfe3ff" stop-opacity=".10"/><stop offset="1" stop-color="#cfe3ff" stop-opacity=".22"/></radialGradient>
+  </defs></svg>`;
+
+  // ------------------------------------------------------------------ resistor
+  const RBODY = 'M-170,0 C-170,-56 -150,-56 -120,-53 L-104,-42 L104,-42 L120,-53 C150,-56 170,-56 170,0 C170,56 150,56 120,53 L104,42 L-104,42 L-120,53 C-150,56 -170,56 -170,0 Z';
+  function resistorBody(c) {
+    const bands = c._bands || [];
+    const cp = id('rc');
+    const xs = bands.length === 5 ? [-140, -92, -52, -12, 128] : [-140, -84, -40, 128];
+    const bw = 22;
+    const b = bands.map((col, i) => `<rect x="${xs[i] - bw / 2}" y="-60" width="${bw}" height="120" fill="${BAND[col] || '#000'}" data-anchor="band${i + 1}"/>`).join('');
+    return `<clipPath id="${cp}"><path d="${RBODY}"/></clipPath>
+      <path d="${RBODY}" fill="${c.smd ? '#222' : 'url(#gBody)'}"/>
+      <g clip-path="url(#${cp})">${b}<rect x="-180" y="-60" width="360" height="120" fill="url(#gShine)"/></g>
+      <path d="${RBODY}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`;
+  }
+  function resistorBandAnchors(c, tx, ty, s) {
+    const xs = (c._bands || []).length === 5 ? [-140, -92, -52, -12, 128] : [-140, -84, -40, 128];
+    const a = {}; xs.forEach((x, i) => a['band' + (i + 1)] = [tx + x * s, ty - 50 * s]);
+    a.tolerance = a['band' + xs.length];
+    return a;
+  }
+
+  // ------------------------------------------------------------------ LED
+  function ledShape(c, x0, base) {
+    // dome + flange centred at x0; flange bottom at y=base. Returns svg and key points.
+    const [hi, lo] = LEDC[c.color || 'red'] || LEDC.red;
+    const on = c._on;
+    const r = 75, top = base - 22 - 150 - r; // dome top
+    const g = id('ld');
+    return {
+      svg: `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lo}" stop-opacity="${on ? .95 : .78}"/><stop offset=".35" stop-color="${hi}" stop-opacity="${on ? 1 : .62}"/><stop offset="1" stop-color="${lo}" stop-opacity="${on ? .95 : .82}"/></linearGradient></defs>
+      ${on ? `<circle cx="${x0}" cy="${top + r + 40}" r="260" fill="url(#gGlow)" class="glow"/>` : ''}
+      <path d="M${x0 - 75},${base - 22} L${x0 - 75},${top + r} A${r},${r} 0 0 1 ${x0 + 75},${top + r} L${x0 + 75},${base - 22} Z" fill="url(#${g})"/>
+      <!-- internal post (anode, left) and anvil (cathode, right) -->
+      <path d="M${x0 - 30},${base - 22} L${x0 - 30},${top + 155} L${x0 - 12},${top + 150}" stroke="#d9dde3" stroke-opacity=".75" stroke-width="7" fill="none"/>
+      <path d="M${x0 + 30},${base - 22} L${x0 + 30},${top + 175} L${x0 + 5},${top + 160} L${x0 + 5},${top + 148} L${x0 + 52},${top + 148} L${x0 + 52},${top + 160} L${x0 + 34},${top + 175}" stroke="#d9dde3" stroke-opacity=".75" stroke-width="6" fill="#c8ccd2" fill-opacity=".35"/>
+      <rect x="${x0 + 22}" y="${top + 141}" width="16" height="8" fill="#222" opacity=".8"/>
+      <path d="M${x0 - 12},${top + 150} Q${x0 + 8},${top + 118} ${x0 + 30},${top + 142}" stroke="#e8e8e8" stroke-width="2" fill="none" opacity=".8"/>
+      <!-- flange with flat edge on the cathode (right) side -->
+      <path d="M${x0 - 88},${base - 22} L${x0 + 76},${base - 22} L${x0 + 76},${base} L${x0 - 88},${base} Q${x0 - 92},${base - 11} ${x0 - 88},${base - 22} Z" fill="${lo}" fill-opacity="${on ? .95 : .85}"/>
+      <path d="M${x0 - 60},${top + r - 40} Q${x0 - 58},${top + 20} ${x0 - 20},${top + 8}" stroke="#fff" stroke-opacity=".55" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="${x0 - 75}" y="${top + r}" width="150" height="${base - 22 - top - r}" fill="url(#gCyl)" opacity=".7"/>`,
+      top, flat: [x0 + 76, base - 11]
+    };
+  }
+
+  // ------------------------------------------------------------------ parts
+  const P = {};
+
+  P.resistor = {
+    name: 'Resistor',
+    big(c) {
+      const svg = `<g>
+        <line x1="14" y1="100" x2="626" y2="100" stroke="#b9bec6" stroke-width="9" stroke-linecap="round"/>
+        <g transform="translate(320,100)">${resistorBody(c)}</g></g>`;
+      return { w: 640, h: 200, svg, anchors: { body: [320, 60], lead_left: [40, 100], lead_right: [600, 100], ...resistorBandAnchors(c, 320, 100, 1) } };
+    },
+    inline(c, L) {
+      const s = 0.62;
+      return { svg: `<line x1="0" y1="0" x2="${L}" y2="0" stroke="#b9bec6" stroke-width="6"/>
+        <g transform="translate(${L / 2},0) scale(${s})">${resistorBody(c)}</g>`,
+        anchors: { body: [L / 2, -36], ...resistorBandAnchors(c, L / 2, 0, s) }, span: [L / 2 - 108, L / 2 + 108], thick: 36 };
+    },
+    sym(c, L) {
+      const m = L / 2, w = 120, n = 6, st = w / n;
+      let d = `M0,0 L${m - w / 2},0`;
+      for (let i = 0; i < n; i++) d += ` L${m - w / 2 + st * (i + .5)},${i % 2 ? 22 : -22}`;
+      d += ` L${m + w / 2},0 L${L},0`;
+      return { svg: `<path d="${d}" stroke="${W}" stroke-width="5" fill="none" stroke-linejoin="round"/>` };
+    }
+  };
+
+  P.led = {
+    name: 'LED',
+    big(c) {
+      const s = ledShape(c, 180, 322);
+      const svg = `<g>
+        <line x1="150" y1="322" x2="150" y2="620" stroke="#b9bec6" stroke-width="10" stroke-linecap="round"/>
+        <line x1="210" y1="322" x2="210" y2="550" stroke="#b9bec6" stroke-width="10" stroke-linecap="round"/>
+        ${s.svg}</g>`;
+      return { w: 360, h: 640, svg, anchors: { dome: [180, 110], anode_leg: [150, 590], cathode_leg: [210, 525],
+        anode: [150, 450], cathode: [210, 450], flat_edge: s.flat, flange: [100, 311] } };
+    },
+    inline(c, L) {
+      // LED standing on its legs: anode leg to the left terminal, cathode leg to the right
+      const k = 0.56, m = L / 2, base = -40;
+      const s = ledShape(c, 0, 322);
+      const a = c.reversed ? 1 : -1;
+      return { svg: `<path d="M0,0 L${m - 13},0 L${m - 13},${base}" stroke="#b9bec6" stroke-width="6" fill="none" transform="${c.reversed ? `translate(${L},0) scale(-1,1)` : ''}"/>
+        <path d="M${L},0 L${m + 13},0 L${m + 13},${base}" stroke="#b9bec6" stroke-width="6" fill="none" transform="${c.reversed ? `translate(${L},0) scale(-1,1)` : ''}"/>
+        <g transform="translate(${m},${base}) scale(${c.reversed ? -k : k},${k}) translate(0,-322)">${s.svg}</g>`,
+        anchors: { dome: [m, base - 150], body: [m, base - 110] }, span: [m - 50, m + 50], thick: 200, perp: 1 };
+    },
+    sym(c, L) {
+      const m = L / 2;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linejoin="round">
+        <path d="M0,0 L${m - 30},0 M${m + 30},0 L${L},0"/>
+        <path d="M${m - 30},-32 L${m - 30},32 L${m + 26},0 Z" fill="${W}" fill-opacity=".0"/>
+        <path d="M${m + 30},-32 L${m + 30},32"/>
+        <path d="M${m + 2},-38 L${m + 26},-62 M${m + 26},-62 l-14,2 M${m + 26},-62 l-2,14"/>
+        <path d="M${m + 22},-30 L${m + 46},-54 M${m + 46},-54 l-14,2 M${m + 46},-54 l-2,14"/></g>` };
+    }
+  };
+
+  P.diode = {
+    name: 'Diode',
+    body(c) {
+      return `<rect x="-110" y="-38" width="220" height="76" rx="20" fill="#16181c"/>
+        <rect x="70" y="-38" width="22" height="76" fill="url(#gSilver)"/>
+        <rect x="-110" y="-38" width="220" height="76" rx="20" fill="url(#gShine)" opacity=".6"/>
+        ${c.part ? `<text x="-30" y="12" font-size="28" fill="#9aa0a8" text-anchor="middle" font-family="Nunito" font-weight="700">${esc(c.part)}</text>` : ''}`;
+    },
+    big(c) {
+      return { w: 640, h: 200, svg: `<line x1="14" y1="100" x2="626" y2="100" stroke="#b9bec6" stroke-width="9" stroke-linecap="round"/><g transform="translate(320,100)">${this.body(c)}</g>`,
+        anchors: { body: [300, 62], band: [401, 62], anode: [80, 100], cathode: [560, 100] } };
+    },
+    inline(c, L) {
+      const t = c.reversed ? `translate(${L / 2},0) scale(-0.55,0.55)` : `translate(${L / 2},0) scale(0.55)`;
+      return { svg: `<line x1="0" y1="0" x2="${L}" y2="0" stroke="#b9bec6" stroke-width="6"/><g transform="${t}">${this.body({ ...c, part: '' })}</g>`,
+        anchors: { body: [L / 2, -21] }, span: [L / 2 - 61, L / 2 + 61], thick: 22 };
+    },
+    sym(c, L) {
+      const m = L / 2;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 30},0 M${m + 30},0 L${L},0"/><path d="M${m - 30},-32 L${m - 30},32 L${m + 26},0 Z"/><path d="M${m + 30},-32 L${m + 30},32"/></g>` };
+    }
+  };
+
+  function cell(c) {
+    // cylindrical cell standing upright, + at top. Returns svg in a 200x520 box
+    const v = Number(c.volts);
+    const label = c.label || (v === 3.7 ? '3.7V Li-ion' : `${v}V`);
+    const sleeve = v === 3.7 ? '#2c5aa0' : '#1d2026';
+    return `<rect x="70" y="16" width="60" height="30" rx="6" fill="#c0c4c8"/>
+      <rect x="20" y="40" width="160" height="440" rx="18" fill="${sleeve}"/>
+      <rect x="20" y="40" width="160" height="120" rx="18" fill="${v === 3.7 ? '#3d72c4' : '#c9a43a'}" opacity="${v === 3.7 ? .0 : 1}"/>
+      <rect x="20" y="480" width="160" height="18" rx="6" fill="url(#gSilver)"/>
+      <rect x="20" y="40" width="160" height="440" rx="18" fill="url(#gCyl)"/>
+      <text x="100" y="${v === 3.7 ? 280 : 330}" font-size="44" fill="#fff" text-anchor="middle" font-family="Nunito" font-weight="900" transform="rotate(-90 100 ${v === 3.7 ? 280 : 330})">${esc(label)}</text>
+      <text x="100" y="118" font-size="56" fill="${v === 3.7 ? '#fff' : '#1b1b1b'}" text-anchor="middle" font-family="Nunito" font-weight="900">+</text>`;
+  }
+  function block9(c) {
+    // rectangular 9 V battery standing upright, snaps on top: small round = +, hexagonal = −
+    const v = Number(c.volts);
+    return `<rect x="10" y="70" width="240" height="420" rx="16" fill="#1d2026"/>
+      <rect x="10" y="70" width="240" height="150" rx="16" fill="#c9a43a"/>
+      <rect x="10" y="200" width="240" height="20" fill="#c9a43a"/>
+      <rect x="10" y="70" width="240" height="420" rx="16" fill="url(#gCyl)"/>
+      <rect x="20" y="52" width="220" height="24" rx="6" fill="#2a2e35"/>
+      <circle cx="75" cy="38" r="22" fill="url(#gSilver)"/><circle cx="75" cy="38" r="10" fill="#7a8087"/>
+      <path d="M155,14 l24,0 l14,24 l-14,24 l-24,0 l-14,-24 Z" fill="url(#gSilver)"/><circle cx="167" cy="38" r="12" fill="#7a8087"/>
+      <text x="75" y="160" font-size="50" fill="#1b1b1b" text-anchor="middle" font-family="Nunito" font-weight="900">+</text>
+      <text x="170" y="160" font-size="50" fill="#1b1b1b" text-anchor="middle" font-family="Nunito" font-weight="900">−</text>
+      <text x="130" y="380" font-size="72" fill="#fff" text-anchor="middle" font-family="Nunito" font-weight="900">${esc(c.label || `${v}V`)}</text>`;
+  }
+
+  P.battery = {
+    name: 'Battery',
+    isBlock(c) { const v = Number(c.volts); return !(v <= 1.6 || v === 3.7); },
+    big(c) {
+      if (this.isBlock(c)) return { w: 260, h: 500, svg: block9(c), anchors: { plus: [75, 30], minus: [167, 30], body: [130, 360] } };
+      return { w: 200, h: 520, svg: cell(c), anchors: { plus: [100, 22], minus: [100, 495], body: [100, 300] } };
+    },
+    sym(c, L) {
+      const m = L / 2;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 14},0 M${m + 14},0 L${L},0"/>
+        <path d="M${m - 14},-46 L${m - 14},46" stroke-width="6"/><path d="M${m + 14},-22 L${m + 14},22" stroke-width="11"/></g>
+        <text x="${m - 40}" y="-30" font-size="34" fill="${W}" font-family="Nunito" font-weight="900" text-anchor="middle">+</text>
+        <text x="${m + 42}" y="-30" font-size="34" fill="${W}" font-family="Nunito" font-weight="900" text-anchor="middle">−</text>` };
+    }
+  };
+
+  P.capacitor = {
+    name: 'Capacitor',
+    big(c) {
+      if (c.type === 'ceramic') {
+        return { w: 300, h: 520, svg: `<line x1="115" y1="250" x2="115" y2="500" stroke="#b9bec6" stroke-width="8"/><line x1="185" y1="250" x2="185" y2="500" stroke="#b9bec6" stroke-width="8"/>
+          <ellipse cx="150" cy="170" rx="120" ry="115" fill="#c8742a"/><ellipse cx="150" cy="170" rx="120" ry="115" fill="url(#gCyl)"/>
+          <text x="150" y="188" font-size="54" fill="#3a1d05" text-anchor="middle" font-family="Nunito" font-weight="900">${esc(c.code || '')}</text>`,
+          anchors: { body: [150, 80], leg_left: [115, 470], leg_right: [185, 470] } };
+      }
+      return { w: 300, h: 640, svg: `<line x1="120" y1="380" x2="120" y2="620" stroke="#b9bec6" stroke-width="9"/><line x1="180" y1="380" x2="180" y2="560" stroke="#b9bec6" stroke-width="9"/>
+        <rect x="60" y="40" width="180" height="345" rx="18" fill="#1f3f80"/>
+        <rect x="190" y="40" width="50" height="345" fill="#c7ccd4"/>
+        ${[90, 160, 230, 300].map(y => `<rect x="203" y="${y}" width="24" height="7" fill="#1f3f80"/>`).join('')}
+        <rect x="60" y="40" width="180" height="345" rx="18" fill="url(#gCyl)"/>
+        <ellipse cx="150" cy="44" rx="88" ry="10" fill="#aeb4bb"/><path d="M120,44 L180,44 M150,36 L150,52" stroke="#6d737a" stroke-width="4"/>
+        <text x="120" y="215" font-size="36" fill="#fff" text-anchor="middle" font-family="Nunito" font-weight="800" transform="rotate(-90 120 215)">${esc(c.label || '')}</text>`,
+        anchors: { body: [120, 120], stripe: [215, 120], plus_leg: [120, 600], minus_leg: [180, 540] } };
+    },
+    sym(c, L) {
+      const m = L / 2;
+      if (c.type === 'ceramic') return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 12},0 M${m + 12},0 L${L},0 M${m - 12},-40 L${m - 12},40 M${m + 12},-40 L${m + 12},40"/></g>` };
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 12},0 M${m + 20},0 L${L},0 M${m - 12},-40 L${m - 12},40 M${m + 28},-40 Q${m + 8},0 ${m + 28},40"/></g>
+        <text x="${m - 36}" y="-32" font-size="32" fill="${W}" font-family="Nunito" font-weight="900" text-anchor="middle">+</text>` };
+    }
+  };
+
+  P.bulb = {
+    name: 'Bulb',
+    glass(c, cx, cy) {
+      return `${c._on ? `<circle cx="${cx}" cy="${cy}" r="300" fill="url(#gGlow)" class="glow"/>` : ''}
+        <path d="M${cx - 55},${cy + 110} C${cx - 60},${cy + 70} ${cx - 120},${cy + 40} ${cx - 120},${cy - 30} A120,120 0 1 1 ${cx + 120},${cy - 30} C${cx + 120},${cy + 40} ${cx + 60},${cy + 70} ${cx + 55},${cy + 110} Z" fill="url(#gGlass)" stroke="#dfe8f5" stroke-opacity=".6" stroke-width="3"/>
+        <path d="M${cx - 18},${cy + 110} L${cx - 22},${cy - 10} M${cx + 18},${cy + 110} L${cx + 22},${cy - 10}" stroke="#9aa0a8" stroke-width="4"/>
+        <path d="M${cx - 22},${cy - 10} l8,-14 l8,14 l8,-14 l8,14 l8,-14 l8,14" stroke="${c._on ? '#ffd27a' : '#7c6a55'}" stroke-width="5" fill="none"/>
+        <rect x="${cx - 56}" y="${cy + 108}" width="112" height="78" rx="6" fill="url(#gSilver)"/>
+        ${[120, 140, 160].map(y => `<path d="M${cx - 56},${cy + y} L${cx + 56},${cy + y + 8}" stroke="#6d737a" stroke-width="5"/>`).join('')}
+        <path d="M${cx - 30},${cy + 186} L${cx + 30},${cy + 186} L${cx + 12},${cy + 206} L${cx - 12},${cy + 206} Z" fill="#2a2e35"/>
+        <circle cx="${cx}" cy="${cy + 210}" r="9" fill="url(#gSilver)"/>`;
+    },
+    big(c) { return { w: 300, h: 560, svg: this.glass(c, 150, 200), anchors: { glass: [150, 120], filament: [150, 185], base: [150, 340] } }; },
+    inline(c, L) {
+      const m = L / 2, k = 0.5;
+      return { svg: `<path d="M0,0 L${m - 30},0 L${m - 30},-24 M${L},0 L${m + 30},0 L${m + 30},-24" stroke="#b9bec6" stroke-width="6" fill="none"/>
+        <rect x="${m - 46}" y="-30" width="92" height="22" rx="5" fill="#3a414c"/>
+        <g transform="translate(${m},-28) scale(${k}) translate(0,-215)">${this.glass(c, 0, 0)}</g>`,
+        anchors: { glass: [m, -170], body: [m, -150] }, span: [m - 46, m + 46], thick: 230, perp: 1 };
+    },
+    sym(c, L) {
+      const m = L / 2;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 38},0 M${m + 38},0 L${L},0"/><circle cx="${m}" cy="0" r="38"/><path d="M${m - 27},-27 L${m + 27},27 M${m + 27},-27 L${m - 27},27"/></g>` };
+    }
+  };
+
+  P.switch = {
+    name: 'Switch',
+    big(c) {
+      const ang = c.closed ? 25 : -25;
+      return { w: 360, h: 400, svg: `<rect x="40" y="170" width="280" height="150" rx="20" fill="url(#gCase)"/>
+        <rect x="60" y="150" width="240" height="30" rx="10" fill="#4a515c"/>
+        <g transform="rotate(${ang} 180 165)"><rect x="166" y="20" width="28" height="150" rx="14" fill="url(#gSilver)"/></g>
+        <text x="90" y="268" font-size="30" fill="#9aa0a8" font-family="Nunito" font-weight="800" text-anchor="middle">OFF</text>
+        <text x="270" y="268" font-size="30" fill="#9aa0a8" font-family="Nunito" font-weight="800" text-anchor="middle">ON</text>
+        <rect x="110" y="320" width="24" height="60" fill="#b9bec6"/><rect x="226" y="320" width="24" height="60" fill="#b9bec6"/>`,
+        anchors: { lever: [180, 60], body: [180, 240], terminals: [180, 370] } };
+    },
+    inline(c, L) { return Object.assign(this.sym(c, L), { anchors: { body: [L / 2, -40] }, span: [L / 2 - 50, L / 2 + 50], thick: 40, schematic: 1 }); },
+    sym(c, L) {
+      const m = L / 2;
+      const lever = c.closed ? `L${m + 50},0` : `L${m + 44},-44`;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"><path d="M0,0 L${m - 50},0 ${lever} M${m + 50},0 L${L},0"/></g>
+        <circle cx="${m - 50}" cy="0" r="9" fill="${W}"/><circle cx="${m + 50}" cy="0" r="9" fill="${W}"/>` };
+    }
+  };
+
+  P.multimeter = {
+    name: 'Multimeter',
+    big(c) {
+      const mode = c.mode || 'V';
+      const pos = { OFF: -90, 'V~': -40, V: 0, 'Ω': 45, A: 120, mA: 150 };
+      const ang = pos[mode] ?? 0;
+      const marks = [['OFF', -90], ['V~', -40], ['V⎓', 0], ['Ω', 45], ['A', 120]];
+      const reading = esc(c._reading || c.reading || '0.00');
+      return { w: 420, h: 760, svg: `<rect x="10" y="10" width="400" height="660" rx="44" fill="#3b414b"/>
+        <rect x="34" y="34" width="352" height="612" rx="28" fill="url(#gCase)"/>
+        <rect x="64" y="64" width="292" height="128" rx="12" fill="#c5d0bd"/>
+        <rect x="64" y="64" width="292" height="128" rx="12" fill="url(#gShine)" opacity=".4"/>
+        <text x="336" y="160" font-size="74" fill="#1b211a" text-anchor="end" font-family="Barlow Condensed" font-weight="700" font-style="italic">${reading}</text>
+        <circle cx="210" cy="360" r="118" fill="#22272e" stroke="#4a515c" stroke-width="6"/>
+        ${marks.map(([t, a]) => { const r = 148, x = 210 + r * Math.sin(a * Math.PI / 180), y = 360 - r * Math.cos(a * Math.PI / 180);
+          return `<text x="${x}" y="${y + 10}" font-size="28" fill="${(t === mode || (t === 'V⎓' && mode === 'V')) ? '#FFD400' : '#c9ced6'}" text-anchor="middle" font-family="Nunito" font-weight="800">${t}</text>`; }).join('')}
+        <g transform="rotate(${ang} 210 360)"><rect x="196" y="252" width="28" height="216" rx="14" fill="#3e4550"/><path d="M210,256 L210,300" stroke="#FFD400" stroke-width="8" stroke-linecap="round"/></g>
+        ${[[110, '10A', '#c62828'], [210, 'COM', '#111'], [310, 'VΩmA', '#c62828']].map(([x, t, col]) => `<circle cx="${x}" cy="580" r="24" fill="#111" stroke="${col === '#111' ? '#555' : col}" stroke-width="7"/><text x="${x}" y="545" font-size="22" fill="#c9ced6" text-anchor="middle" font-family="Nunito" font-weight="800">${t}</text>`).join('')}
+        <path d="M210,580 C210,700 120,690 80,750" stroke="#1a1a1a" stroke-width="12" fill="none"/><path d="M210,580 C210,700 120,690 80,750" stroke="#555" stroke-width="3" fill="none"/>
+        <path d="M310,580 C310,700 360,690 380,750" stroke="#c62828" stroke-width="12" fill="none"/>`,
+        anchors: { display: [210, 128], dial: [210, 360], com: [210, 580], v_jack: [310, 580], probes: [230, 720] } };
+    },
+    sym(c, L) {
+      const m = L / 2, t = { V: 'V', A: 'A', 'Ω': 'Ω' }[c.mode || 'V'] || 'V';
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 40},0 M${m + 40},0 L${L},0"/><circle cx="${m}" cy="0" r="40"/></g>
+        <text x="${m}" y="14" font-size="40" fill="${W}" text-anchor="middle" font-family="Nunito" font-weight="900">${t}</text>` };
+    }
+  };
+
+  window.EPY_PARTS = P;
+  window.EPY_DEFS = DEFS;
+  window.EPY_esc = esc;
+})();
