@@ -23,7 +23,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#06090e;font-fam
 .bokeh{position:absolute;border-radius:50%;filter:blur(38px)}
 #photo{position:absolute;inset:0;background-size:cover;background-position:center 60%;display:none}
 #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,.92) 0%,rgba(5,8,12,.75) 30%,rgba(5,8,12,.05) 48%,rgba(5,8,12,0) 85%,rgba(5,8,12,.55) 100%)}
-#logo{position:absolute;left:60px;top:66px;width:152px;height:152px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.6)}
+#logo{position:absolute;left:60px;top:66px;width:152px;height:152px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
 #series{position:absolute;right:66px;top:126px;display:flex;align-items:center;gap:22px;font-weight:600;font-size:37px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 #series .sep{width:4px;height:42px;background:#fff;border-radius:2px}
 #series .n{background:#FFD400;color:#0A0E14;font-weight:600;font-size:34px;border-radius:14px;padding:4px 20px 2px;min-width:80px;text-align:center}
@@ -108,14 +108,12 @@ if (T.image) {           // a real photo: full-bleed behind everything, darkened
     const cx = items.length > 1 ? W * 0.42 : W / 2;
     const x = cx - m.w / 2, y = floorY - m.h - (wide ? 120 : 10);
     svg += `<ellipse cx="${cx}" cy="${y + m.h * .45}" rx="${Math.max(m.w, 300) * .75}" ry="${m.h * .6 + 80}" fill="url(#rim)"/>`;
-    svg += `<ellipse cx="${cx}" cy="${floorY + 8}" rx="${Math.min(m.w * .5, 330)}" ry="26" fill="#000" opacity=".7" style="filter:blur(12px)"/>`;
-    svg += `<g transform="translate(${x},${y}) rotate(${wide ? -10 : 0} ${m.w / 2} ${m.h / 2}) scale(${m.sc})" style="filter:drop-shadow(0 30px 40px rgba(0,0,0,.65)) drop-shadow(0 0 2px rgba(255,255,255,.15))">${m.b.svg}</g>`;
+    svg += `<g transform="translate(${x},${y}) rotate(${wide ? -10 : 0} ${m.w / 2} ${m.h / 2}) scale(${m.sc})">${m.b.svg}</g>`;
     items.slice(1, 3).forEach((c, i) => {
       const cb = P[c.kind].big(c), sw = cb.w > cb.h * 1.4;
       const sp = big(c, sw ? 420 : 240, sw ? 150 : 430, 1.2);
       const sx = W * (0.74 - i * 0.1) - sp.w / 2, sy = floorY - sp.h + (sw ? -30 : 40);
-      svg += `<ellipse cx="${sx + sp.w / 2}" cy="${floorY + 40}" rx="${sp.w * .45}" ry="16" fill="#000" opacity=".6" style="filter:blur(10px)"/>`;
-      svg += `<g transform="translate(${sx},${sy}) rotate(${sw ? -16 : 0} ${sp.w / 2} ${sp.h / 2}) scale(${sp.sc})" style="filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))">${sp.b.svg}</g>`;
+      svg += `<g transform="translate(${sx},${sy}) rotate(${sw ? -16 : 0} ${sp.w / 2} ${sp.h / 2}) scale(${sp.sc})">${sp.b.svg}</g>`;
     });
   }
   $('#hero').style.top = heroTop + 'px'; $('#hero').style.height = H + 'px';
