@@ -55,6 +55,8 @@ def _gemini_one(parts, model, key, temperature):
             r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=300)
         except requests.RequestException as e:
             last = str(e); time.sleep(20); continue
+        if r.status_code == 429 and ("quota" in r.text.lower() or attempt >= 1):
+            raise _Refused(f"429 quota used up for {model}")          # daily free quota: try the next model
         if r.status_code in (429, 500, 503):
             last = f"{r.status_code} {r.text[:200]}"; time.sleep(30 * (attempt + 1)); continue
         if r.status_code in (400, 403, 404):

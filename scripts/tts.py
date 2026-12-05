@@ -35,6 +35,8 @@ def gemini_tts(text, voice, model, key):
     last = None
     for attempt in range(6):
         r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=300)
+        if r.status_code == 429 and "quota" in r.text.lower():
+            r.raise_for_status()                                       # daily quota: let the caller try the next model
         if r.status_code in (429, 500, 503):
             last = f"{r.status_code} {r.text[:200]}"
             wait = 30 * (attempt + 1); print(f"Gemini TTS {r.status_code}, retry in {wait}s"); time.sleep(wait); continue
@@ -104,7 +106,7 @@ def main():
                     got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"])
                     secs = len(got) / 2 / RATE
                     print(f"TTS model {m}, take {take + 1}: {secs:.1f}s (script suggests about {expect:.0f}s)")
-                    if 0.55 * expect <= secs <= 1.45 * expect:
+                    if 0.6 * expect <= secs <= 1.35 * expect:
                         pcm = got; break
                     last = f"take {take + 1} was {secs:.0f}s for a script of about {expect:.0f}s"
                 if pcm is not None:
