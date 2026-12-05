@@ -48,6 +48,7 @@ jobs:
           ARGS=""
           if [ "${{ inputs.approve }}" = "true" ]; then ARGS="--approve"; fi
           if [ -n "${{ inputs.reel }}" ]; then rm -f "${{ inputs.reel }}/status.json"; fi
+          python -c "import sys; sys.path.insert(0,'scripts'); import models; print('models:', [m['name'] for m in models.available()])" || true
           python scripts/process_reels.py $ARGS ${{ inputs.reel }}
       - name: Keep videos for download (14 days)
         if: always()

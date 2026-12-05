@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prepare import resolve_visual  # noqa: E402
 from verify import screen_texts  # noqa: E402
 import electro as E  # noqa: E402
+from models import pick  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = {"type": "OBJECT", "properties": {
@@ -140,12 +141,12 @@ def review(reel_dir):
     reel = json.loads((Path(reel_dir) / "reel.json").read_text(encoding="utf-8"))
     facts = "\n".join(f"[{f['id']}] {f['claim']} (sources: {', '.join(f['sources'])})" for f in reel["fact_sheet"])
     prompt = REVIEW_PROMPT.format(topic=reel["topic"], facts=facts, reel=summary(reel))
-    model = os.environ.get("GEMINI_REVIEW_MODEL") or cfg()["checks"]["review_model"]
     try:
+        model = pick("review", cfg()["checks"].get("review_model"))
         res = result(gemini([{"text": prompt}], model, os.environ["GEMINI_API_KEY"]))
     except Exception as e:
         res = {"ok": False, "verdict": "fail", "issues": [{"severity": "error", "where": "ai review", "problem": f"could not run: {e}"}]}
-    res["model"] = model
+    res["model"] = locals().get("model")
     save(reel_dir, "ai_review.json", res)
     print("AI review:", "PASS" if res["ok"] else "FAIL", json.dumps(res.get("issues", []), ensure_ascii=False)[:1500])
     return res
@@ -156,14 +157,15 @@ def audio(reel_dir, lang):
     script = "\n".join(f"{i + 1}.{j + 1} {l}" for i, s in enumerate(reel["scenes"]) for j, l in enumerate(s[lang]))
     wav = (Path(reel_dir) / "out" / lang / "voice.wav").read_bytes()
     language = cfg()["accounts"][lang]["language"]
-    model = os.environ.get("GEMINI_REVIEW_MODEL") or cfg()["checks"]["review_model"]
+    model = None
     parts = [{"text": AUDIO_PROMPT.format(language=language, script=script)},
              {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav).decode()}}]
     try:
+        model = pick("review", cfg()["checks"].get("review_model"))
         res = result(gemini(parts, model, os.environ["GEMINI_API_KEY"]))
     except Exception as e:
         res = {"ok": False, "verdict": "fail", "issues": [{"severity": "error", "where": "audio check", "problem": f"could not run: {e}"}]}
-    res["model"] = model
+    res["model"] = locals().get("model")
     save(reel_dir, f"audio_{lang}.json", res)
     print(f"Audio check [{lang}]:", "PASS" if res["ok"] else "FAIL", json.dumps(res.get("issues", []), ensure_ascii=False)[:1500])
     return res

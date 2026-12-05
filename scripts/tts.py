@@ -90,8 +90,8 @@ def main():
         n = sum(weight(l) for ls in scenes for l in ls)
         pcm = b"\x00\x00" * int(n * (0.062 if lang == "en" else 0.07) * RATE)
     else:
-        pcm = gemini_tts(text, c["voice"]["speaker"], os.environ.get("GEMINI_TTS_MODEL") or c["voice"]["tts_model"],
-                         os.environ["GEMINI_API_KEY"])
+        from models import pick
+        pcm = gemini_tts(text, c["voice"]["speaker"], pick("tts", c["voice"].get("tts_model")), os.environ["GEMINI_API_KEY"])
     raw = out / "voice_raw.wav"
     with wave.open(str(raw), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(pcm)
