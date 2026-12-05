@@ -141,3 +141,23 @@ def build(reel, lang, timings, cfg):
     th["visual"] = resolve_visual(th.get("visual"))
     th.setdefault("tag", reel.get("tag") or f"CHAPTER {int(reel.get('chapter', 0)):02d}")
     return {"lang": lang, "handle": acc["handle"], "total": timings["total"], "scenes": scenes, "thumbnail": th}
+
+
+def thumb_data(reel, reel_dir=None):
+    """Data for template/thumbnail.html: chapter badge, tag, two-part title, subtitle, hero part(s) or photo."""
+    th = copy.deepcopy(reel.get("thumbnail", {}))
+    hero = th.get("hero") or []
+    hero = hero if isinstance(hero, list) else [hero]
+    for c in hero:
+        resolve_component(c)
+    out = {"chapter": reel.get("chapter", ""), "tag": th.get("tag", "The basics"), "pre": th.get("pre", ""),
+           "title": th.get("title", ""), "subtitle": th.get("subtitle", ""), "hero": hero}
+    if th.get("image") and reel_dir is not None:
+        from pathlib import Path
+        img = Path(reel_dir) / th["image"]
+        if img.exists():
+            out["image"] = img.resolve().as_uri()
+    root = __import__("pathlib").Path(__file__).resolve().parent.parent
+    if (root / "template" / "logo.png").exists():
+        out["logo"] = "logo.png"
+    return out

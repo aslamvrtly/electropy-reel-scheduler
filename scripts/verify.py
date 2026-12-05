@@ -84,8 +84,12 @@ def screen_texts(reel):
             out.append((f"scene {i + 1} tag", s["tag"]))
         vis_texts(s.get("visual"), f"scene {i + 1}")
     th = reel.get("thumbnail", {})
-    out.append(("thumbnail heading", th.get("heading", "")))
+    for k in ("tag", "pre", "title", "subtitle", "heading"):
+        if th.get(k):
+            out.append((f"thumbnail {k}", th[k]))
     vis_texts(th.get("visual"), "thumbnail")
+    hero = th.get("hero") or []
+    vis_texts({"type": "parts", "parts": hero if isinstance(hero, list) else [hero]}, "thumbnail hero")
     return out
 
 
@@ -122,6 +126,9 @@ class Checker:
     # ------------------------------------------------------------ structure
     def structure(self):
         r = self.reel
+        th = r.get("thumbnail", {})
+        if not th.get("title") or not th.get("hero") and not th.get("image"):
+            self.err("thumbnail needs 'title' and a 'hero' part (or an 'image' file)")
         for k in ("date", "publish_at", "chapter", "topic", "title", "fact_sheet", "scenes", "thumbnail", "caption", "hashtags"):
             if k not in r:
                 self.err(f"missing '{k}'")
@@ -190,6 +197,9 @@ class Checker:
         self.add_num(r.get("chapter", 0))
         allv = [(f"scene {i + 1}", s.get("visual"), s) for i, s in enumerate(r["scenes"])]
         allv.append(("thumbnail", r.get("thumbnail", {}).get("visual"), None))
+        hero = r.get("thumbnail", {}).get("hero") or []
+        if hero:
+            allv.append(("thumbnail hero", {"type": "parts", "parts": hero if isinstance(hero, list) else [hero]}, None))
         for where, v, scene in allv:
             if not v:
                 continue

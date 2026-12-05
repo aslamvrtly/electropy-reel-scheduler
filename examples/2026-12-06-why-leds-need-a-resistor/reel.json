@@ -470,39 +470,23 @@
   }
  ],
  "thumbnail": {
-  "heading": "Why LEDs **burn out**",
-  "visual": {
-   "type": "circuit",
-   "battery": {
-    "kind": "battery",
-    "id": "b1",
-    "volts": 9
+  "tag": "The basics",
+  "pre": "Why do LEDs",
+  "title": "Burn out?",
+  "subtitle": "And the tiny part that saves them",
+  "hero": [
+   {
+    "kind": "resistor",
+    "id": "r1",
+    "ohms": 390
    },
-   "top": [
-    {
-     "kind": "resistor",
-     "id": "r1",
-     "ohms": 390
-    }
-   ],
-   "branches": [
-    [
-     {
-      "kind": "led",
-      "id": "d1",
-      "color": "red",
-      "vf": 2.0
-     }
-    ]
-   ],
-   "labels": [
-    {
-     "target": "r1",
-     "show": "value",
-     "side": "below"
-    }
-   ]
-  }
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   }
+  ]
  },
  "caption": {
   "en": "Why does an LED burn out on a 9 V battery? 🔴\n\nIt needs about 2 V and up to about 20 mA. Without a resistor, nothing limits the current. Here's how to pick the right resistor with R = (Vs − Vf) / I.\n\nChapter 1 of learning electronics from zero. Save it for your next circuit ⚡",

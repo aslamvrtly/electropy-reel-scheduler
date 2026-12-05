@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:500;font-style:italic;src:url(fonts/poppins-latin-500-italic.woff2)}
+@font-face{font-family:Poppins;font-weight:600;font-style:italic;src:url(fonts/poppins-latin-600-italic.woff2)}
+@font-face{font-family:Poppins;font-weight:800;font-style:italic;src:url(fonts/poppins-latin-800-italic.woff2)}
+@font-face{font-family:Poppins;font-weight:900;font-style:italic;src:url(fonts/poppins-latin-900-italic.woff2)}
+@font-face{font-family:Poppins;font-weight:500;src:url(fonts/poppins-latin-500-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06090e;font-family:Poppins,sans-serif;color:#fff}
+#bg{position:absolute;inset:0;background:
+  radial-gradient(520px 420px at 82% 70%,rgba(255,170,60,.16),transparent 70%),
+  radial-gradient(600px 500px at 12% 48%,rgba(255,120,40,.10),transparent 70%),
+  radial-gradient(700px 600px at 50% 62%,rgba(60,90,140,.30),transparent 70%),
+  linear-gradient(180deg,#0b1119 0%,#070a10 55%,#05070b 100%)}
+.bokeh{position:absolute;border-radius:50%;filter:blur(38px)}
+#photo{position:absolute;inset:0;background-size:cover;background-position:center 60%;display:none}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,12,.92) 0%,rgba(5,8,12,.75) 30%,rgba(5,8,12,.05) 48%,rgba(5,8,12,0) 85%,rgba(5,8,12,.55) 100%)}
+#logo{position:absolute;left:60px;top:66px;width:152px;height:152px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.6)}
+#series{position:absolute;right:66px;top:126px;display:flex;align-items:center;gap:22px;font-weight:600;font-size:37px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#series .sep{width:4px;height:42px;background:#fff;border-radius:2px}
+#series .n{background:#FFD400;color:#0A0E14;font-weight:600;font-size:34px;border-radius:14px;padding:4px 20px 2px;min-width:80px;text-align:center}
+#tag{position:absolute;top:318px;left:0;right:0;text-align:center;color:#FFD400;font-weight:500;font-size:40px;letter-spacing:.42em;padding-left:.42em}
+#pre{position:absolute;top:378px;left:40px;right:40px;text-align:center;font-weight:900;font-style:italic;font-size:92px;line-height:1.05;letter-spacing:-.02em;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#title{position:absolute;top:470px;left:30px;right:30px;text-align:center;font-weight:900;font-style:italic;color:#FFD400;line-height:1;letter-spacing:-.025em;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+#sub{position:absolute;left:40px;right:40px;text-align:center;font-weight:500;font-style:italic;font-size:38px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#bar{position:absolute;left:50%;width:134px;height:10px;margin-left:-67px;background:#FFD400;border-radius:5px}
+#hero{position:absolute;left:0;right:0;top:760px;height:960px}
+#hero svg{position:absolute;inset:0;overflow:visible}
+#save{position:absolute;right:66px;bottom:112px;display:flex;align-items:center;gap:26px;font-weight:500;font-size:37px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+</style></head>
+<body>
+<div id="bg"></div><div id="photo"></div><div id="shade"></div>
+<div id="hero"></div>
+<img id="logo" src="logo.svg">
+<div id="series"><span>Electronics</span><span class="sep"></span><span class="n" id="num"></span></div>
+<div id="tag"></div><div id="pre"></div><div id="title"></div><div id="sub"></div><div id="bar"></div>
+<div id="save"><svg width="40" height="52" viewBox="0 0 40 52"><path d="M4,3 h32 v45 l-16,-12 l-16,12 z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>Save for later</div>
+<script src="components.js"></script>
+<script>
+// window.THUMB = {chapter, tag, pre, title, subtitle, image (file url) | hero (component or list), logo}
+const T = window.THUMB, P = EPY_PARTS;
+document.body.insertAdjacentHTML('afterbegin', EPY_DEFS);
+const $ = s => document.querySelector(s);
+if (T.logo) $('#logo').src = T.logo;
+$('#num').textContent = String(T.chapter);
+$('#tag').textContent = (T.tag || 'THE BASICS').toUpperCase();
+$('#pre').textContent = (T.pre || '').toUpperCase();
+const title = (T.title || '').toUpperCase();
+// fit the big yellow title on one or two lines
+const ctx = document.createElement('canvas').getContext('2d');
+let fs = 190; const maxW = 1000;
+const fits = s => { ctx.font = `italic 900 ${s}px Poppins`; return title.split('\n').every(l => ctx.measureText(l).width <= maxW); };
+while (fs > 90 && !fits(fs)) fs -= 4;
+let lines = 1;
+if (fs < 130 && title.includes(' ')) { // break into two lines and refit
+  const w = title.split(' '); let best = null;
+  for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '); const d = Math.abs(a.length - b.length); if (!best || d < best.d) best = { d, t: a + '\n' + b }; }
+  $('#title').innerText = best.t; fs = 170; const ls = best.t.split('\n');
+  while (fs > 80 && !ls.every(l => { ctx.font = `italic 900 ${fs}px Poppins`; return ctx.measureText(l).width <= maxW; })) fs -= 4;
+  lines = 2;
+} else $('#title').textContent = title;
+if (!T.pre) $('#title').style.top = '400px';
+$('#title').style.fontSize = fs + 'px';
+const titleBottom = (T.pre ? 470 : 400) + fs * 1.0 * lines + 10;
+$('#sub').textContent = T.subtitle || '';
+$('#sub').style.top = (titleBottom + 6) + 'px';
+$('#bar').style.top = (titleBottom + (T.subtitle ? 82 : 20)) + 'px';
+const heroTop = titleBottom + (T.subtitle ? 140 : 80);
+
+// bokeh lights
+[[880, 1350, 140, 'rgba(255,175,70,.35)'], [140, 1100, 120, 'rgba(255,120,50,.22)'], [960, 820, 90, 'rgba(120,170,255,.25)'], [600, 1640, 160, 'rgba(255,170,60,.18)'], [80, 1550, 100, 'rgba(90,130,200,.22)']]
+  .forEach(([x, y, r, c]) => { const d = document.createElement('div'); d.className = 'bokeh'; Object.assign(d.style, { left: x - r + 'px', top: y - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px', background: c }); $('#bg').appendChild(d); });
+
+if (T.image) {           // a real photo: full-bleed behind everything, darkened at the top for the text
+  const p = $('#photo'); p.style.display = 'block'; p.style.backgroundImage = `url("${T.image}")`;
+} else {                 // drawn hero: the chapter's main part, big, with a soft glow and floor reflection
+  const items = Array.isArray(T.hero) ? T.hero : (T.hero ? [T.hero] : []);
+  const H = 1720 - heroTop, W = 1080; let svg = `<svg width="${W}" height="${H}">`;
+  svg += `<ellipse cx="${W / 2}" cy="${H * .52}" rx="420" ry="360" fill="rgba(90,120,170,.18)" style="filter:blur(40px)"/>`;
+  const n = items.length;
+  items.forEach((c, i) => {
+    const b = P[c.kind].big(c); const slotW = (W - 120) / n;
+    const s = Math.min((slotW - 40) / b.w, (H - 140) / b.h, 1.9);
+    const x = 60 + slotW * i + (slotW - b.w * s) / 2, y = (H - 60 - b.h * s) / 2 + 10;
+    svg += `<ellipse cx="${x + b.w * s / 2}" cy="${y + b.h * s + 24}" rx="${b.w * s * .45}" ry="22" fill="rgba(0,0,0,.55)" style="filter:blur(10px)"/>`;
+    svg += `<g transform="translate(${x},${y}) scale(${s})" style="filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))">${b.svg}</g>`;
+  });
+  $('#hero').style.top = heroTop + 'px'; $('#hero').style.height = H + 'px';
+  $('#hero').innerHTML = svg + '</svg>';
+}
+</script></body></html>

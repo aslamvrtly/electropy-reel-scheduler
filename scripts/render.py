@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prepare import build  # noqa: E402
+from prepare import build, thumb_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FPS = int(os.environ.get("REEL_FPS", "30"))
@@ -37,6 +37,21 @@ def open_page(p, data):
     return browser, page
 
 
+def render_cover(p, reel_dir, reel, path):
+    """Cover in the owner's template (template/thumbnail.html), same for both languages."""
+    browser = launch(p)
+    page = browser.new_page(viewport={"width": 1080, "height": 1920})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.add_init_script("window.THUMB = " + json.dumps(thumb_data(reel, reel_dir), ensure_ascii=False) + ";")
+    page.goto((ROOT / "template" / "thumbnail.html").as_uri())
+    page.evaluate("document.fonts.ready"); page.wait_for_timeout(400)
+    if errors:
+        raise RuntimeError("thumbnail template error: " + "; ".join(errors))
+    page.screenshot(path=str(path), type="jpeg" if str(path).endswith(".jpg") else "png", **({"quality": 93} if str(path).endswith(".jpg") else {}))
+    browser.close()
+
+
 def main():
     reel_dir, lang = Path(sys.argv[1]).resolve(), sys.argv[2]
     stills = "--stills" in sys.argv
@@ -54,12 +69,11 @@ def main():
                 t = sc["end"] - 0.4 if i < len(tim["scenes"]) - 1 else total - 0.2
                 page.evaluate(f"renderAt({t:.3f})")
                 page.screenshot(path=str(out / "stills" / f"scene{i + 1:02d}.png"))
-            page.evaluate("renderThumb()")
-            page.screenshot(path=str(out / "stills" / "thumbnail.png"))
-            browser.close(); print("stills in", out / "stills"); return
-        page.evaluate("renderThumb()")
-        page.screenshot(path=str(out / "thumbnail.jpg"), type="jpeg", quality=92)
+            browser.close()
+            render_cover(p, reel_dir, reel, out / "stills" / "thumbnail.png")
+            print("stills in", out / "stills"); return
         browser.close()
+        render_cover(p, reel_dir, reel, out / "thumbnail.jpg")
         browser, page = open_page(p, data)
         mp4 = out / "reel.mp4"
         ff = subprocess.Popen([

@@ -105,7 +105,7 @@ def process(d, dry, no_post, approve):
     if len(done) == len(LANGS):
         return finish(d, reel, st, "uploaded", reasons, dry)
     if any(st["posts"].get(l, {}).get("status") == "not_posted" for l in LANGS):
-        return finish(d, reel, st, "rendered", ["portal API not set up yet"], dry)
+        return finish(d, reel, st, "rendered", ["YKW_API_TOKEN secret not set yet"], dry)
     return finish(d, reel, st, "partial", [f"{l}: {st['posts'].get(l)}" for l in LANGS if l not in done], dry)
 
 

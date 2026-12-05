@@ -34,13 +34,14 @@ overridden; code checks never can): Actions -> "Check, build and post reels" -> 
    `apps-script/Code.gs` -> Save. Project Settings -> Script properties -> `TOKEN` = a long random password.
    Deploy -> New deployment -> Web app -> Execute as **Me**, access **Anyone** -> copy the URL.
 2. **GitHub secrets** (repo Settings -> Secrets and variables -> Actions):
-   `GEMINI_API_KEY`, `SHEET_WEBAPP_URL`, `SHEET_TOKEN`, `PORTAL_API_URL`, `PORTAL_API_TOKEN`.
+   `GEMINI_API_KEY`, `SHEET_WEBAPP_URL`, `SHEET_TOKEN`, `YKW_API_TOKEN` (make it in your studio: API page).
    Optional variables: `GEMINI_TTS_MODEL`, `GEMINI_REVIEW_MODEL` (to switch models without code changes).
-3. **Portal**: `scripts/post.py` sends one multipart request per language (fields listed at the top of that file).
-   Adjust it to your portal's real API.
+3. **Studio**: `scripts/post.py` schedules each language on studio.youknowwhy.co (`/api/v1/posts`) to its 3
+   accounts by id (see `config.json`). `ref` = reel folder + language, so a re-run never posts twice.
+   Your studio server must be running at post time. YouTube's free quota is about 6 uploads a day (this uses 2).
 4. Run "Sync topics from Google Sheet" once by hand to create `schedule.json`.
 
-Until `PORTAL_API_URL` is set, reels are checked and rendered but not posted (Status: `Rendered (not posted)`).
+Until `YKW_API_TOKEN` is set, reels are checked and rendered but not posted (Status: `Rendered (not posted)`).
 
 ## Local test
 ```

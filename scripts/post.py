@@ -1,16 +1,12 @@
-"""Send a finished reel to Aslam's portal, which schedules it on Instagram, YouTube and Facebook.
+"""Schedule a finished reel on the owner's studio (studio.youknowwhy.co), which posts it to
+Instagram, Facebook and YouTube at publish_at.
 
-Env: PORTAL_API_URL, PORTAL_API_TOKEN.  Usage: python scripts/post.py reels/<dir> <en|ml>
-Request: POST PORTAL_API_URL  (Authorization: Bearer PORTAL_API_TOKEN), multipart/form-data:
-  video        out/<lang>/reel.mp4  (H.264/AAC, 1080x1920)
-  thumbnail    out/<lang>/thumbnail.jpg (1080x1920)
-  account      config accounts.<lang>.portal_account  (e.g. electropy_ / electropy.malayalam)
-  platforms    comma list, e.g. instagram,youtube,facebook
-  title        YouTube title
-  caption      caption + hashtags
-  publish_at   ISO 8601 with offset, e.g. 2026-12-06T19:00:00+05:30
-Expects a 2xx reply (JSON preferred, e.g. {"id": "...", "status": "scheduled"}).
-NOTE: field names are a placeholder until the portal's real API details are filled in (see README).
+Env: YKW_API_TOKEN (required), YKW_API_URL (optional, default from config.json portal.url).
+Usage: python scripts/post.py reels/<dir> <en|ml>
+
+POST /api/v1/posts, multipart: video, thumbnail, accounts (ids), at, caption, title, ref.
+ref = "<reel folder>-<lang>", so a retried run never posts twice (the studio returns the
+existing posts with "duplicate": true). 201 = scheduled; "errors" lists refused accounts.
 """
 import json, os, sys
 from pathlib import Path
@@ -21,27 +17,36 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def post(reel_dir, lang):
-    url = os.environ.get("PORTAL_API_URL")
-    if not url:
-        return {"status": "not_posted", "reason": "PORTAL_API_URL not set"}
+    tok = os.environ.get("YKW_API_TOKEN")
+    if not tok:
+        return {"status": "not_posted", "reason": "YKW_API_TOKEN not set"}
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    url = os.environ.get("YKW_API_URL") or cfg["portal"]["url"]
     acc = cfg["accounts"][lang]
-    reel = json.loads((Path(reel_dir) / "reel.json").read_text(encoding="utf-8"))
-    out = Path(reel_dir) / "out" / lang
-    caption = reel["caption"][lang].strip() + "\n\n" + " ".join(reel["hashtags"][lang])
-    data = {"account": acc["portal_account"], "platforms": ",".join(acc["platforms"]),
-            "title": reel["title"][lang], "caption": caption, "publish_at": reel["publish_at"]}
+    reel_dir = Path(reel_dir)
+    reel = json.loads((reel_dir / "reel.json").read_text(encoding="utf-8"))
+    out = reel_dir / "out" / lang
+    caption = (reel["caption"][lang].strip() + "\n\n" + " ".join(reel["hashtags"][lang])).strip()
+    if len(caption) > 2200:
+        raise ValueError(f"caption is {len(caption)} characters (max 2200)")
+    data = {"accounts": ",".join(acc["portal_accounts"]), "at": reel["publish_at"], "caption": caption,
+            "title": reel["title"][lang][:100], "privacy": "public", "share_to_feed": "true",
+            "ref": f"{reel_dir.name}-{lang}"}
     with open(out / "reel.mp4", "rb") as v, open(out / "thumbnail.jpg", "rb") as t:
-        r = requests.post(url, headers={"Authorization": f"Bearer {os.environ.get('PORTAL_API_TOKEN', '')}"},
+        r = requests.post(url, headers={"Authorization": f"Bearer {tok}", "Idempotency-Key": data["ref"]},
                           data=data, files={"video": ("reel.mp4", v, "video/mp4"),
                                             "thumbnail": ("thumbnail.jpg", t, "image/jpeg")}, timeout=900)
-    print(f"portal [{lang}] replied", r.status_code, r.text[:300])
-    r.raise_for_status()
-    try:
-        body = r.json()
-    except ValueError:
-        body = r.text[:300]
-    return {"status": "uploaded", "response": body}
+    print(f"studio [{lang}] replied", r.status_code, r.text[:500])
+    if r.status_code not in (200, 201):
+        raise RuntimeError(f"studio {r.status_code}: {r.text[:300]}")
+    body = r.json()
+    posts = [{k: p.get(k) for k in ("id", "platform", "username", "status", "at_iso", "error")} for p in body.get("posts", [])]
+    errors = body.get("errors") or []
+    bad = [p for p in posts if p.get("status") in ("failed",)]
+    if errors or bad or len(posts) < len(acc["portal_accounts"]):
+        # some accounts were refused: report as failed so the run shows it (the ref keeps retries safe)
+        return {"status": "failed", "error": f"refused: {errors or bad}", "posts": posts}
+    return {"status": "uploaded", "duplicate": bool(body.get("duplicate")), "posts": posts}
 
 
 if __name__ == "__main__":

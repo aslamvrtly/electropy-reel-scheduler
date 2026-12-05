@@ -3,16 +3,24 @@
     "en": {
       "language": "English",
       "handle": "@electropy_",
-      "portal_account": "electropy_",
-      "platforms": ["instagram", "youtube", "facebook"],
-      "cta": "Follow Electropy and learn electronics from zero."
+      "cta": "Follow Electropy and learn electronics from zero.",
+      "portal_accounts": [
+        "2379f0ee1e",
+        "be7b0d2a30",
+        "797cbcf1a7"
+      ],
+      "portal_accounts_names": "instagram:@electropy_, facebook:Electropy, youtube:Electropy"
     },
     "ml": {
       "language": "Malayalam",
       "handle": "@electropy.malayalam",
-      "portal_account": "electropy.malayalam",
-      "platforms": ["instagram", "youtube", "facebook"],
-      "cta": "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+      "cta": "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം.",
+      "portal_accounts": [
+        "5ffa1aa9a9",
+        "e25293395b",
+        "c4fd30d11e"
+      ],
+      "portal_accounts_names": "instagram:@electropy.malayalam, facebook:Electropy Malayalam, youtube:Electropy Malayalam"
     }
   },
   "voice": {
@@ -26,5 +34,8 @@
   },
   "timezone_offset": "+05:30",
   "default_post_time": "19:00",
-  "build_days_ahead": 1
+  "build_days_ahead": 1,
+  "portal": {
+    "url": "https://studio.youknowwhy.co/api/v1/posts"
+  }
 }
