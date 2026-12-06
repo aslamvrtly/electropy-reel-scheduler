@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-06T00:36:45+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "Scene 4 Malayalam voice: The Malayalam voice adds an unscripted explanation not present in the English voice: 'അതായത് പിടുത്തമുള്ള metal clip' (meaning 'that is, a gripping metal clip'). The Malayalam and English voice tracks must match without added terms or claims."
+ ]
+}

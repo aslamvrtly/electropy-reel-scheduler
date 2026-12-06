@@ -1,0 +1,33 @@
+{
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "Scene 4 Malayalam voice",
+   "problem": "The Malayalam voice adds an unscripted explanation not present in the English voice: 'അതായത് പിടുത്തമുള്ള metal clip' (meaning 'that is, a gripping metal clip'). The Malayalam and English voice tracks must match without added terms or claims.",
+   "fix": "Remove the added explanation to match the English text: 'അടുത്ത് നോക്കൂ: ഓരോ hole-ന് താഴെയും / ഒരു ചെറിയ spring clip ഉണ്ട്.'"
+  }
+ ],
+ "ok": false,
+ "model": [
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-omni-flash-preview"
+ ]
+}
