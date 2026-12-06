@@ -1,0 +1,457 @@
+{
+ "date": "2026-12-06",
+ "sheet_row": 23,
+ "chapter": 22,
+ "topic": "How Does a Breadboard Work Internally?",
+ "publish_at": "2026-12-06T19:00:00+05:30",
+ "title": {
+  "en": "How Does a Breadboard Work Inside? | Electronics Chapter 22",
+  "ml": "Breadboard ഉള്ളിൽ എങ്ങനെ work ചെയ്യുന്നു? | Electronics Chapter 22"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Inside a solderless breadboard are metal strips with spring clips under the holes; the clips hold component leads and make the electrical connections between holes.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://learn.pimoroni.com/anatomy-of-a-mini-breadboard",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "The back of a breadboard is covered by sticky foam (adhesive backing) under a paper layer; peeling the backing off reveals the rows of metal strips.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Each terminal-strip clip connects together only the 5 holes of its group; there is a separate group on each side of the centre groove, so the two sides are not connected.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://learn.pimoroni.com/anatomy-of-a-mini-breadboard",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "When a component leg is pushed into a hole, the spring clip is pushed open and grabs onto the metal leg, holding it and making contact.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://learn.pimoroni.com/anatomy-of-a-mini-breadboard",
+    "https://www.digikey.cn/htmldatasheets/production/723431/0/0/1/solderless-breadboards-and-accessories.html"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The power rails are long metal strips (clips arranged end to end) running along the length of the board, used for power and ground.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://www.digikey.cn/htmldatasheets/production/723431/0/0/1/solderless-breadboards-and-accessories.html"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Some large breadboards have power rails that are split (not connected) in the middle; a jumper wire is needed to connect the two halves.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://web.mit.edu/leeb/www/page/common-problems.html"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "For breadboard jumpers, use solid-core wire, ideally 22 AWG; stranded wire unravels and the spring contacts do not grip it well.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://www.allaboutcircuits.com/news/the-best-wire-for-breadboarding/",
+    "https://www.digikey.cn/htmldatasheets/production/723431/0/0/1/solderless-breadboards-and-accessories.html"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "AWG stands for American Wire Gauge, a standard for wire thickness (a higher number means a thinner wire).",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+    "https://en.wikipedia.org/wiki/American_wire_gauge"
+   ]
+  }
+ ],
+ "terms": {
+  "AWG": "American Wire Gauge"
+ },
+ "scenes": [
+  {
+   "heading": "What's **inside**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb"
+    }
+   },
+   "en": [
+    "Why are some breadboard holes",
+    "connected, and others not?",
+    "<short pause> The secret is hidden inside."
+   ],
+   "ml": [
+    "Breadboard-ലെ ചില holes connected,",
+    "ചിലത് അല്ല, എന്തുകൊണ്ട്?",
+    "<short pause> രഹസ്യം ഉള്ളിലാണ്."
+   ]
+  },
+  {
+   "heading": "Under the **back**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "inside": true
+    },
+    "labels": [
+     {
+      "anchor": "metal",
+      "text": "Metal strips inside",
+      "side": "top",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "If you peeled off the sticky foam",
+    "on the back of the board,",
+    "you would find METAL STRIPS",
+    "hiding under the holes."
+   ],
+   "ml": [
+    "Board-ന്റെ പിന്നിലെ sticky foam",
+    "ഇളക്കി മാറ്റിയാൽ,",
+    "METAL STRIPS കാണാം,",
+    "holes-ന് തൊട്ടു താഴെ."
+   ]
+  },
+  {
+   "heading": "One strip, **five holes**",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "inside": true,
+     "highlight": [
+      {
+       "kind": "strip",
+       "col": 8,
+       "half": "top"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "strip",
+      "text": "One strip = 5 holes",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Each short strip sits",
+    "under one group of 5 holes.",
+    "The metal joins them,",
+    "so those 5 holes are connected."
+   ],
+   "ml": [
+    "ഓരോ ചെറിയ strip-ഉം",
+    "5 holes ഉള്ള ഒരു group-ന് താഴെയാണ്.",
+    "Metal അവയെ join ചെയ്യുന്നു,",
+    "അതുകൊണ്ട് ആ 5 holes connected ആണ്."
+   ]
+  },
+  {
+   "heading": "Tiny **spring clips**",
+   "facts": [
+    "f1",
+    "f4"
+   ],
+   "highlight": {
+    "target": "clip",
+    "at": 2,
+    "d": 0.6
+   },
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "bb_clip",
+     "id": "clip",
+     "lead": 2
+    },
+    "labels": [
+     {
+      "anchor": "lead",
+      "text": "Component leg",
+      "side": "top",
+      "at": 2
+     },
+     {
+      "anchor": "clip",
+      "text": "Spring clip",
+      "side": "top",
+      "at": 1
+     },
+     {
+      "anchor": "strip",
+      "text": "Shared metal strip",
+      "side": "bottom",
+      "at": 4
+     }
+    ]
+   },
+   "en": [
+    "Look closer: under every hole",
+    "is a tiny spring clip.",
+    "Push a leg in, the clip opens",
+    "and grips it tight,",
+    "metal touching metal."
+   ],
+   "ml": [
+    "അടുത്ത് നോക്കൂ: ഓരോ hole-ന് താഴെയും",
+    "ഒരു ചെറിയ spring clip, അതായത് പിടുത്തമുള്ള metal clip ഉണ്ട്.",
+    "ഒരു leg കുത്തിയാൽ clip തുറക്കും,",
+    "എന്നിട്ട് അതിനെ മുറുകെ പിടിക്കും,",
+    "metal-ഉം metal-ഉം തൊട്ട്."
+   ]
+  },
+  {
+   "heading": "The **gap** splits it",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "inside": true,
+     "highlight": [
+      {
+       "kind": "strip",
+       "col": 8,
+       "half": "top"
+      },
+      {
+       "kind": "strip",
+       "col": 8,
+       "half": "bottom"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "gap",
+      "text": "No metal here",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "The strips stop at the centre gap.",
+    "No metal crosses it,",
+    "so the top and bottom groups",
+    "stay separate."
+   ],
+   "ml": [
+    "Strips നടുവിലെ gap-ൽ തീരും.",
+    "Gap-ന് കുറുകെ metal ഇല്ല,",
+    "അതുകൊണ്ട് മുകളിലെയും താഴത്തെയും groups",
+    "വേറെ വേറെയാണ്."
+   ]
+  },
+  {
+   "heading": "Long **rail** strips",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "inside": true,
+     "rail_split": true,
+     "highlight": [
+      {
+       "kind": "rail",
+       "which": "top_plus"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "rail_split",
+      "text": "Split on some boards",
+      "side": "top",
+      "at": 3
+     }
+    ]
+   },
+   "en": [
+    "Each power rail is",
+    "one long metal strip.",
+    "But on some big boards,",
+    "the rail is split in the middle,",
+    "so add a jumper wire."
+   ],
+   "ml": [
+    "ഓരോ power rail-ഉം",
+    "ഒരു നീളൻ metal strip ആണ്.",
+    "പക്ഷേ ചില വലിയ boards-ൽ,",
+    "rail നടുവിൽ split ആയിരിക്കും,",
+    "അപ്പോൾ ഒരു jumper wire ഇടണം."
+   ]
+  },
+  {
+   "heading": "Use **solid** wire",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Solid core",
+     "points": [
+      "Clips grip it well",
+      "22 AWG is ideal"
+     ],
+     "at": 0
+    },
+    "right": {
+     "title": "Stranded",
+     "points": [
+      {
+       "text": "Strands unravel",
+       "cross": true
+      },
+      {
+       "text": "Clips can't grip well",
+       "cross": true
+      }
+     ],
+     "at": 2
+    }
+   },
+   "en": [
+    "For jumpers, use solid core wire,",
+    "ideally 22 AWG wire thickness.",
+    "Stranded wire unravels,",
+    "and the clips can't grip it well."
+   ],
+   "ml": [
+    "Jumper-ന് solid core wire ഉപയോഗിക്കൂ,",
+    "22 AWG thickness ആണ് ഏറ്റവും നല്ലത്.",
+    "Stranded wire-ന്റെ നൂലുകൾ അഴിഞ്ഞുപോകും,",
+    "clips-ന് അത് നന്നായി പിടിക്കാൻ പറ്റില്ല."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Hidden **metal strips** do all the connecting"
+   },
+   "en": [
+    "So the holes themselves join nothing.",
+    "The hidden METAL STRIPS do."
+   ],
+   "ml": [
+    "അപ്പോൾ holes ഒന്നും join ചെയ്യുന്നില്ല.",
+    "ഉള്ളിലെ METAL STRIPS ആണ് join ചെയ്യുന്നത്."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "**Positive** and negative connections",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: positive and negative,",
+    "and how to connect them right.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ: positive-ഉം negative-ഉം,",
+    "അവ ശരിയായി എങ്ങനെ connect ചെയ്യാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "The basics",
+  "pre": "How does a",
+  "title": "Breadboard work?",
+  "subtitle": "The hidden metal clips inside",
+  "hero": [
+   {
+    "kind": "breadboard",
+    "id": "bb",
+    "inside": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "How does a breadboard work inside? 🔍\n\nUnder the sticky back are metal strips with tiny spring clips. Each strip joins one group of 5 holes, no metal crosses the centre gap, and the power rails are long strips (split in the middle on some big boards). Use solid core wire so the clips grip well.\n\nChapter 22 of learning electronics from zero ⚡",
+  "ml": "Breadboard ഉള്ളിൽ എങ്ങനെ work ചെയ്യുന്നു? 🔍\n\nSticky back-ന് താഴെ ചെറിയ spring clips ഉള്ള metal strips ആണ്. ഓരോ strip-ഉം 5 holes-നെ join ചെയ്യുന്നു, നടുവിലെ gap-ന് കുറുകെ metal ഇല്ല, power rails നീളൻ strips ആണ് (ചില വലിയ boards-ൽ നടുവിൽ split). Clips നന്നായി പിടിക്കാൻ solid core wire ഉപയോഗിക്കൂ.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 22 ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#breadboard",
+   "#arduino",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#prototyping",
+   "#engineering",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#breadboard",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#engineering",
+   "#electropy"
+  ]
+ }
+}

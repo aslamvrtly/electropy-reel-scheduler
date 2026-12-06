@@ -334,6 +334,31 @@
         s += `<text x="${X(k - 1)}" y="${R.a - 24}" font-size="17" font-family="Nunito" font-weight="800" fill="#8f897d" text-anchor="middle">${k}</text>`;
         s += `<text x="${X(k - 1)}" y="${R.j + 36}" font-size="17" font-family="Nunito" font-weight="800" fill="#8f897d" text-anchor="middle">${k}</text>`;
       });
+      // see-through view: the metal strips under the plastic (c.inside). 5-hole strips per column in each half
+      // (never across the centre gap) and one long strip per power rail (c.rail_split: rails broken in the middle,
+      // as on some long boards).
+      // x of the blank rail slot (no hole: i % 6 == 5) nearest the middle of the board
+      const railSplitX = () => { let best = 5; for (let i = 5; i < n; i += 6) if (Math.abs(i - (n - 1) / 2) < Math.abs(best - (n - 1) / 2)) best = i; return X(best) + p / 2; };
+      if (c.inside) {
+        s += `<rect x="0" y="0" width="${G.w}" height="${G.h}" rx="18" fill="#0A0E14" fill-opacity=".55"/>`;
+        const strip = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="url(#gSilver)" stroke="#5d636b" stroke-width="1.5"/>`;
+        for (let i = 0; i < n; i++) {
+          s += strip(X(i) - 8, R.a - 12, 16, R.e - R.a + 24) + strip(X(i) - 8, R.f - 12, 16, R.j - R.f + 24);
+        }
+        ['top_plus', 'top_minus', 'bottom_plus', 'bottom_minus'].forEach(k => {
+          const xa = X(0) - 6, xb = X(n - 1) + p / 2 + 12;
+          if (c.rail_split) {
+            // the break sits in a blank slot between two groups of 5 rail holes, so every hole keeps metal under it
+            const m = railSplitX();
+            s += strip(xa, R[k] - 8, m - 10 - xa, 16) + strip(m + 10, R[k] - 8, xb - m - 10, 16);
+          } else s += strip(xa, R[k] - 8, xb - xa, 16);
+        });
+        // the holes stay visible as dark openings over the metal
+        'abcdefghij'.split('').forEach(r => { for (let i = 0; i < n; i++) s += `<rect x="${X(i) - 4}" y="${R[r] - 4}" width="8" height="8" rx="2" fill="#1b1e23"/>`; });
+        ['top_plus', 'top_minus', 'bottom_plus', 'bottom_minus'].forEach(k => {
+          for (let i = 0; i < n; i++) if (i % 6 !== 5) s += `<rect x="${X(i) + p / 2 - 4}" y="${R[k] - 4}" width="8" height="8" rx="2" fill="#1b1e23"/>`;
+        });
+      }
       // highlights: yellow outline + soft fill
       (c.highlight || []).forEach(h => {
         let x, y, w, hh;
@@ -360,9 +385,52 @@
         top_plus: [X(Math.floor(n * .45)) + p / 2, R.top_plus], top_minus: [X(Math.floor(n * .8)) + p / 2, R.top_minus],
         bottom_plus: [X(Math.floor(n * .45)) + p / 2, R.bottom_plus], bottom_minus: [X(Math.floor(n * .8)) + p / 2, R.bottom_minus],
         gap: [X(Math.floor(n * .75)), (R.e + R.f) / 2], hole: [X(3), R.c], holes: [X(3) + p / 2, R.c],
-        chip: c.chip ? [X(c.chip.col - 1 + (c.chip.pins || 8) / 4), (R.e + R.f) / 2] : [X(15), (R.e + R.f) / 2]
+        chip: c.chip ? [X(c.chip.col - 1 + (c.chip.pins || 8) / 4), (R.e + R.f) / 2] : [X(15), (R.e + R.f) / 2],
+        strip: [X(sc - 1), R.a - 12], rail_split: [railSplitX(), R.top_plus - 10],
+        metal: [X(4), R.a - 12]
       };
       return { w: G.w, h: G.h, svg: s, anchors };
+    }
+  };
+
+  // ------------------------------------------------------------------ breadboard clip (cross-section of one 5-hole strip)
+  // Side view cut through one terminal strip: plastic top with 5 holes, under each hole a pair of springy metal
+  // fingers rising from one shared metal strip, sticky foam backing underneath. c.lead: index 0-4 of the hole
+  // that has a component leg pushed in (fingers spread and press on it), or null.
+  P.bb_clip = {
+    name: 'Breadboard clip', fitW: 900, fitH: 560,
+    big(c) {
+      const w = 900, h = 560, p = 160, x0 = 130, X = i => x0 + i * p;
+      const topY = 90, plasticB = 190, baseY = 400, foamY = 440;
+      let s = `<rect x="20" y="${topY}" width="${w - 40}" height="${foamY - topY}" rx="16" fill="#efece4" stroke="#cfcac0" stroke-width="3"/>
+        <rect x="40" y="${plasticB}" width="${w - 80}" height="${baseY - plasticB + 26}" rx="10" fill="#d6d1c6"/>
+        <rect x="20" y="${foamY}" width="${w - 40}" height="40" rx="8" fill="#e9d98a" stroke="#b9a95a" stroke-width="2"/>
+        <rect x="20" y="${foamY + 40}" width="${w - 40}" height="14" rx="5" fill="#f5edc4"/>`;
+      // the one shared metal strip
+      s += `<rect x="${X(0) - 60}" y="${baseY}" width="${X(4) - X(0) + 120}" height="26" rx="6" fill="url(#gSilver)" stroke="#5d636b" stroke-width="2"/>`;
+      for (let i = 0; i < 5; i++) {
+        const x = X(i), has = c.lead === i, sp = has ? 20 : 9;
+        // hole opening in the plastic top
+        s += `<rect x="${x - 24}" y="${topY - 2}" width="48" height="${plasticB - topY + 4}" fill="#d6d1c6"/>
+          <path d="M${x - 34},${topY} L${x - 24},${topY + 18} L${x + 24},${topY + 18} L${x + 34},${topY}" fill="#c6c0b4"/>`;
+        // two spring fingers: rise from the strip, bow outwards, then lean in to touch at the contact point
+        const cy = 250;
+        const finger = d => `<path d="M${x + d * 34},${baseY + 2} C${x + d * 54},${330} ${x + d * 44},${290} ${x + d * sp},${cy} L${x + d * (sp + 16)},${215}"
+          fill="none" stroke="#5d636b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M${x + d * 34},${baseY + 2} C${x + d * 54},${330} ${x + d * 44},${290} ${x + d * sp},${cy} L${x + d * (sp + 16)},${215}"
+          fill="none" stroke="url(#gSilver)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        s += finger(-1) + finger(1);
+        if (has) {
+          // component leg pushed down between the fingers
+          s += `<rect x="${x - 10}" y="0" width="20" height="${300}" rx="6" fill="url(#gLeadV)" stroke="#6d737a" stroke-width="1.5"/>
+            <circle cx="${x - 13}" cy="${cy}" r="7" fill="#FFD400"/><circle cx="${x + 13}" cy="${cy}" r="7" fill="#FFD400"/>`;
+        }
+      }
+      const L = c.lead == null ? 2 : c.lead;
+      return { w, h, svg: s, anchors: {
+        hole: [X(c.lead == null ? 3 : (L + 2) % 5), topY], lead: [X(L), 40], clip: [X((L + 1) % 5) + 14, 228], contact: [X(L) + 13, 250],
+        strip: [X(4) - 40, baseY + 26], foam: [X(1), foamY + 54], plastic: [X(3), topY]
+      } };
     }
   };
 

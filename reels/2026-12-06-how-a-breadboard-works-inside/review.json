@@ -1,0 +1,20 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {
+   "where": "scene 4 (Tiny spring clips), ml line 2",
+   "problem": "Minor, non-blocking: the Malayalam adds a gloss ('അതായത് പിടുത്തമുള്ള metal clip' = 'that is, a gripping metal clip') not in the English. It explains the term and makes no new factual claim, so it is not a mismatch.",
+   "fix": "Optional: shorten to 'ഒരു ചെറിയ spring clip ഉണ്ട്.' to keep the line tight."
+  }
+ ],
+ "checked_sources": [
+  "https://learn.adafruit.com/breadboards-for-beginners.md?view=all",
+  "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+  "https://learn.pimoroni.com/anatomy-of-a-mini-breadboard",
+  "https://www.digikey.cn/htmldatasheets/production/723431/0/0/1/solderless-breadboards-and-accessories.html",
+  "https://web.mit.edu/leeb/www/page/common-problems.html",
+  "https://www.allaboutcircuits.com/news/the-best-wire-for-breadboarding/",
+  "https://en.wikipedia.org/wiki/American_wire_gauge"
+ ]
+}
