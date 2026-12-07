@@ -86,7 +86,11 @@ def summary(reel):
                                    "branches": [[(c["kind"], c.get("ohms") or c.get("vf") or "", "reversed" if c.get("reversed") else "") for c in b] for b in v.get("branches", [])],
                                    "computed_current_A": sol.get("I"), "short": sol.get("short_circuit", False),
                                    "labels": [l.get("_text") for l in v.get("labels", [])],
-                                   "drawn": "conventional current shown as yellow dots flowing out of the + terminal"}
+                                   # mirrors template/reel.html: dots are drawn only on loops that carry current
+                                   "drawn": ("conventional current shown as yellow dots flowing out of the + terminal"
+                                             + (f", starting at voice line {v['current_at'] + 1}" if v.get("current_at") is not None else ""))
+                                   if (sol.get("I") or 0) > 0 and not sol.get("short_circuit")
+                                   else "no current flows, so no current dots are drawn (wires and parts only)"}
             elif t == "equation":
                 desc["formula"] = v["formula"]; desc["variables"] = v.get("vars")
                 desc["example"] = v.get("_example")
