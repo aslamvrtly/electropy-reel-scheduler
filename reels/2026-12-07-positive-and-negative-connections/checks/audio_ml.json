@@ -2,22 +2,22 @@
  "verdict": "fail",
  "issues": [
   {
-   "severity": "error",
-   "where": "Line 3.4 (0:23-0:27)",
-   "problem": "The sentence 'ഈ yellow dots ആ വഴി കാണിക്കുന്നു.' is spoken twice in a row.",
-   "fix": "Remove the repeated reading so the sentence is spoken only once."
+   "severity": "warning",
+   "where": "1.3",
+   "problem": "The speaker adds a sigh/interjection 'ആഹ്' (aah) before reading the line instead of just a short pause.",
+   "fix": "Keep only a clean short pause before 'ഇത് തിരിച്ചാണ് connect ചെയ്തത്' without adding 'ആഹ്'."
   },
   {
    "severity": "error",
-   "where": "Line 3.5 (0:28)",
-   "problem": "An extra word 'അതെ' (athe) is added at the beginning of the sentence before 'electrons ശരിക്കും എതിർ ദിശയിലാണ് നീങ്ങുന്നത്.'",
-   "fix": "Remove the added word 'അതെ' and read the line exactly as scripted."
+   "where": "9.3",
+   "problem": "'Electropy' is pronounced as 'Electrophy' (ഇലക്ട്രോഫൈ) instead of 'Electropy'.",
+   "fix": "Re-record 'Electropy Malayalam' with the correct 'p' sound instead of 'f'."
   },
   {
-   "severity": "error",
-   "where": "Line 9.3 (1:17)",
-   "problem": "'Electropy' is mispronounced as 'Electropadi' (ഇലക്ട്രോപടി).",
-   "fix": "Re-record with the correct pronunciation 'Electropy'."
+   "severity": "warning",
+   "where": "9.3 (end of audio)",
+   "problem": "There is a brief static/glitch click sound right after the final word 'പഠിക്കാം'.",
+   "fix": "Trim or clean the trailing audio artifact at the end of the recording."
   }
  ],
  "ok": false,

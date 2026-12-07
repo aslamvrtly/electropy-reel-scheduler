@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T02:04:01+00:00",
+ "at": "2026-12-07T02:43:56+00:00",
  "layers": {
   "code_checks_and_independent_review": true,
   "gemini_review": true,
@@ -9,8 +9,6 @@
  "posts": {},
  "status": "held",
  "reasons": [
-  "ml audio: Line 3.4 (0:23-0:27): The sentence 'ഈ yellow dots ആ വഴി കാണിക്കുന്നു.' is spoken twice in a row.",
-  "ml audio: Line 3.5 (0:28): An extra word 'അതെ' (athe) is added at the beginning of the sentence before 'electrons ശരിക്കും എതിർ ദിശയിലാണ് നീങ്ങുന്നത്.'",
-  "ml audio: Line 9.3 (1:17): 'Electropy' is mispronounced as 'Electropadi' (ഇലക്ട്രോപടി)."
+  "ml audio: 9.3: 'Electropy' is pronounced as 'Electrophy' (ഇലക്ട്രോഫൈ) instead of 'Electropy'."
  ]
 }
