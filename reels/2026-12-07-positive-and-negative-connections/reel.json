@@ -1,0 +1,503 @@
+{
+ "date": "2026-12-07",
+ "sheet_row": 24,
+ "chapter": 23,
+ "topic": "Understanding Positive and Negative Connections",
+ "publish_at": "2026-12-07T17:00:00+05:30",
+ "title": {
+  "en": "Positive and Negative Connections | Electronics Chapter 23",
+  "ml": "Positive-ഉം Negative-ഉം എങ്ങനെ connect ചെയ്യാം? | Electronics Chapter 23"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Polarity tells whether a part is symmetric; a polarized part can only be connected one way round. Batteries mark their positive and negative terminals with + and - symbols.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/all",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "By convention, current is taken to flow from the positive terminal through the circuit to the negative terminal; the electrons in a metal wire actually move the opposite way, from negative to positive.",
+   "sources": [
+    "https://www.keysight.com/used/ad/en/knowledge/glossary/oscilloscopes/what-is-conventional-current",
+    "https://www.dummies.com/article/technology/electronics/general-electronics/conventional-current-flow-141391",
+    "https://www.britannica.com/science/electric-current"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Breadboard power rails are usually marked + with a red line and - with a blue (or black) line; red wire is commonly used for positive and black wire for negative.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "On an LED the longer leg is the anode (positive) and the shorter leg is the cathode (negative); the leg nearest the flat edge of the rim is the cathode.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://www.taylorfrancis.com/chapters/mono/10.4324/9780080574714-23/light-emitting-diodes-owen-bishop",
+    "https://www.electronics-notes.com/articles/electronic_components/diode/light-emitting-diode-led-packages-configurations.php"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Current through a diode (and an LED) can only flow from anode to cathode; an LED connected the wrong way round does not light and blocks current through that path.",
+   "sources": [
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "On an aluminium electrolytic capacitor a stripe on the body (often with - signs) marks the negative lead; the positive lead is usually longer.",
+   "sources": [
+    "https://www.keysight.com/used/gr/en/knowledge/guides/capacitor-polarity",
+    "https://learn.sparkfun.com/tutorials/capacitor-kit-identification-guide/capacitor-identification",
+    "https://www.digikey.com/en/blog/identifying-capacitor-polarization"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "An electrolytic capacitor connected backwards can fail badly: leakage, short circuit, or even explode.",
+   "sources": [
+    "https://www.keysight.com/used/gr/en/knowledge/guides/capacitor-polarity",
+    "https://learn.sparkfun.com/tutorials/capacitor-kit-identification-guide/capacitor-identification",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "Why is it **dark**?",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "reversed": true
+      }
+     ]
+    ],
+    "labels": [
+     {
+      "target": "d1",
+      "show": "text",
+      "text": "LED turned around",
+      "side": "left",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Same LED, same battery,",
+    "but this one stays dark.",
+    "<short pause> It's connected BACKWARDS."
+   ],
+   "ml": [
+    "അതേ LED, അതേ battery,",
+    "പക്ഷേ ഇത് കത്തുന്നില്ല.",
+    "<short pause> ഇത് തിരിച്ചാണ് connect ചെയ്തത്."
+   ]
+  },
+  {
+   "heading": "Two **sides**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "labels": [
+     {
+      "anchor": "plus",
+      "text": "Positive (+)",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "minus",
+      "text": "Negative (−)",
+      "side": "right",
+      "at": 2
+     }
+    ],
+    "symbol_at": 3
+   },
+   "en": [
+    "Every battery has two terminals:",
+    "plus, the positive side,",
+    "and minus, the negative side.",
+    "This is called POLARITY."
+   ],
+   "ml": [
+    "ഓരോ battery-ക്കും രണ്ട് terminals ഉണ്ട്:",
+    "plus, അതായത് positive side,",
+    "minus, അതായത് negative side.",
+    "ഇതിനെയാണ് POLARITY എന്ന് പറയുന്നത്."
+   ]
+  },
+  {
+   "heading": "Plus **to** minus",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 0
+   },
+   "en": [
+    "We say current flows out of plus,",
+    "through the parts,",
+    "and back into minus.",
+    "These yellow dots show that path.",
+    "Electrons actually move the other way."
+   ],
+   "ml": [
+    "Current plus-ൽ നിന്ന് പുറത്തേക്ക് ഒഴുകി,",
+    "parts-ലൂടെ പോയി,",
+    "minus-ലേക്ക് തിരിച്ചെത്തുന്നു എന്നാണ് പറയുന്നത്.",
+    "ഈ yellow dots ആ വഴി കാണിക്കുന്നു.",
+    "Electrons ശരിക്കും എതിർ ദിശയിലാണ് നീങ്ങുന്നത്."
+   ]
+  },
+  {
+   "heading": "Red means **plus**",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb"
+    },
+    "labels": [
+     {
+      "anchor": "top_plus",
+      "text": "Red line = plus",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "top_minus",
+      "text": "Blue line = minus",
+      "side": "top",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "On a breadboard, the red line",
+    "marks the plus rail,",
+    "and the blue line marks minus.",
+    "Red wire usually means plus,",
+    "a black wire means minus."
+   ],
+   "ml": [
+    "Breadboard-ൽ red line",
+    "plus rail-നെ കാണിക്കുന്നു,",
+    "blue line minus-നെ കാണിക്കുന്നു.",
+    "Red wire സാധാരണ plus ആണ്,",
+    "black wire minus ആണ്."
+   ]
+  },
+  {
+   "heading": "LEDs have **polarity**",
+   "facts": [
+    "f1",
+    "f4",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "led",
+     "id": "d1",
+     "color": "red"
+    },
+    "labels": [
+     {
+      "anchor": "anode_leg",
+      "text": "Long leg (+)",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "cathode_leg",
+      "text": "Short leg (−)",
+      "side": "right",
+      "at": 2
+     },
+     {
+      "anchor": "flat_edge",
+      "text": "Flat edge (−)",
+      "side": "right",
+      "at": 3
+     }
+    ],
+    "symbol_at": 3
+   },
+   "en": [
+    "Some parts have polarity too.",
+    "On an LED, the long leg is plus,",
+    "the short leg is minus,",
+    "and the flat edge marks minus."
+   ],
+   "ml": [
+    "ചില parts-നും polarity ഉണ്ട്.",
+    "LED-ൽ നീളമുള്ള leg ആണ് plus,",
+    "നീളം കുറഞ്ഞ leg ആണ് minus,",
+    "flat edge minus side കാണിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Backwards = **no light**",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Right way",
+     "component": {
+      "kind": "led",
+      "id": "d1",
+      "color": "red",
+      "on": true
+     },
+     "points": [
+      "Long leg to plus",
+      "LED lights up"
+     ],
+     "at": 0
+    },
+    "right": {
+     "title": "Backwards",
+     "component": {
+      "kind": "led",
+      "id": "d2",
+      "color": "red",
+      "on": false
+     },
+     "points": [
+      {
+       "text": "Current is blocked",
+       "cross": true
+      },
+      {
+       "text": "No light",
+       "cross": true
+      }
+     ],
+     "at": 1
+    }
+   },
+   "en": [
+    "Long leg to plus, and it lights.",
+    "Turn it around,",
+    "and it blocks the current,",
+    "so it stays dark."
+   ],
+   "ml": [
+    "നീളമുള്ള leg plus-ൽ വെച്ചാൽ അത് കത്തും.",
+    "തിരിച്ചു വെച്ചാൽ,",
+    "അത് current-നെ block ചെയ്യും,",
+    "അതുകൊണ്ട് കത്തില്ല."
+   ]
+  },
+  {
+   "heading": "Capacitors **too**",
+   "facts": [
+    "f6",
+    "f7"
+   ],
+   "highlight": {
+    "target": "c1",
+    "at": 3,
+    "d": 0.6
+   },
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "capacitor",
+     "id": "c1",
+     "type": "electrolytic"
+    },
+    "labels": [
+     {
+      "anchor": "stripe",
+      "text": "Stripe = minus",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "plus_leg",
+      "text": "Long leg (+)",
+      "side": "left",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "An electrolytic capacitor has polarity too.",
+    "The stripe marks the minus leg.",
+    "Connect it backwards,",
+    "and it can fail, or even burst."
+   ],
+   "ml": [
+    "Electrolytic capacitor-നും polarity ഉണ്ട്.",
+    "Stripe ആണ് minus leg കാണിക്കുന്നത്.",
+    "തിരിച്ച് connect ചെയ്താൽ,",
+    "അത് കേടാകാം, പൊട്ടുകയും ചെയ്യാം."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "**Plus to plus**, minus to minus"
+   },
+   "en": [
+    "So before you switch on,",
+    "check every PLUS and minus."
+   ],
+   "ml": [
+    "അതുകൊണ്ട് power കൊടുക്കും മുമ്പ്,",
+    "എല്ലാ PLUS-ഉം minus-ഉം check ചെയ്യൂ."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "Connect an **LED** with a resistor",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: how to connect an LED",
+    "with a resistor, the right way.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ: ഒരു LED",
+    "resistor-ഉമായി ശരിയായി എങ്ങനെ connect ചെയ്യാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "The basics",
+  "pre": "Positive or",
+  "title": "Negative?",
+  "subtitle": "Connect every part the right way",
+  "hero": [
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   },
+   {
+    "kind": "battery",
+    "id": "b1",
+    "volts": 9
+   }
+  ]
+ },
+ "caption": {
+  "en": "Why does an LED stay dark when you flip it? 🔄\n\nEvery battery has a plus and a minus side: that's polarity. We say current flows out of plus, through the circuit and back into minus. On a breadboard the red line is plus and the blue line is minus. An LED's long leg goes to plus, and an electrolytic capacitor's stripe marks its minus leg. Connect them backwards and the LED stays dark, while the capacitor can fail. Always check plus and minus before you power up ✅\n\nChapter 23 of learning electronics from zero ⚡",
+  "ml": "LED തിരിച്ചു വെച്ചാൽ എന്തുകൊണ്ട് കത്തുന്നില്ല? 🔄\n\nഓരോ battery-ക്കും plus-ഉം minus-ഉം ഉണ്ട്: ഇതാണ് polarity. Current plus-ൽ നിന്ന് circuit-ലൂടെ minus-ലേക്ക് ഒഴുകുന്നു എന്നാണ് പറയുന്നത്. Breadboard-ൽ red line plus, blue line minus. LED-ന്റെ നീളമുള്ള leg plus-ലേക്ക്, electrolytic capacitor-ന്റെ stripe minus leg കാണിക്കുന്നു. തിരിച്ച് connect ചെയ്താൽ LED കത്തില്ല, capacitor കേടാകാം. Power കൊടുക്കും മുമ്പ് plus-ഉം minus-ഉം check ചെയ്യൂ ✅\n\nElectronics zero-യിൽ നിന്ന്: Chapter 23 ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#polarity",
+   "#led",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#engineering",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#polarity",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#engineering",
+   "#electropy"
+  ]
+ }
+}

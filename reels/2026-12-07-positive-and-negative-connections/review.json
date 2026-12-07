@@ -1,0 +1,26 @@
+{
+  "reviewer": "independent-agent",
+  "verdict": "pass",
+  "issues": [],
+  "notes": [
+    {"where": "fact_sheet f4", "problem": "Third source (taylorfrancis.com Owen Bishop chapter) could not be opened (fetch blocked). Jameco supports long lead = anode but does not mention the flat edge, so the flat-edge claim rested on SparkFun alone in the listed sources.", "fix": "Optional: add https://www.electronics-notes.com/articles/electronic_components/diode/light-emitting-diode-led-packages-configurations.php, which confirms both the shorter cathode lead and that the lead next to the flat is the cathode (verified by this reviewer)."},
+    {"where": "fact_sheet f6", "problem": "DigiKey blog says the stripe marks the negative side and the negative lead is shorter (equivalent to, not literally, 'positive lead longer'). Keysight and SparkFun state the longer lead is positive directly.", "fix": "None needed."},
+    {"where": "scene 1 / scene 6", "problem": "Advisory only: a reversed LED across 9 V sees about 9 V reverse, above the 5 V maximum reverse voltage on many LED datasheets. The reel's claim (it stays dark and blocks current) matches Jameco and is what happens in practice with the 390 ohm resistor; nothing in the reel says it is harmless.", "fix": "None required; a future reel could avoid implying reverse connection on 9 V is risk-free."},
+    {"where": "scene 4", "problem": "Advisory only: the yellow highlight on the top rails mostly covers the red and blue stripe lines the labels refer to; the stripes are clearly visible on the bottom rails.", "fix": "Optional: point the labels at the visible stripe lines or use a lighter highlight."}
+  ],
+  "checked_sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/all",
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://www.keysight.com/used/ad/en/knowledge/glossary/oscilloscopes/what-is-conventional-current",
+    "https://www.dummies.com/article/technology/electronics/general-electronics/conventional-current-flow-141391",
+    "https://www.britannica.com/science/electric-current",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml",
+    "https://www.keysight.com/used/gr/en/knowledge/guides/capacitor-polarity",
+    "https://learn.sparkfun.com/tutorials/capacitor-kit-identification-guide/capacitor-identification",
+    "https://www.digikey.com/en/blog/identifying-capacitor-polarization",
+    "https://www.electronics-notes.com/articles/electronic_components/diode/light-emitting-diode-led-packages-configurations.php",
+    "https://www.taylorfrancis.com/chapters/mono/10.4324/9780080574714-23/light-emitting-diodes-owen-bishop (could not be opened)"
+  ]
+}
