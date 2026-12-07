@@ -1,0 +1,45 @@
+{
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "Line 3.4 (0:23-0:27)",
+   "problem": "The sentence 'ഈ yellow dots ആ വഴി കാണിക്കുന്നു.' is spoken twice in a row.",
+   "fix": "Remove the repeated reading so the sentence is spoken only once."
+  },
+  {
+   "severity": "error",
+   "where": "Line 3.5 (0:28)",
+   "problem": "An extra word 'അതെ' (athe) is added at the beginning of the sentence before 'electrons ശരിക്കും എതിർ ദിശയിലാണ് നീങ്ങുന്നത്.'",
+   "fix": "Remove the added word 'അതെ' and read the line exactly as scripted."
+  },
+  {
+   "severity": "error",
+   "where": "Line 9.3 (1:17)",
+   "problem": "'Electropy' is mispronounced as 'Electropadi' (ഇലക്ട്രോപടി).",
+   "fix": "Re-record with the correct pronunciation 'Electropy'."
+  }
+ ],
+ "ok": false,
+ "model": [
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-omni-flash-preview"
+ ]
+}
