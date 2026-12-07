@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-07T00:34:05+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "Scene 1 On screen: The visual description specifies conventional current flowing as yellow dots out of the positive terminal, but the LED is reversed and blocks current (computed_current_A is 0.0 A). Showing current flowing when current is zero is physically incorrect and misleading."
+ ]
+}
