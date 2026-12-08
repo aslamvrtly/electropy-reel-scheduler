@@ -413,3 +413,104 @@ def band_label(bands, i):
     if i == digits:
         return f"{name} = {MULT_TEXT[c]}"
     return f"{name} = {TOL_TEXT[c]}"
+
+
+# ---------------------------------------------------------------- breadboard builds
+BB_HOLE = re.compile(r"^([a-j])(\d+)$")
+BB_RAIL = re.compile(r"^(tp|tm|bp|bm)(\d+)$")
+
+
+def bb_net(name, cols=30):
+    """Which connected group a breadboard hole belongs to: a 5-hole strip (column + half) or a whole power rail."""
+    m = BB_HOLE.match(name or "")
+    if m:
+        col = int(m.group(2))
+        if not 1 <= col <= cols:
+            raise ValueError(f"hole {name}: column out of range 1-{cols}")
+        return ("strip", col, "top" if m.group(1) in "abcde" else "bottom")
+    m = BB_RAIL.match(name or "")
+    if m:
+        i = int(m.group(2)) - 1
+        if not 0 <= i < cols or i % 6 == 5:
+            raise ValueError(f"rail hole {name} does not exist (every 6th rail position is blank)")
+        return ("rail", m.group(1))
+    raise ValueError(f"unknown hole name '{name}'")
+
+
+def breadboard_series(c):
+    """Turn a breadboard build (c.battery + c.parts) into a single series loop for solve_circuit.
+
+    Returns (circuit_or_None, errors). Errors: two legs in one hole, a part with both legs in the same group
+    (shorted), battery + and - joined (short circuit), parts not forming one series loop from + to -.
+    LEDs whose anode faces - are marked reversed.
+    """
+    errs = []
+    if c.get("rail_split"):
+        return None, ["breadboard builds with split rails are not supported by the checker"]
+    cols = c.get("cols", 30)
+    bat = c.get("battery")
+    parts = c.get("parts", [])
+    if not bat:
+        return None, ([] if not parts else ["breadboard parts need a 'battery' {volts, plus, minus} to be checked"])
+    used = {}
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def net(h, who):
+        if h in used:
+            errs.append(f"hole {h} is used twice ({used[h]} and {who})")
+        used[h] = who
+        return find(bb_net(h, cols))
+
+    try:
+        P, N = net(bat["plus"], "battery +"), net(bat["minus"], "battery -")
+        elems = []
+        for it in parts:
+            k = it["kind"]
+            if k == "wire":
+                a, b = net(it["from"], it["id"]), net(it["to"], it["id"])
+                parent[find(a)] = find(b)
+            elif k == "resistor":
+                elems.append((it, it["from"], it["to"]))
+            elif k == "led":
+                elems.append((it, it["anode"], it["cathode"]))
+            else:
+                errs.append(f"breadboard part kind '{k}' is not supported by the checker")
+        ends = []
+        for it, h1, h2 in elems:
+            ends.append((it, net(h1, it["id"]), net(h2, it["id"])))
+    except (ValueError, KeyError) as e:
+        return None, errs + [str(e)]
+    P, N = find(P), find(N)
+    ends = [(it, find(a), find(b)) for it, a, b in ends]
+    if P == N:
+        return None, errs + ["battery + and - are joined directly: SHORT CIRCUIT"]
+    for it, a, b in ends:
+        if a == b:
+            errs.append(f"{it['id']}: both legs are in the same connected group, so it is shorted out")
+    # walk the single series path from + to -
+    chain, cur, left = [], P, list(ends)
+    while cur != N:
+        nxt = [e for e in left if cur in (e[1], e[2]) and e[1] != e[2]]
+        if len(nxt) != 1:
+            return None, errs + [("the parts do not close a loop from + to -" if not nxt else
+                                  "the build branches; the checker supports one series loop only")]
+        it, a, b = nxt[0]
+        left.remove(nxt[0])
+        comp = dict(it)
+        if it["kind"] == "led":
+            comp["reversed"] = (b == cur)  # cathode faces + : reversed
+        chain.append(comp)
+        cur = b if a == cur else a
+        if cur == P:
+            return None, errs + ["the parts loop back to +"]
+    if left:
+        errs.append("some parts are not in the loop from + to -: " + ", ".join(e[0]["id"] for e in left))
+    circ = {"type": "circuit", "battery": {"kind": "battery", "id": "bb_battery", "volts": bat["volts"]}, "top": chain}
+    return circ, errs

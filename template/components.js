@@ -304,6 +304,13 @@
   // c.chip: {col: 14, pins: 8, label: ''}  (a DIP chip straddling the centre gap)
   P.breadboard = {
     name: 'Breadboard', fitW: 900, fitH: 600,
+    // hole position from its name: 'a5'..'j30' (terminal strips) or 'tp5','tm5','bp5','bm5' (power rails)
+    hole(c, name) {
+      const G = this.geo(c), m = /^([a-j])(\d+)$/.exec(name), r = /^(tp|tm|bp|bm)(\d+)$/.exec(name);
+      if (m) return [G.X(+m[2] - 1), G.R[m[1]]];
+      if (r) return [G.X(+r[2] - 1) + G.p / 2, G.R[{ tp: 'top_plus', tm: 'top_minus', bp: 'bottom_plus', bm: 'bottom_minus' }[r[1]]]];
+      return [0, 0];
+    },
     geo(c) {
       const n = c.cols || 30, p = 26, x0 = 66;
       const X = i => x0 + i * p;
@@ -378,6 +385,50 @@
           <circle cx="${xa + 22}" cy="${R.f - 26}" r="5" fill="#3a3d42"/>
           ${c.chip.label ? `<text x="${(xa + xb) / 2 + 6}" y="${(R.e + R.f) / 2 + 7}" font-size="18" font-family="Nunito" font-weight="800" fill="#9aa0a8" text-anchor="middle">${esc(c.chip.label)}</text>` : ''}`;
       }
+      // parts plugged into the board (c.battery, c.parts), drawn top view in the usual breadboard-diagram style
+      const hp = Pt => this.hole(c, Pt);
+      const anchorsExtra = {};
+      const pin = ([x, y]) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="2" fill="#c3c8cf" stroke="#6d737a" stroke-width="1"/>`;
+      const wire = (a, b, col) => {
+        const [fill, edge] = { red: ['#d32f2f', '#7f1414'], black: ['#2a2d33', '#8a9099'], blue: ['#2f62c9', '#173375'],
+          green: ['#2f9e49', '#155a26'], yellow: ['#f2c21b', '#8a6c00'], white: ['#f1f1f1', '#8a9099'] }[col] || ['#d32f2f', '#7f1414'];
+        return `<path d="M${a[0]},${a[1]} L${b[0]},${b[1]}" stroke="${edge}" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M${a[0]},${a[1]} L${b[0]},${b[1]}" stroke="${fill}" stroke-width="7" stroke-linecap="round" fill="none"/>${pin(b)}`;
+      };
+      const wrap = (it, inner) => it.at != null ? `<g class="a" data-k="fade" data-line="${it.at}" data-d="${it.d ?? 0.1}">${inner}</g>` : `<g>${inner}</g>`;
+      if (c.battery) {
+        const b = c.battery, P1 = hp(b.plus), P2 = hp(b.minus);
+        s += wrap(b, wire([P1[0], -70], P1, 'red') + wire([P2[0], -70], P2, 'black'));
+        anchorsExtra.batt_plus = [P1[0], -30]; anchorsExtra.batt_minus = [P2[0], -30];
+      }
+      (c.parts || []).forEach(it => {
+        let g = '';
+        if (it.kind === 'wire') {
+          const A = hp(it.from), B = hp(it.to);
+          g = pin(A) + wire(A, B, it.color || 'red');
+          anchorsExtra[it.id] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+        } else if (it.kind === 'resistor') {
+          const A = hp(it.from), B = hp(it.to), mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+          const ang = Math.atan2(B[1] - A[1], B[0] - A[0]) * 180 / Math.PI, k = 64 / 340;
+          g = `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#9aa0a8" stroke-width="3.5" stroke-linecap="round"/>${pin(A)}${pin(B)}
+            <g transform="translate(${mx},${my}) rotate(${ang}) scale(${k})">${resistorBody(it)}</g>`;
+          anchorsExtra[it.id] = [mx, my - 12];
+        } else if (it.kind === 'led') {
+          // dome stands up from the board (towards the top of the picture), legs run down into their holes;
+          // the anode (long) leg has a small bend, the flat edge of the rim is on the cathode side
+          const A = hp(it.anode), K = hp(it.cathode), k = 0.34, flip = A[0] > K[0];
+          const x0 = (A[0] + K[0]) / 2, base = Math.min(A[1], K[1]) - 24;
+          const sh = ledShape(it, 0, 322);
+          const la = flip ? x0 + 10 : x0 - 10, lk = flip ? x0 - 10 : x0 + 10;
+          g = `<path d="M${la},${base} L${la},${base + 6} L${(la + A[0]) / 2 + (flip ? 5 : -5)},${(base + A[1]) / 2 + 2} L${A[0]},${A[1]}" stroke="#9aa0a8" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+            <path d="M${lk},${base} L${K[0]},${K[1]}" stroke="#9aa0a8" stroke-width="3.5" fill="none"/>
+            ${pin(A)}${pin(K)}
+            <g transform="translate(${x0},${base}) scale(${flip ? -k : k},${k}) translate(0,-322)">${sh.svg}</g>`;
+          anchorsExtra[it.id] = [x0, base - 50]; anchorsExtra[it.id + '_dome'] = [x0, base - 70];
+          anchorsExtra[it.id + '_anode'] = [(la + A[0]) / 2, (base + A[1]) / 2]; anchorsExtra[it.id + '_cathode'] = [(lk + K[0]) / 2, (base + K[1]) / 2];
+        }
+        s += wrap(it, g);
+      });
       const hl = c.highlight || [];
       const sc = (hl.find(h => h.kind === 'strip') || { col: 8 }).col;
       const anchors = {
@@ -389,6 +440,19 @@
         strip: [X(sc - 1), R.a - 12], rail_split: [railSplitX(), R.top_plus - 10],
         metal: [X(4), R.a - 12]
       };
+      Object.assign(anchors, anchorsExtra);
+      // c.view: {cols:[first,last], half:'top'} crops and enlarges one part of the board (a close-up)
+      if (c.view) {
+        const [c0, c1] = c.view.cols || [1, n];
+        const vx = c0 <= 1 ? -6 : X(c0 - 1) - 40, vx1 = c1 >= n ? G.w + 6 : X(c1 - 1) + 40;
+        const vy = c.battery ? -60 : -6, vy1 = c.view.half === 'top' ? (R.e + R.f) / 2 : G.h + 6;
+        const vw = vx1 - vx, vh = vy1 - vy, z = Math.min(900 / vw, 520 / vh);
+        const out = {}, cid = id('bbv');
+        Object.entries(anchors).forEach(([k, [x, y]]) => out[k] = [(x - vx) * z, (y - vy) * z]);
+        return { w: vw * z, h: vh * z, anchors: out,
+          svg: `<clipPath id="${cid}"><rect x="0" y="0" width="${vw * z}" height="${vh * z}" rx="14"/></clipPath>
+            <g clip-path="url(#${cid})"><g transform="scale(${z}) translate(${-vx},${-vy})">${s}</g></g>` };
+      }
       return { w: G.w, h: G.h, svg: s, anchors };
     }
   };

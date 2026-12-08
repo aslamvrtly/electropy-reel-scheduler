@@ -1,0 +1,671 @@
+{
+ "date": "2026-12-08",
+ "sheet_row": 25,
+ "chapter": 24,
+ "topic": "How to Connect an LED with a Resistor",
+ "publish_at": "2026-12-08T17:00:00+05:30",
+ "title": {
+  "en": "How to Connect an LED with a Resistor | Electronics Chapter 24",
+  "ml": "LED-ഉം resistor-ഉം എങ്ങനെ connect ചെയ്യാം? | Electronics Chapter 24"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "On an LED the longer leg is the anode (positive) and the shorter leg is the cathode (negative); the flat edge of the rim marks the cathode side.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://www.electronics-notes.com/articles/electronic_components/diode/light-emitting-diode-led-packages-configurations.php"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "A typical red LED has a forward voltage of about 2 V (about 1.8-2.2 V) and a rated forward current of about 20 mA; 20 mA or less is safe for a standard LED.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/222",
+    "https://sparkfun.com/products/9590"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "Without a current-limiting resistor, an LED on a supply above its forward voltage draws too much current and can burn out.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://www.sparkfun.com/tutorials/222"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Current through an LED only flows from anode to cathode; an LED connected the wrong way round does not light.",
+   "sources": [
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The series resistor for an LED is R = (Vs - Vf) / I: supply voltage minus LED forward voltage, divided by the LED current.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://uk.farnell.com/led-series-resistor-calculator"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "When the calculated value is not a standard value, choose the next standard resistor value at or above it, so the current stays at or below the target.",
+   "sources": [
+    "https://www.jameco.com/Jameco/conversion-calculators/led-series-resistor-calculator.html",
+    "https://www.electro-tech-online.com/pages/led-series-resistor-calculator/"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "390 ohm is a standard E12 resistor value; 350 ohm is not an E12 or E24 value.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+    "code: electro.in_series"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "Resistors are not polarized: they can be connected either way round.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/sparkpunk-hookup-guide/electronic-assembly-ii---resistors",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "On a breadboard each terminal strip of 5 holes is connected inside, so legs pushed into the same group of 5 are joined.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+    "https://www.sparkfun.com/tutorials/261"
+   ]
+  },
+  {
+   "id": "f12",
+   "claim": "Breadboard power rails are marked + with a red line and - with a blue line; red wire is commonly used for positive and black wire for negative.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  }
+ ],
+ "terms": {
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "Light your first **LED**",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 9
+      },
+      "name": "9 V battery",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 390
+      },
+      "name": "Resistor",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      },
+      "name": "Red LED",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "A 9 volt battery, a resistor, an LED.",
+    "Wired wrong, it stays dark, or burns out.",
+    "<short pause> Let's connect it the RIGHT way."
+   ],
+   "ml": [
+    "ഒരു 9 volt battery, ഒരു resistor, ഒരു LED.",
+    "തെറ്റായി connect ചെയ്താൽ LED കത്തില്ല, അല്ലെങ്കിൽ burn out ആകും.",
+    "<short pause> നമുക്ക് ഇത് ശരിയായി connect ചെയ്യാം."
+   ]
+  },
+  {
+   "heading": "Find the **long leg**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "led",
+     "id": "d1",
+     "color": "red",
+     "vf": 2.0
+    },
+    "labels": [
+     {
+      "anchor": "anode_leg",
+      "text": "Anode (+)",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "cathode_leg",
+      "text": "Cathode (−)",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "flat_edge",
+      "text": "Flat edge",
+      "side": "right",
+      "at": 2
+     }
+    ],
+    "symbol_at": 2
+   },
+   "en": [
+    "Long leg: the ANODE, plus.",
+    "Short leg: the cathode, minus.",
+    "The flat edge marks minus too."
+   ],
+   "ml": [
+    "നീളമുള്ള leg: ANODE, അതായത് plus.",
+    "നീളം കുറഞ്ഞ leg: cathode, അതായത് minus.",
+    "Flat edge-ഉം minus side കാണിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Find the **value**",
+   "facts": [
+    "f6",
+    "f3"
+   ],
+   "visual": {
+    "type": "equation",
+    "formula": "R = (V_s - V_f) / I",
+    "vars": [
+     {
+      "sym": "R",
+      "name": "Resistance",
+      "unit": "Ω",
+      "unit_name": "ohm",
+      "at": 0
+     },
+     {
+      "sym": "V_s",
+      "name": "Supply voltage",
+      "unit": "V",
+      "unit_name": "volt",
+      "at": 0
+     },
+     {
+      "sym": "V_f",
+      "name": "LED forward voltage",
+      "unit": "V",
+      "unit_name": "volt",
+      "at": 0
+     },
+     {
+      "sym": "I",
+      "name": "Current",
+      "unit": "A",
+      "unit_name": "ampere",
+      "at": 1
+     }
+    ],
+    "example": {
+     "given": {
+      "V_s": "9 V",
+      "V_f": "2 V",
+      "I": "0.02 A"
+     },
+     "find": "R",
+     "answer": "350 Ω",
+     "at": 3,
+     "answer_at": 4
+    }
+   },
+   "en": [
+    "For the resistor: supply minus LED voltage,",
+    "divided by the current.",
+    "A red LED: about 2 volt, 20 mA.",
+    "So 9 minus 2, divided by 0.02 ampere,",
+    "gives 350 ohm."
+   ],
+   "ml": [
+    "Resistor-ന്: supply voltage-ൽ നിന്ന് LED voltage കുറയ്ക്കുക,",
+    "എന്നിട്ട് current കൊണ്ട് ഹരിക്കുക.",
+    "ഒരു red LED-ന്: ഏകദേശം 2 volt, 20 mA.",
+    "അപ്പോൾ 9 minus 2, 0.02 ampere കൊണ്ട് ഹരിച്ചാൽ,",
+    "കിട്ടുന്നത് 350 ohm."
+   ]
+  },
+  {
+   "heading": "Pick **390 Ω**",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "resistor",
+     "id": "r1",
+     "ohms": 390,
+     "tolerance": 5,
+     "standard": "E12"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "band1",
+      "show": "band",
+      "side": "left",
+      "at": 2
+     },
+     {
+      "anchor": "band2",
+      "show": "band",
+      "side": "left",
+      "at": 2
+     },
+     {
+      "anchor": "band3",
+      "show": "band",
+      "side": "right",
+      "at": 2
+     },
+     {
+      "anchor": "band4",
+      "show": "band",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "That's not a common value, so pick 390 ohm,",
+    "the next common value up.",
+    "Its bands: orange, white, brown, gold."
+   ],
+   "ml": [
+    "അത് ഒരു common value അല്ല, അതുകൊണ്ട് 390 ohm എടുക്കാം,",
+    "തൊട്ടു മുകളിലുള്ള common value.",
+    "ഇതിന്റെ bands: orange, white, brown, gold."
+   ]
+  },
+  {
+   "heading": "Connect in **series**",
+   "facts": [
+    "f1",
+    "f3",
+    "f6"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 2,
+    "labels": [
+     {
+      "target": "r1",
+      "show": "value",
+      "side": "below",
+      "at": 0
+     },
+     {
+      "target": "b1",
+      "show": "value",
+      "at": 0
+     },
+     {
+      "target": "current",
+      "show": "current",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Make one loop: plus, then the resistor,",
+    "then the long leg, and short leg to minus.",
+    "About 18 mA flows, safely under 20 mA."
+   ],
+   "ml": [
+    "ഒറ്റ loop ഉണ്ടാക്കാം: plus, പിന്നെ resistor,",
+    "പിന്നെ നീളമുള്ള leg, short leg minus-ലേക്ക്.",
+    "ഏകദേശം 18 mA ഒഴുകും, 20 mA-ക്ക് താഴെ, safe."
+   ]
+  },
+  {
+   "heading": "On a **breadboard**",
+   "facts": [
+    "f12",
+    "f11",
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "view": {
+      "cols": [
+       1,
+       15
+      ],
+      "half": "top"
+     },
+     "battery": {
+      "volts": 9,
+      "plus": "tp2",
+      "minus": "tm3",
+      "at": 0
+     },
+     "parts": [
+      {
+       "kind": "wire",
+       "id": "w1",
+       "from": "tp5",
+       "to": "a5",
+       "color": "red",
+       "at": 2
+      },
+      {
+       "kind": "resistor",
+       "id": "r1",
+       "from": "b5",
+       "to": "b9",
+       "ohms": 390,
+       "at": 2
+      },
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "anode": "e9",
+       "cathode": "e12",
+       "at": 2,
+       "on": false,
+       "d": 0.8
+      },
+      {
+       "kind": "wire",
+       "id": "w2",
+       "from": "a12",
+       "to": "tm11",
+       "color": "black",
+       "at": 3
+      }
+     ]
+    }
+   },
+   "en": [
+    "Plus goes to the red rail,",
+    "and minus to the blue rail.",
+    "Resistor and long leg share a group of 5,",
+    "a black wire takes the short leg to minus."
+   ],
+   "ml": [
+    "Plus red rail-ലേക്ക്,",
+    "minus blue rail-ലേക്ക്.",
+    "Resistor-ഉം നീളമുള്ള leg-ഉം ഒരേ 5 hole group-ൽ,",
+    "ഒരു black wire short leg-നെ minus-ലേക്ക് എത്തിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "It **lights up**",
+   "facts": [
+    "f11",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "view": {
+      "cols": [
+       1,
+       15
+      ],
+      "half": "top"
+     },
+     "battery": {
+      "volts": 9,
+      "plus": "tp2",
+      "minus": "tm3"
+     },
+     "parts": [
+      {
+       "kind": "wire",
+       "id": "w1",
+       "from": "tp5",
+       "to": "a5",
+       "color": "red"
+      },
+      {
+       "kind": "resistor",
+       "id": "r1",
+       "from": "b5",
+       "to": "b9",
+       "ohms": 390
+      },
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "anode": "e9",
+       "cathode": "e12"
+      },
+      {
+       "kind": "wire",
+       "id": "w2",
+       "from": "a12",
+       "to": "tm11",
+       "color": "black"
+      }
+     ],
+     "highlight": [
+      {
+       "kind": "strip",
+       "col": 9,
+       "half": "top"
+      },
+      {
+       "kind": "strip",
+       "col": 12,
+       "half": "top"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "d1",
+      "text": "About 18 mA",
+      "side": "bottom",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "<short pause> The loop is closed, and it LIGHTS.",
+    "Same group of 5 means connected."
+   ],
+   "ml": [
+    "<short pause> Loop പൂർത്തിയായി, LED കത്തുന്നു.",
+    "ഒരേ 5 hole group എന്നാൽ connected."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f4",
+    "f1"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Always a **resistor** in series, long leg to plus"
+   },
+   "en": [
+    "So remember: always a resistor in series,",
+    "and the long leg towards PLUS."
+   ],
+   "ml": [
+    "ഓർക്കുക: എപ്പോഴും series-ൽ ഒരു resistor,",
+    "നീളമുള്ള leg PLUS-ന്റെ ഭാഗത്തേക്ക്."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Control an LED with a **button**",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: control this LED",
+    "with a push button.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ: ഈ LED ഒരു push button",
+    "കൊണ്ട് control ചെയ്യാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "First build",
+  "pre": "Connect an",
+  "title": "LED + Resistor",
+  "subtitle": "Step by step, the right way",
+  "hero": [
+   {
+    "kind": "breadboard",
+    "id": "bb",
+    "view": {
+     "cols": [
+      1,
+      15
+     ],
+     "half": "top"
+    },
+    "battery": {
+     "volts": 9,
+     "plus": "tp2",
+     "minus": "tm3"
+    },
+    "parts": [
+     {
+      "kind": "wire",
+      "id": "w1",
+      "from": "tp5",
+      "to": "a5",
+      "color": "red"
+     },
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "from": "b5",
+      "to": "b9",
+      "ohms": 390
+     },
+     {
+      "kind": "led",
+      "id": "d1",
+      "color": "red",
+      "vf": 2.0,
+      "anode": "e9",
+      "cathode": "e12"
+     },
+     {
+      "kind": "wire",
+      "id": "w2",
+      "from": "a12",
+      "to": "tm11",
+      "color": "black"
+     }
+    ]
+   }
+  ]
+ },
+ "caption": {
+  "en": "How do you connect an LED with a resistor? 💡\n\nFind the long leg (plus), work out the resistor with R = (Vs − Vf) / I, pick the next common value up (390 Ω for a red LED on 9 V), and put it in series. On a breadboard: red rail plus, blue rail minus, and the resistor and long leg in the same group of 5.\n\nChapter 24 of learning electronics from zero. Save it for your first build ⚡",
+  "ml": "LED-ഉം resistor-ഉം എങ്ങനെ connect ചെയ്യാം? 💡\n\nആദ്യം നീളമുള്ള leg (plus) കണ്ടുപിടിക്കുക, R = (Vs − Vf) / I കൊണ്ട് resistor value കണക്കാക്കുക, തൊട്ടു മുകളിലുള്ള common value എടുക്കുക (9 V-ൽ red LED-ന് 390 Ω), എന്നിട്ട് series-ൽ connect ചെയ്യുക. Breadboard-ൽ: red rail plus, blue rail minus, resistor-ഉം നീളമുള്ള leg-ഉം ഒരേ 5 hole group-ൽ.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 24. Save ചെയ്ത് വെക്കൂ ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#LED",
+   "#resistor",
+   "#breadboard",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#LED",
+   "#resistor",
+   "#breadboard",
+   "#learnelectronics",
+   "#kerala",
+   "#electropy"
+  ]
+ }
+}

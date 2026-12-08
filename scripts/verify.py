@@ -281,6 +281,8 @@ class Checker:
                         for seq in runs:
                             if seq != bands[:len(seq)] or len(seq) < len(bands) - 1:
                                 self.err(f"{where} ({lang}): says colours {seq}, but {ohms:g} Ω is {bands}")
+        if k == "breadboard" and (c.get("parts") or c.get("battery")):
+            self.breadboard(where, c, scene)
         if k == "battery":
             self.add_num(float(c["volts"]))
         if k in ("led", "diode"):
@@ -292,6 +294,20 @@ class Checker:
                 self.add_num(n)
         if k == "multimeter" and c.get("reading") and not c.get("_reading"):
             self.warn(f"{where}: multimeter reading '{c['reading']}' is typed by hand; it is checked against the number registry only")
+
+    def breadboard(self, where, c, scene):
+        """A build on the breadboard: check the wiring forms a correct series loop, then solve it like a circuit."""
+        circ, errs = E.breadboard_series(c)
+        for e in errs:
+            self.err(f"{where}: breadboard build: {e}")
+        if circ is None or errs:
+            return
+        for it in circ["top"]:
+            self.component(where, it, scene)
+            if it["kind"] == "led" and it.get("reversed") and it.get("on"):
+                self.err(f"{where}: LED {it['id']} is plugged in backwards, so it cannot be lit")
+        self.add_num(float(circ["battery"]["volts"]))
+        self.circuit(where, circ)
 
     def circuit(self, where, v):
         sol = E.solve_circuit(v)

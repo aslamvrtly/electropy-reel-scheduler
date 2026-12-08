@@ -1,0 +1,48 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {
+   "where": "scene 4 (non-blocking note)",
+   "problem": "'the next common value up' is right for the E12 series (330, 390), which f8 backs. The E24 series also has 360 ohm, so the claim holds only when 'common' means E12.",
+   "fix": "Optional: no change needed. If you want it exact, say 'the next E12 value up'."
+  },
+  {
+   "where": "scenes 6-7, thumbnail (cosmetic, non-blocking)",
+   "problem": "The red jumper wire from tp5 to a5 partly covers the column number '5' label on the breadboard.",
+   "fix": "Optional: move the wire and resistor one or two columns over, or leave as is."
+  },
+  {
+   "where": "fact sheet (non-blocking note)",
+   "problem": "Some sources could not be fetched because the permission requests timed out: learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity (the /polarity/all page holds the same text and was checked) and learn.sparkfun.com sparkpunk-hookup-guide (f9, which no scene uses). Every claim used in the reel was confirmed by at least 2 other fetched sources.",
+   "fix": "None needed."
+  }
+ ],
+ "checks_done": [
+  "Equation: (9 - 2) / 0.02 = 350 ohm, correct. With 390 ohm: 7 / 390 = 17.9 mA, about 18 mA, under 20 mA, correct.",
+  "390 ohm colour code orange(3) white(9) brown(x10) gold(5%), correct, and it matches the still.",
+  "350 ohm is in neither E12 nor E24; 390 is E12, which eepower confirms.",
+  "Breadboard loop: battery + to tp2 (red + rail), then red wire tp5 to a5, resistor b5 to b9, LED anode at e9 (same column-9 a-e strip as the resistor), cathode at e12, black wire a12 to tm11 (blue - rail), battery - at tm3. This is a single correct series loop with the LED forward-biased. No two parts are wrongly sharing a strip, and no rail hole sits on a blank slot.",
+  "Scene 5 schematic: + to resistor to LED to -. The solver gives 18 mA, so the LED is forward-biased. The LED is unlit in scene 6 (on:false) and lit in scene 7, as the narration says.",
+  "Malayalam matches the English line for line, with the same numbers and no added or dropped claims. It reads as natural Kerala Malayalam and keeps the tech terms in English. The CTA matches config.json.",
+  "Abbreviations: only LED, which matches glossary.json.",
+  "verify.py --no-review: OK. Its only warning was that review.json was missing."
+ ],
+ "checked_sources": [
+  "https://learn.sparkfun.com/tutorials/polarity/all",
+  "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+  "https://www.electronics-notes.com/articles/electronic_components/diode/light-emitting-diode-led-packages-configurations.php",
+  "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+  "https://www.sparkfun.com/tutorials/222",
+  "https://sparkfun.com/products/9590",
+  "https://www.sparkfun.com/tutorials/219",
+  "https://uk.farnell.com/led-series-resistor-calculator",
+  "https://www.jameco.com/Jameco/conversion-calculators/led-series-resistor-calculator.html",
+  "https://www.electro-tech-online.com/pages/led-series-resistor-calculator/",
+  "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+  "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+  "https://www.sparkfun.com/tutorials/261",
+  "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+  "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml"
+ ]
+}

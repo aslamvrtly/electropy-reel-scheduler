@@ -32,6 +32,16 @@ def resolve_component(c):
         c["_bands"] = E.resistor_bands(float(c["ohms"]), c.get("tolerance", 5))
     if c["kind"] in ("led", "bulb") and "on" in c:
         c["_on"] = bool(c["on"])
+    if c["kind"] == "breadboard" and c.get("parts"):
+        for it in c["parts"]:
+            if it["kind"] == "resistor":
+                it["_bands"] = E.resistor_bands(float(it["ohms"]), it.get("tolerance", 5))
+        circ, errs = E.breadboard_series(c)
+        sol = E.solve_circuit(circ) if circ and not errs else {}
+        for it in c["parts"]:
+            if it["kind"] == "led":
+                I = (sol.get("comp", {}).get(it["id"], {}).get("I") or 0) if not sol.get("short_circuit") else 0
+                it["_on"] = bool(it["on"]) if "on" in it else I > ON_THRESHOLD
 
 
 def comp_value_text(c):
