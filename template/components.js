@@ -269,6 +269,36 @@
     }
   };
 
+
+  // ------------------------------------------------------------------ push button (6 mm tactile, 4 legs, normally open)
+  // c.pressed: true draws the cap pushed down and the symbol's bar touching both contacts.
+  // Side view: the far pair of legs sits behind the near pair. The drawing does not show which legs are paired inside.
+  P.button = {
+    name: 'Push button',
+    big(c) {
+      const d = c.pressed ? 16 : 0;
+      const leg = (x, back) => `<path d="M${x},330 L${x},360 L${x + (x < 200 ? -14 : 14)},380 L${x + (x < 200 ? -14 : 14)},470" stroke="${back ? '#7c828a' : 'url(#gLeadV)'}" stroke-width="${back ? 12 : 14}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const svg = `${leg(118, 1)}${leg(282, 1)}
+        <g transform="translate(-14,0)">${leg(118, 0)}</g><g transform="translate(14,0)">${leg(282, 0)}</g>
+        <rect x="70" y="250" width="260" height="90" rx="10" fill="#1d2026"/>
+        <rect x="70" y="250" width="260" height="90" rx="10" fill="url(#gCyl)"/>
+        <rect x="58" y="226" width="284" height="34" rx="6" fill="url(#gSilver)" stroke="#6d737a" stroke-width="2"/>
+        <rect x="90" y="236" width="18" height="14" rx="3" fill="#8a9099"/><rect x="292" y="236" width="18" height="14" rx="3" fill="#8a9099"/>
+        <rect x="130" y="${150 + d}" width="140" height="${80 - d}" rx="12" fill="#2a2e35"/>
+        <rect x="130" y="${150 + d}" width="140" height="${80 - d}" rx="12" fill="url(#gCyl)"/>
+        <ellipse cx="200" cy="${152 + d}" rx="70" ry="14" fill="#3e4550"/>
+        ${c.pressed ? '' : `<path d="M200,40 L200,118 M178,96 L200,120 L222,96" stroke="#FFD400" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>`}`;
+      return { w: 400, h: 490, svg, anchors: { cap: [200, 160 + d], body: [200, 300], legs: [104, 440], leg_left: [104, 440], leg_right: [296, 440] } };
+    },
+    inline(c, L) { return Object.assign(this.sym(c, L), { anchors: { body: [L / 2, -60] }, span: [L / 2 - 50, L / 2 + 50], thick: 60, schematic: 1 }); },
+    sym(c, L) {
+      const m = L / 2, y = c.pressed ? -9 : -36;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"><path d="M0,0 L${m - 50},0 M${m + 50},0 L${L},0"/>
+        <path d="M${m - 56},${y} L${m + 56},${y}" stroke-width="6"/><path d="M${m},${y} L${m},${y - 40} M${m - 22},${y - 40} L${m + 22},${y - 40}"/></g>
+        <circle cx="${m - 50}" cy="0" r="9" fill="${W}"/><circle cx="${m + 50}" cy="0" r="9" fill="${W}"/>` };
+    }
+  };
+
   P.multimeter = {
     name: 'Multimeter',
     big(c) {
@@ -413,6 +443,16 @@
           g = `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#9aa0a8" stroke-width="3.5" stroke-linecap="round"/>${pin(A)}${pin(B)}
             <g transform="translate(${mx},${my}) rotate(${ang}) scale(${k})">${resistorBody(it)}</g>`;
           anchorsExtra[it.id] = [mx, my - 12];
+        } else if (it.kind === 'button') {
+          // 6 mm tactile button across the centre gap, legs in e/f of columns col and col+2 (top view)
+          const pins = [`e${it.col}`, `e${it.col + 2}`, `f${it.col}`, `f${it.col + 2}`].map(hp);
+          const cx = (pins[0][0] + pins[1][0]) / 2, cy = (pins[0][1] + pins[2][1]) / 2, hw = 36, hh = 22;
+          g = pins.map(([x, y]) => `<path d="M${x},${y} L${x},${y < cy ? cy - hh : cy + hh}" stroke="#b9bec6" stroke-width="6"/>`).join('') +
+            `<rect x="${cx - hw}" y="${cy - hh}" width="${2 * hw}" height="${2 * hh}" rx="5" fill="url(#gSilver)" stroke="#5d636b" stroke-width="2"/>
+            <rect x="${cx - hw + 5}" y="${cy - hh + 4}" width="${2 * hw - 10}" height="${2 * hh - 8}" rx="4" fill="#1d2026"/>
+            <circle cx="${cx}" cy="${cy}" r="${it.pressed ? 13 : 15}" fill="#2a2e35" stroke="#4a515c" stroke-width="3"/>
+            <circle cx="${cx - 4}" cy="${cy - 4}" r="${it.pressed ? 3 : 5}" fill="#fff" opacity=".14"/>` + pins.map(pin).join('');
+          anchorsExtra[it.id] = [cx, cy - hh];
         } else if (it.kind === 'led') {
           // dome stands up from the board (towards the top of the picture), legs run down into their holes;
           // the anode (long) leg has a small bend, the flat edge of the rim is on the cathode side

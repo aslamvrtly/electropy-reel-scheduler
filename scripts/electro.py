@@ -125,6 +125,8 @@ def comp_resistance(c):
         return float(c.get("ohms", 0.0)), vf, False
     if k == "switch":
         return (0.0 if c.get("closed", True) else math.inf), 0.0, True
+    if k == "button":  # normally open push button: closed only while pressed
+        return (0.0 if c.get("pressed", False) else math.inf), 0.0, True
     if k in ("wire", "fuse"):
         return 0.0, 0.0, True
     return None, 0.0, True
@@ -437,12 +439,24 @@ def bb_net(name, cols=30):
     raise ValueError(f"unknown hole name '{name}'")
 
 
-def breadboard_series(c):
+def button_pins(it):
+    """A 4-leg push button across the centre gap: legs in e/f of columns col and col+2."""
+    col = int(it["col"])
+    return [f"e{col}", f"e{col + 2}", f"f{col}", f"f{col + 2}"]
+
+
+BUTTON_PAIRINGS = ("rows", "cols")
+
+
+def breadboard_series(c, button_pairs="rows"):
     """Turn a breadboard build (c.battery + c.parts) into a single series loop for solve_circuit.
 
     Returns (circuit_or_None, errors). Errors: two legs in one hole, a part with both legs in the same group
     (shorted), battery + and - joined (short circuit), parts not forming one series loop from + to -.
     LEDs whose anode faces - are marked reversed.
+    A push button's 4 legs are joined inside in 2 pairs; which legs pair up is given by button_pairs:
+    "rows" = the two legs on the same side of the gap, "cols" = the two legs across the gap. Builds should be
+    checked with both (a correct build uses diagonally opposite legs and works either way).
     """
     errs = []
     if c.get("rail_split"):
@@ -454,6 +468,7 @@ def breadboard_series(c):
         return None, ([] if not parts else ["breadboard parts need a 'battery' {volts, plus, minus} to be checked"])
     used = {}
     parent = {}
+    bmode = []
 
     def find(x):
         parent.setdefault(x, x)
@@ -480,11 +495,22 @@ def breadboard_series(c):
                 elems.append((it, it["from"], it["to"]))
             elif k == "led":
                 elems.append((it, it["anode"], it["cathode"]))
+            elif k == "button":
+                e1, e2, f1, f2 = button_pins(it)
+                pairs = ((e1, e2), (f1, f2)) if button_pairs == "rows" else ((e1, f1), (e2, f2))
+                ends_b = []
+                for a, b in pairs:
+                    na, nb = net(a, it["id"]), net(b, it["id"])
+                    parent[find(na)] = find(nb)
+                    ends_b.append(a)
+                bmode.append((it, ends_b[0], ends_b[1]))
             else:
                 errs.append(f"breadboard part kind '{k}' is not supported by the checker")
         ends = []
         for it, h1, h2 in elems:
             ends.append((it, net(h1, it["id"]), net(h2, it["id"])))
+        for it, h1, h2 in bmode:  # holes already claimed above
+            ends.append((it, find(bb_net(h1, cols)), find(bb_net(h2, cols))))
     except (ValueError, KeyError) as e:
         return None, errs + [str(e)]
     P, N = find(P), find(N)

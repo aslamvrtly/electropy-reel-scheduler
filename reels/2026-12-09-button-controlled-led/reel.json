@@ -1,0 +1,688 @@
+{
+ "date": "2026-12-09",
+ "sheet_row": 26,
+ "chapter": 25,
+ "topic": "How to Build a Button-Controlled LED",
+ "publish_at": "2026-12-09T17:00:00+05:30",
+ "title": {
+  "en": "How to Build a Button-Controlled LED | Electronics Chapter 25",
+  "ml": "Push button കൊണ്ട് LED control ചെയ്യാം | Electronics Chapter 25"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Push buttons are used in doorbells and as the individual keys on a keyboard.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Push_switch",
+    "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/push-button-switches-guide",
+    "https://cfi.iitm.ac.in/elec-club/articles/pages/Basics/Push%20buttons.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "A common push button is momentary and normally open: its contacts are connected only while it is pressed, and a spring returns it to open when released.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Push_switch",
+    "https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-5-push-buttons",
+    "https://bdavison.napier.ac.uk/iot/Notes/components/pushbutton",
+    "https://learn.parallax.com/courses/sense-pushbutton-presses/lessons/how-it-works-16"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "A tactile push button typically has 4 legs that are connected inside in 2 pairs; pressing the button connects one pair to the other.",
+   "sources": [
+    "https://www.sameskydevices.com/blog/tactile-switches-101",
+    "https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-5-push-buttons",
+    "https://flaviocopes.com/electronics-components-buttons"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "On a breadboard a 4-leg push button is placed across (straddling) the centre gap.",
+   "sources": [
+    "https://bdavison.napier.ac.uk/iot/Notes/components/pushbutton",
+    "https://flaviocopes.com/electronics-components-buttons",
+    "https://itp.nyu.edu/physcomp/category/components/switches/"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Two diagonally opposite legs of a 4-leg push button belong to different pairs, so the path between them goes through the switch and is only connected while the button is pressed.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-5-push-buttons",
+    "https://scruss.com/blog/2019/02/18/tact-buttons/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "An open switch breaks the circuit so no current flows; when the switch closes the loop is complete and current flows.",
+   "sources": [
+    "https://learninglab.rmit.edu.au/Toolbox/electrotech/toolbox1204/resources/01principles/05circuits/04circuit.htm",
+    "https://science.howstuffworks.com/environmental/energy/circuit.htm/printable"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "On an LED the longer leg is the anode (positive) and the shorter leg is the cathode (negative); the flat edge of the rim marks the cathode side.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://www.electronics-notes.com/articles/electronic_components/diode/light-emitting-diode-led-packages-configurations.php"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "A typical red LED has a forward voltage of about 2 V (about 1.8-2.2 V) and a rated forward current of about 20 mA; 20 mA or less is safe for a standard LED.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/222",
+    "https://sparkfun.com/products/9590"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "Without a current-limiting resistor, an LED on a supply above its forward voltage draws too much current and can burn out.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://www.sparkfun.com/tutorials/222"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "The series resistor for an LED is R = (Vs - Vf) / I: supply voltage minus LED forward voltage, divided by the LED current.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://uk.farnell.com/led-series-resistor-calculator"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "390 ohm is a standard E12 resistor value; 350 ohm is not an E12 or E24 value.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+    "code: electro.in_series"
+   ]
+  },
+  {
+   "id": "f12",
+   "claim": "On a breadboard each terminal strip of 5 holes is connected inside, so legs pushed into the same group of 5 are joined.",
+   "sources": [
+    "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+    "https://www.sparkfun.com/tutorials/261"
+   ]
+  },
+  {
+   "id": "f13",
+   "claim": "Breadboard power rails are marked + with a red line and - with a blue line; red wire is commonly used for positive and black wire for negative.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+    "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml",
+    "https://learn.sparkfun.com/tutorials/polarity/all"
+   ]
+  },
+  {
+   "id": "f14",
+   "claim": "LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "Control an LED with a **button**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "button",
+       "id": "s1",
+       "pressed": false
+      },
+      "name": "Push button",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      },
+      "name": "Red LED",
+      "at": 2
+     },
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 9
+      },
+      "name": "9 V battery",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "A doorbell, a keyboard key:",
+    "each one is a PUSH button.",
+    "<short pause> Let's make one switch an LED on."
+   ],
+   "ml": [
+    "Doorbell, keyboard-ലെ ഓരോ key:",
+    "ഇവയെല്ലാം PUSH button ആണ്.",
+    "<short pause> നമുക്ക് ഒരു push button കൊണ്ട് LED on ആക്കാം."
+   ]
+  },
+  {
+   "heading": "The **push button**",
+   "facts": [
+    "f3",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "button",
+     "id": "s1",
+     "pressed": false
+    },
+    "labels": [
+     {
+      "anchor": "legs",
+      "text": "4 legs",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "cap",
+      "text": "Press",
+      "side": "right",
+      "at": 1
+     }
+    ],
+    "symbol_at": 3
+   },
+   "en": [
+    "It has 4 legs, joined inside in 2 pairs.",
+    "Press it, and the 2 pairs connect.",
+    "Let go, and a spring opens it again.",
+    "That's why it's called normally OPEN."
+   ],
+   "ml": [
+    "ഇതിന് 4 legs ഉണ്ട്, ഉള്ളിൽ 2 pairs ആയി join ചെയ്തിരിക്കുന്നു.",
+    "Press ചെയ്താൽ, ആ 2 pairs connect ആകും.",
+    "വിട്ടാൽ, ഒരു spring അതിനെ വീണ്ടും open ആക്കും.",
+    "അതുകൊണ്ടാണ് ഇതിനെ normally OPEN എന്ന് പറയുന്നത്."
+   ]
+  },
+  {
+   "heading": "Not pressed: **open**",
+   "facts": [
+    "f6",
+    "f2",
+    "f10"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390
+     },
+     {
+      "kind": "button",
+      "id": "s1",
+      "pressed": false
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "labels": [
+     {
+      "target": "r1",
+      "show": "value",
+      "side": "below",
+      "at": 0
+     },
+     {
+      "target": "b1",
+      "show": "value",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Add the button in series with the LED.",
+    "Not pressed, the loop is OPEN,",
+    "so no current flows, and the LED stays off."
+   ],
+   "ml": [
+    "Button-നെ LED-ന്റെ കൂടെ series ആയി വെക്കാം.",
+    "Press ചെയ്തില്ലെങ്കിൽ loop OPEN ആണ്,",
+    "അതുകൊണ്ട് current ഒഴുകില്ല, LED off ആയിരിക്കും."
+   ]
+  },
+  {
+   "heading": "Pressed: **closed**",
+   "facts": [
+    "f6",
+    "f2",
+    "f8"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390
+     },
+     {
+      "kind": "button",
+      "id": "s1",
+      "pressed": true
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 0,
+    "labels": [
+     {
+      "target": "r1",
+      "show": "value",
+      "side": "below"
+     },
+     {
+      "target": "b1",
+      "show": "value"
+     },
+     {
+      "target": "d1",
+      "show": "current",
+      "side": "left",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Press it: the loop CLOSES,",
+    "about 18 mA flows, and the LED lights."
+   ],
+   "ml": [
+    "Press ചെയ്യൂ: loop CLOSE ആകും,",
+    "ഏകദേശം 18 mA ഒഴുകും, LED കത്തും."
+   ]
+  },
+  {
+   "heading": "Across the **gap**",
+   "facts": [
+    "f4",
+    "f5",
+    "f12",
+    "f13"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "view": {
+      "cols": [
+       1,
+       16
+      ]
+     },
+     "battery": {
+      "volts": 9,
+      "plus": "tp2",
+      "minus": "tm3",
+      "at": 0
+     },
+     "parts": [
+      {
+       "kind": "wire",
+       "id": "w1",
+       "from": "tp5",
+       "to": "a5",
+       "color": "red",
+       "at": 0
+      },
+      {
+       "kind": "resistor",
+       "id": "r1",
+       "from": "b5",
+       "to": "b9",
+       "ohms": 390,
+       "at": 0
+      },
+      {
+       "kind": "button",
+       "id": "s1",
+       "col": 9,
+       "pressed": false,
+       "at": 0
+      },
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "anode": "i11",
+       "cathode": "i15",
+       "at": 3
+      },
+      {
+       "kind": "wire",
+       "id": "w2",
+       "from": "g15",
+       "to": "d15",
+       "color": "black",
+       "at": 3
+      },
+      {
+       "kind": "wire",
+       "id": "w3",
+       "from": "a15",
+       "to": "tm14",
+       "color": "black",
+       "at": 3
+      }
+     ],
+     "highlight": [
+      {
+       "kind": "strip",
+       "col": 9,
+       "half": "top"
+      },
+      {
+       "kind": "strip",
+       "col": 11,
+       "half": "bottom"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "s1",
+      "text": "Opposite corners",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "It sits across the breadboard's middle gap.",
+    "Use 2 legs at opposite corners:",
+    "that path always goes through the switch.",
+    "Then the LED, and black wires back to minus."
+   ],
+   "ml": [
+    "Breadboard-ന്റെ നടുവിലെ gap-ന് കുറുകെ ഇത് വെക്കാം.",
+    "എതിർ corners-ലെ 2 legs ഉപയോഗിക്കുക:",
+    "ആ path എപ്പോഴും switch-ലൂടെയാണ് പോകുന്നത്.",
+    "പിന്നെ LED, black wires തിരികെ minus-ലേക്ക്."
+   ]
+  },
+  {
+   "heading": "Press, it **lights**",
+   "facts": [
+    "f5",
+    "f6",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "breadboard",
+     "id": "bb",
+     "view": {
+      "cols": [
+       1,
+       16
+      ]
+     },
+     "battery": {
+      "volts": 9,
+      "plus": "tp2",
+      "minus": "tm3"
+     },
+     "parts": [
+      {
+       "kind": "wire",
+       "id": "w1",
+       "from": "tp5",
+       "to": "a5",
+       "color": "red"
+      },
+      {
+       "kind": "resistor",
+       "id": "r1",
+       "from": "b5",
+       "to": "b9",
+       "ohms": 390
+      },
+      {
+       "kind": "button",
+       "id": "s1",
+       "col": 9,
+       "pressed": true
+      },
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "anode": "i11",
+       "cathode": "i15"
+      },
+      {
+       "kind": "wire",
+       "id": "w2",
+       "from": "g15",
+       "to": "d15",
+       "color": "black"
+      },
+      {
+       "kind": "wire",
+       "id": "w3",
+       "from": "a15",
+       "to": "tm14",
+       "color": "black"
+      }
+     ]
+    },
+    "labels": [
+     {
+      "anchor": "d1",
+      "text": "About 18 mA",
+      "side": "bottom",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "<short pause> Press the button, and it LIGHTS.",
+    "Your finger closes the loop."
+   ],
+   "ml": [
+    "<short pause> Button press ചെയ്യൂ, LED കത്തുന്നു.",
+    "നിങ്ങളുടെ വിരലാണ് loop close ചെയ്യുന്നത്."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f2",
+    "f6"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "A push button **closes the loop** only while pressed"
+   },
+   "en": [
+    "So remember: a push button closes the loop",
+    "only while you HOLD it down."
+   ],
+   "ml": [
+    "ഓർക്കുക: push button loop close ചെയ്യുന്നത്",
+    "നിങ്ങൾ അത് HOLD ചെയ്യുമ്പോൾ മാത്രമാണ്."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How to use a **potentiometer**",
+    "cta_at": 2
+   },
+   "en": [
+    "In the next episode, we learn",
+    "how to use a potentiometer.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ നമ്മൾ പഠിക്കും,",
+    "ഒരു potentiometer എങ്ങനെ use ചെയ്യാമെന്ന്.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "First build",
+  "pre": "Build a",
+  "title": "Button LED",
+  "subtitle": "Press it, and it lights up",
+  "hero": [
+   {
+    "kind": "breadboard",
+    "id": "bb",
+    "view": {
+     "cols": [
+      1,
+      16
+     ]
+    },
+    "battery": {
+     "volts": 9,
+     "plus": "tp2",
+     "minus": "tm3"
+    },
+    "parts": [
+     {
+      "kind": "wire",
+      "id": "w1",
+      "from": "tp5",
+      "to": "a5",
+      "color": "red"
+     },
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "from": "b5",
+      "to": "b9",
+      "ohms": 390
+     },
+     {
+      "kind": "button",
+      "id": "s1",
+      "col": 9,
+      "pressed": true
+     },
+     {
+      "kind": "led",
+      "id": "d1",
+      "color": "red",
+      "vf": 2.0,
+      "anode": "i11",
+      "cathode": "i15"
+     },
+     {
+      "kind": "wire",
+      "id": "w2",
+      "from": "g15",
+      "to": "d15",
+      "color": "black"
+     },
+     {
+      "kind": "wire",
+      "id": "w3",
+      "from": "a15",
+      "to": "tm14",
+      "color": "black"
+     }
+    ]
+   },
+   {
+    "kind": "button",
+    "id": "s2",
+    "pressed": false
+   }
+  ]
+ },
+ "caption": {
+  "en": "How do you control an LED with a push button? 🔘💡\n\nA push button is normally open: its 4 legs are joined inside in 2 pairs, and pressing it connects the pairs. Put it in series with the LED and its resistor, and the loop closes only while you hold it down. On a breadboard, place the button across the middle gap and use 2 legs at opposite corners.\n\nChapter 25 of learning electronics from zero. Save it for your next build ⚡",
+  "ml": "Push button കൊണ്ട് LED എങ്ങനെ control ചെയ്യാം? 🔘💡\n\nPush button normally open ആണ്: അതിന്റെ 4 legs ഉള്ളിൽ 2 pairs ആയി join ചെയ്തിരിക്കുന്നു, press ചെയ്യുമ്പോൾ pairs connect ആകും. LED-ന്റെയും resistor-ന്റെയും കൂടെ series-ൽ വെച്ചാൽ, press ചെയ്ത് പിടിക്കുമ്പോൾ മാത്രം loop close ആകും. Breadboard-ൽ button നടുവിലെ gap-ന് കുറുകെ വെച്ച്, എതിർ corners-ലെ 2 legs ഉപയോഗിക്കുക.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 25. Save ചെയ്ത് വെക്കൂ ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#pushbutton",
+   "#LED",
+   "#breadboard",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#pushbutton",
+   "#LED",
+   "#breadboard",
+   "#learnelectronics",
+   "#kerala",
+   "#electropy"
+  ]
+ }
+}

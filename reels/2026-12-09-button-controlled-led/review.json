@@ -1,0 +1,33 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Push_switch",
+  "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/push-button-switches-guide",
+  "https://cfi.iitm.ac.in/elec-club/articles/pages/Basics/Push%20buttons.html",
+  "https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-5-push-buttons",
+  "https://bdavison.napier.ac.uk/iot/Notes/components/pushbutton",
+  "https://learn.parallax.com/courses/sense-pushbutton-presses/lessons/how-it-works-16",
+  "https://www.sameskydevices.com/blog/tactile-switches-101",
+  "https://flaviocopes.com/electronics-components-buttons",
+  "https://itp.nyu.edu/physcomp/category/components/switches/",
+  "https://scruss.com/blog/2019/02/18/tact-buttons/",
+  "https://learninglab.rmit.edu.au/Toolbox/electrotech/toolbox1204/resources/01principles/05circuits/04circuit.htm",
+  "https://science.howstuffworks.com/environmental/energy/circuit.htm/printable",
+  "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+  "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+  "https://www.sparkfun.com/tutorials/222",
+  "https://sparkfun.com/products/9590",
+  "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+  "https://eepower.com/resistor-guide/resistor-applications/resistor-for-led/",
+  "https://www.jameco.com/Jameco/conversion-calculators/led-series-resistor-calculator.html",
+  "https://learn.adafruit.com/breadboards-for-beginners/diy-jumper-wires?view=all",
+  "https://www.sparkfun.com/tutorials/261",
+  "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/anatomy-of-a-breadboard",
+  "https://www.sciencebuddies.org/science-fair-projects/how-to-use-a-breadboard.shtml",
+  "https://learn.sparkfun.com/tutorials/polarity/all",
+  "glossary.json",
+  "scripts/electro.py (in_series, breadboard_series with button_pairs rows and cols)"
+ ]
+}

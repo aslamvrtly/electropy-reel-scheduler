@@ -302,6 +302,14 @@ class Checker:
             self.err(f"{where}: breadboard build: {e}")
         if circ is None or errs:
             return
+        if any(it.get("kind") == "button" for it in c.get("parts", [])):
+            # which legs of a 4-leg button are paired inside depends on the part, so the build must give the
+            # same loop either way (true when it uses diagonally opposite legs)
+            alt, alt_errs = E.breadboard_series(c, button_pairs="cols")
+            sig = lambda cc: [(x["id"], bool(x.get("reversed"))) for x in cc["top"]] if cc else None  # noqa: E731
+            if alt_errs or sig(alt) != sig(circ):
+                self.err(f"{where}: breadboard build depends on which button legs are paired inside "
+                         "(use diagonally opposite legs): " + "; ".join(alt_errs or ["different loop"]))
         for it in circ["top"]:
             self.component(where, it, scene)
             if it["kind"] == "led" and it.get("reversed") and it.get("on"):
