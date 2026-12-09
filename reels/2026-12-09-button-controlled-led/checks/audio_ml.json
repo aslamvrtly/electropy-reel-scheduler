@@ -1,6 +1,13 @@
 {
  "verdict": "pass",
- "issues": [],
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "00:46",
+   "problem": "An audible filler sound / grunt ('Mm') is heard during the pause before line 6.1.",
+   "fix": "Trim out the extraneous vocal sound before 'Button press ചെയ്യൂ'."
+  }
+ ],
  "ok": true,
  "model": [
   "gemini-flash-latest",
