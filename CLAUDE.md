@@ -28,10 +28,23 @@ from this repo. **Accuracy beats everything: if unsure about a fact, leave it ou
    (below y=1400), cut-off labels, or anything that looks wrong. Delete `out/` afterwards (it is git-ignored anyway).
 6. **Independent review (Layer 2).** Start a fresh agent (Agent tool, general-purpose) that has NOT seen your
    drafting, with the prompt in "Reviewer prompt" below. It writes `reels/<dir>/review.json`.
-   If it fails, fix the reel and run a new reviewer (max 3 rounds). If it still fails, push anyway: the
-   Action will hold the reel and mark the sheet "Held", which is the correct outcome.
+   If it fails, fix every issue and run a new reviewer. Keep going until it passes: when a claim cannot be
+   backed, cut or rewrite that line or scene (simpler and shorter is fine) rather than pushing a failing reel.
 7. Run `python3 scripts/verify.py reels/<dir>` (now including the review). Commit `Add reel: <topic>` and push to `main`.
-8. Report in one short message: chapter, topic, publish time, and check results.
+8. **Make sure it is scheduled (every day, no holds or skips).** Wait for the "Check, build and post reels" Action
+   run for your commit (`gh api "repos/aslamvrtly/electropy-reel-scheduler/actions/runs?per_page=3"`; poll in
+   loops shorter than 9 minutes), then `git pull` and read `reels/<dir>/status.json`.
+   - `uploaded` with posts `scheduled`: done.
+   - `held`: read `reasons` and `reels/<dir>/checks/*.json`, fix `reel.json` (rewrite or simplify the flagged line;
+     for an audio misread, reword so the voice cannot slip, in both languages if the meaning changes), run
+     verify.py, delete `status.json`, commit `Fix reel: <what>, re-run reels/<dir>` and push. Up to 3 fix rounds.
+   - Still `held` after 3 rounds, and only for Gemini holds (Layers 4/5; the code checks and review must pass):
+     run the owner override, which the owner has approved for this case:
+     `gh api -X POST repos/aslamvrtly/electropy-reel-scheduler/actions/workflows/build-reels.yml/dispatches -f ref=main -f "inputs[reel]=reels/<dir>" -f "inputs[approve]=true"`,
+     then confirm `status.json` says `uploaded`.
+   - Any other failure (post error, Action failed): fix it if you can and re-run; otherwise report exactly what failed.
+9. Report in one short message: chapter, topic, publish time, check results, and whether it is scheduled
+   (with any fixes or override used).
 
 Layers 4 (Gemini script review) and 5 (Gemini listens to each voiceover and compares it to the script)
 run automatically in the Action.
