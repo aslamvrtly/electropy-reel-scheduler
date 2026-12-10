@@ -1,0 +1,555 @@
+{
+ "date": "2026-12-10",
+ "sheet_row": 27,
+ "chapter": 26,
+ "topic": "How to Use a Potentiometer",
+ "publish_at": "2026-12-10T17:00:00+05:30",
+ "title": {
+  "en": "How to Use a Potentiometer | Electronics Chapter 26",
+  "ml": "Potentiometer എങ്ങനെ use ചെയ്യാം | Electronics Chapter 26"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Potentiometers are commonly used as volume controls on audio equipment such as radios.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Potentiometer",
+    "https://uk.rs-online.com/web/content/product-knowledge/electrical-electronics/electronic-components/potentiometers-guide",
+    "https://eepower.com/resistor-guide/resistor-types/potentiometer/"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "A potentiometer has 3 terminals: the 2 outer terminals connect to the two ends of a resistive track, and the middle terminal connects to a sliding contact called the wiper.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Potentiometer",
+    "https://www.allaboutcircuits.com/TEXTBOOK/experiments/chpt-3/potentiometer-voltage-divider/",
+    "https://eepower.com/resistor-guide/resistor-types/potentiometer/",
+    "https://uk.rs-online.com/web/content/product-knowledge/electrical-electronics/electronic-components/potentiometers-guide"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Turning the knob moves the wiper along the track; the resistance between the 2 outer terminals does not change.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors",
+    "https://en.wikipedia.org/wiki/Potentiometer",
+    "https://learn.adafruit.com/make-it-change-potentiometers/overview"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The wiper splits the track into 2 resistances in series, which always add up to the total (end-to-end) resistance.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors",
+    "https://eepower.com/resistor-guide/resistor-types/potentiometer/"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The potentiometer schematic symbol is a resistor with an arrow (the wiper) pointing at it.",
+   "sources": [
+    "https://uk.rs-online.com/web/content/product-knowledge/electrical-electronics/electronic-components/potentiometers-guide",
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Using only one end and the wiper (2 terminals) makes a potentiometer act as a variable resistor (rheostat).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Potentiometer",
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors",
+    "https://eepower.com/resistor-guide/resistor-types/potentiometer/",
+    "https://www.mouser.com/datasheet/2/737/all-about-leds-932801.pdf"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "In series with an LED, more resistance means less current and a dimmer LED; LED brightness rises with its current.",
+   "sources": [
+    "https://www.mouser.com/datasheet/2/737/all-about-leds-932801.pdf",
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "A fixed resistor is kept in series with the potentiometer because at (near) 0 ohm the potentiometer alone would not limit the LED current.",
+   "sources": [
+    "https://www.mouser.com/datasheet/2/737/all-about-leds-932801.pdf",
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "With the 2 outer terminals across a supply, the wiper gives an adjustable voltage from 0 V up to the supply voltage (an adjustable voltage divider).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Potentiometer",
+    "https://learn.adafruit.com/make-it-change-potentiometers/overview",
+    "https://uk.rs-online.com/web/content/product-knowledge/electrical-electronics/electronic-components/potentiometers-guide"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "10 kΩ is a very common potentiometer value.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-types/potentiometer/",
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors",
+    "https://www.mouser.com/datasheet/2/737/all-about-leds-932801.pdf"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "A typical red LED has a forward voltage of about 2 V and a rated current of about 20 mA.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/222"
+   ]
+  },
+  {
+   "id": "f12",
+   "claim": "390 ohm is a standard E12 resistor value.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+    "code: electro.in_series"
+   ]
+  },
+  {
+   "id": "f13",
+   "claim": "The LED currents shown (about 1.3 mA and about 18 mA) are computed from the circuit: I = (9 V - 2 V) / (390 ohm + potentiometer resistance).",
+   "sources": [
+    "code: electro.solve_circuit",
+    "https://makeabilitylab.github.io/physcomp/electronics/variable-resistors"
+   ]
+  },
+  {
+   "id": "f14",
+   "claim": "LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "What is a **potentiometer**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "potentiometer",
+       "id": "p1",
+       "ohms": 10000,
+       "pos": 0.75
+      },
+      "name": "Potentiometer",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "The volume knob on many radios",
+    "is a POTENTIOMETER.",
+    "<short pause> Here's how to use one."
+   ],
+   "ml": [
+    "പല radio-കളിലെയും volume knob",
+    "ഒരു POTENTIOMETER ആണ്.",
+    "<short pause> ഇത് എങ്ങനെ use ചെയ്യാമെന്ന് നോക്കാം."
+   ]
+  },
+  {
+   "heading": "Three **pins**",
+   "facts": [
+    "f2",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "potentiometer",
+     "id": "p1",
+     "ohms": 10000,
+     "pos": 0.35,
+     "view": "inside"
+    },
+    "labels": [
+     {
+      "anchor": "end_a",
+      "text": "End",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "end_b",
+      "text": "End",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "wiper_arm",
+      "text": "Wiper",
+      "side": "left",
+      "at": 2
+     }
+    ],
+    "symbol_at": 3
+   },
+   "en": [
+    "It's a resistor with 3 pins.",
+    "The outer pins are the track's two ends,",
+    "and the middle pin is the WIPER.",
+    "Its symbol: a resistor with an arrow."
+   ],
+   "ml": [
+    "ഇത് 3 pins ഉള്ള ഒരു resistor ആണ്.",
+    "പുറത്തെ pins ഒരു track-ന്റെ രണ്ട് ends ആണ്,",
+    "നടുവിലെ pin ആണ് WIPER.",
+    "ഇതിന്റെ symbol: ഒരു arrow ഉള്ള resistor."
+   ]
+  },
+  {
+   "heading": "Inside the **pot**",
+   "facts": [
+    "f3",
+    "f4",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "potentiometer",
+     "id": "p1",
+     "ohms": 10000,
+     "pos": 0.7,
+     "view": "inside",
+     "mark": true
+    },
+    "labels": [
+     {
+      "anchor": "wiper_arm",
+      "text": "Wiper",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "track",
+      "text": "10 kΩ track",
+      "side": "left",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Inside, the wiper rests on a track.",
+    "Turn the knob, and the wiper SLIDES.",
+    "From end to end, it stays 10 kilo-ohm,",
+    "but the wiper splits it into 2 parts",
+    "that always add up to 10 kilo-ohm."
+   ],
+   "ml": [
+    "ഉള്ളിൽ, wiper ഒരു track-ൽ തൊട്ടിരിക്കുന്നു.",
+    "Knob തിരിച്ചാൽ, wiper SLIDE ചെയ്യും.",
+    "End മുതൽ end വരെ, എപ്പോഴും 10 kilo-ohm ആണ്,",
+    "പക്ഷേ wiper അതിനെ 2 parts ആയി ഭാഗിക്കുന്നു,",
+    "അവ കൂട്ടിയാൽ എപ്പോഴും 10 kilo-ohm."
+   ]
+  },
+  {
+   "heading": "Use it as a **dimmer**",
+   "facts": [
+    "f6",
+    "f7",
+    "f11",
+    "f13"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390,
+      "standard": "E12"
+     },
+     {
+      "kind": "potentiometer",
+      "id": "p1",
+      "ohms": 10000,
+      "pos": 0.5
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 1,
+    "labels": [
+     {
+      "target": "b1",
+      "show": "value",
+      "at": 0
+     },
+     {
+      "target": "r1",
+      "show": "value",
+      "side": "below",
+      "at": 0
+     },
+     {
+      "target": "p1",
+      "show": "value",
+      "side": "above",
+      "at": 0
+     },
+     {
+      "target": "d1",
+      "show": "current",
+      "side": "left",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Use just 2 pins: one end and the wiper.",
+    "Now it's a VARIABLE resistor.",
+    "Turn it up: more resistance, less current,",
+    "and the LED gets dimmer."
+   ],
+   "ml": [
+    "2 pins മാത്രം use ചെയ്യാം: ഒരു end-ഉം wiper-ഉം.",
+    "ഇപ്പോൾ ഇത് ഒരു VARIABLE resistor ആണ്.",
+    "Knob കൂട്ടിയാൽ: resistance കൂടും, current കുറയും,",
+    "LED-ന്റെ വെളിച്ചം കുറയും."
+   ]
+  },
+  {
+   "heading": "Turn it **down**",
+   "facts": [
+    "f7",
+    "f8",
+    "f11",
+    "f12",
+    "f13"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390,
+      "standard": "E12"
+     },
+     {
+      "kind": "potentiometer",
+      "id": "p1",
+      "ohms": 10000,
+      "pos": 0.0
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 0,
+    "labels": [
+     {
+      "target": "b1",
+      "show": "value"
+     },
+     {
+      "target": "p1",
+      "show": "value",
+      "side": "above"
+     },
+     {
+      "target": "d1",
+      "show": "current",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "target": "r1",
+      "show": "value",
+      "side": "below",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Turn it down to about 0 ohm:",
+    "about 18 mA flows, and it shines BRIGHT.",
+    "The 390 ohm resistor keeps the LED safe,",
+    "even at 0 ohm."
+   ],
+   "ml": [
+    "ഏകദേശം 0 ohm വരെ കുറച്ചാൽ:",
+    "ഏകദേശം 18 mA ഒഴുകും, LED BRIGHT ആയി കത്തും.",
+    "390 ohm resistor LED-നെ safe ആക്കി വെക്കുന്നു,",
+    "0 ohm-ൽ പോലും."
+   ]
+  },
+  {
+   "heading": "All 3 pins: a **divider**",
+   "facts": [
+    "f9",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "potentiometer",
+     "id": "p1",
+     "ohms": 10000,
+     "pos": 0.6
+    },
+    "labels": [
+     {
+      "anchor": "pin3",
+      "text": "+9 V",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "pin1",
+      "text": "Minus",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "pin2",
+      "text": "Wiper: 0 to 9 V",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "All 3 pins: one end to plus 9 volt,",
+    "the other end to minus,",
+    "and the wiper can give 0 to 9 volt.",
+    "That's a VOLTAGE divider."
+   ],
+   "ml": [
+    "3 pins-ഉം: ഒരു end plus 9 volt-ലേക്ക്,",
+    "മറ്റേ end minus-ലേക്ക്,",
+    "അപ്പോൾ wiper-ന് 0 മുതൽ 9 volt വരെ തരാം.",
+    "ഇതാണ് ഒരു VOLTAGE divider."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f6",
+    "f9"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "The wiper sets the **resistance**"
+   },
+   "en": [
+    "So remember: the wiper sets the RESISTANCE.",
+    "2 pins to dim, 3 pins to divide voltage."
+   ],
+   "ml": [
+    "ഓർക്കുക: wiper ആണ് RESISTANCE set ചെയ്യുന്നത്.",
+    "Dim ചെയ്യാൻ 2 pins, voltage divide ചെയ്യാൻ 3 pins."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Build a simple **buzzer** circuit",
+    "cta_at": 2
+   },
+   "en": [
+    "In the next episode, we'll build",
+    "a simple buzzer circuit.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ നമ്മൾ ഉണ്ടാക്കും,",
+    "ഒരു simple buzzer circuit.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "The basics",
+  "pre": "How to use a",
+  "title": "Potentiometer",
+  "subtitle": "One knob to control the current",
+  "hero": [
+   {
+    "kind": "potentiometer",
+    "id": "p1",
+    "ohms": 10000,
+    "pos": 0.7
+   },
+   {
+    "kind": "led",
+    "id": "d2",
+    "color": "red",
+    "on": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "How does a potentiometer work, and how do you use one? 🎛️💡\n\nA potentiometer has 3 pins: the 2 outer pins are the ends of a resistive track, and the middle pin is the wiper that slides along it when you turn the knob. Use one end and the wiper, and it becomes a variable resistor that can dim an LED (keep a fixed resistor in series to protect the LED). Use all 3 pins, and the wiper gives any voltage from 0 up to the supply: a voltage divider.\n\nChapter 26 of learning electronics from zero. Save it for your next build ⚡",
+  "ml": "Potentiometer എങ്ങനെ work ചെയ്യുന്നു, എങ്ങനെ use ചെയ്യാം? 🎛️💡\n\nPotentiometer-ന് 3 pins ഉണ്ട്: പുറത്തെ 2 pins ഒരു resistive track-ന്റെ ends ആണ്, നടുവിലെ pin ആണ് wiper, knob തിരിക്കുമ്പോൾ അത് track-ലൂടെ slide ചെയ്യും. ഒരു end-ഉം wiper-ഉം use ചെയ്താൽ ഇത് ഒരു variable resistor ആകും, LED dim ചെയ്യാം (LED-നെ protect ചെയ്യാൻ ഒരു fixed resistor series-ൽ വെക്കുക). 3 pins-ഉം use ചെയ്താൽ wiper 0 മുതൽ supply voltage വരെ തരും: ഒരു voltage divider.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 26. Save ചെയ്ത് വെക്കൂ ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#potentiometer",
+   "#LED",
+   "#voltagedivider",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#potentiometer",
+   "#LED",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#electropy"
+  ]
+ }
+}

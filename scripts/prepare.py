@@ -46,7 +46,7 @@ def resolve_component(c):
 
 def comp_value_text(c):
     k = c["kind"]
-    if k == "resistor":
+    if k in ("resistor", "potentiometer"):
         return E.fmt_si(float(c["ohms"]), "Ω")
     if k == "battery":
         return f"{c['volts']:g} V"
@@ -67,6 +67,8 @@ def resolve_circuit(v):
         st = sol.get("comp", {}).get(c.get("id"), {})
         if c["kind"] in ("led", "bulb"):
             c["_on"] = (st.get("I") or 0) > ON_THRESHOLD if "on" not in c else bool(c["on"])
+        if c["kind"] == "led" and c.get("_on") and st.get("I") is not None:
+            c["_level"] = min(1.0, (st.get("I") or 0) / float(c.get("imax", 0.02)))
     byid = {c.get("id"): c for c in all_components(v)}
     if sol.get("unknown") or sol.get("short_circuit"):
         for l in v.get("labels", []):

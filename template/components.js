@@ -52,11 +52,13 @@
     // dome + flange centred at x0; flange bottom at y=base. Returns svg and key points.
     const [hi, lo] = LEDC[c.color || 'red'] || LEDC.red;
     const on = c._on;
+    // c._level (0..1, from the solved current vs rating) dims the glow of a lit LED; unset = full brightness
+    const lv = on && c._level != null ? Math.max(0.12, Math.min(1, c._level)) : 1;
     const r = 75, top = base - 22 - 150 - r; // dome top
     const g = id('ld');
     return {
-      svg: `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lo}" stop-opacity="${on ? .95 : .78}"/><stop offset=".35" stop-color="${hi}" stop-opacity="${on ? 1 : .62}"/><stop offset="1" stop-color="${lo}" stop-opacity="${on ? .95 : .82}"/></linearGradient></defs>
-      ${on ? `<circle cx="${x0}" cy="${top + r + 40}" r="260" fill="url(#gGlow)" class="glow"/>` : ''}
+      svg: `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lo}" stop-opacity="${on ? .78 + .17 * lv : .78}"/><stop offset=".35" stop-color="${hi}" stop-opacity="${on ? .62 + .38 * lv : .62}"/><stop offset="1" stop-color="${lo}" stop-opacity="${on ? .95 : .82}"/></linearGradient></defs>
+      ${on ? `<circle cx="${x0}" cy="${top + r + 40}" r="260" fill="url(#gGlow)" class="glow" opacity="${lv}"/>` : ''}
       <path d="M${x0 - 75},${base - 22} L${x0 - 75},${top + r} A${r},${r} 0 0 1 ${x0 + 75},${top + r} L${x0 + 75},${base - 22} Z" fill="url(#${g})"/>
       <!-- internal post (anode, left) and anvil (cathode, right) -->
       <path d="M${x0 - 30},${base - 22} L${x0 - 30},${top + 155} L${x0 - 12},${top + 150}" stroke="#d9dde3" stroke-opacity=".75" stroke-width="7" fill="none"/>
@@ -296,6 +298,89 @@
       return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"><path d="M0,0 L${m - 50},0 M${m + 50},0 L${L},0"/>
         <path d="M${m - 56},${y} L${m + 56},${y}" stroke-width="6"/><path d="M${m},${y} L${m},${y - 40} M${m - 22},${y - 40} L${m + 22},${y - 40}"/></g>
         <circle cx="${m - 50}" cy="0" r="9" fill="${W}"/><circle cx="${m + 50}" cy="0" r="9" fill="${W}"/>` };
+    }
+  };
+
+  // ------------------------------------------------------------------ potentiometer (rotary, 3 pins)
+  // Pin 1 and pin 3 are the two ends of the resistive track, pin 2 (middle) is the wiper.
+  // c.ohms: end-to-end value. c.pos (0..1): wiper position along the track, 0 = at the pin 1 end.
+  // c.view: 'inside' draws the cut-away top view (C-shaped track + wiper arm); otherwise the front view with
+  // the knob. c.mark: true tints the part of the track between pin 1 and the wiper yellow.
+  // In a circuit (inline) it is wired as a variable resistor: pin 1 = left terminal, wiper tied to pin 3 =
+  // right terminal, so the solver uses ohms * pos.
+  const POT_SWEEP = 135;  // track runs from -135° (pin 1 end) through the top to +135° (pin 3 end)
+  const potAng = c => -POT_SWEEP + 2 * POT_SWEEP * Math.max(0, Math.min(1, c.pos ?? 0.5));
+  const polar = (cx, cy, r, a) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  function arc(cx, cy, r, a0, a1) {
+    const [x0, y0] = polar(cx, cy, r, a0), [x1, y1] = polar(cx, cy, r, a1);
+    return `M${x0},${y0} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1},${y1}`;
+  }
+  P.potentiometer = {
+    name: 'Potentiometer',
+    big(c) {
+      const pinX = [130, 220, 310], pin = (x, y0) => `<rect x="${x - 8}" y="${y0}" width="16" height="${600 - y0}" rx="6" fill="url(#gLeadV)"/>
+        <rect x="${x - 14}" y="${y0}" width="28" height="36" rx="4" fill="url(#gSilver)"/>`;
+      if (c.view === 'inside') {
+        const cx = 220, cy = 250, r = 140, a = potAng(c);
+        const [wx, wy] = polar(cx, cy, r, a), [ex0, ey0] = polar(cx, cy, r, -POT_SWEEP), [ex1, ey1] = polar(cx, cy, r, POT_SWEEP);
+        const svg = `${pinX.map(x => pin(x, 440)).join('')}
+          <circle cx="${cx}" cy="${cy}" r="205" fill="#1d2026"/><circle cx="${cx}" cy="${cy}" r="205" fill="none" stroke="#4a515c" stroke-width="6"/>
+          <circle cx="${cx}" cy="${cy}" r="182" fill="#c8a165"/>
+          <path d="${arc(cx, cy, r, -POT_SWEEP, POT_SWEEP)}" stroke="#2a2420" stroke-width="40" fill="none"/>
+          ${c.mark ? `<path d="${arc(cx, cy, r, -POT_SWEEP, a)}" stroke="#FFD400" stroke-opacity=".8" stroke-width="40" fill="none"/>` : ''}
+          <path d="M${ex0},${ey0} L${ex0 - 6},${ey0 + 30} L${pinX[0]},${440}" stroke="url(#gSilver)" stroke-width="22" fill="none" stroke-linejoin="round"/>
+          <path d="M${ex1},${ey1} L${ex1 + 6},${ey1 + 30} L${pinX[2]},${440}" stroke="url(#gSilver)" stroke-width="22" fill="none" stroke-linejoin="round"/>
+          <rect x="${cx - 11}" y="${cy}" width="22" height="${440 - cy}" fill="#c3c8cf" stroke="#5d636b" stroke-width="2"/>
+          <path d="M${cx},${cy} L${wx},${wy}" stroke="#5d636b" stroke-width="30" stroke-linecap="round"/>
+          <path d="M${cx},${cy} L${wx},${wy}" stroke="url(#gSilver)" stroke-width="22" stroke-linecap="round"/>
+          <circle cx="${wx}" cy="${wy}" r="16" fill="#e6e9ee" stroke="#5d636b" stroke-width="4"/>
+          <circle cx="${cx}" cy="${cy}" r="40" fill="url(#gSilver)" stroke="#5d636b" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="14" fill="#6d737a"/>`;
+        const [tx, ty] = polar(cx, cy, r, a > 0 ? -60 : 60);
+        return { w: 440, h: 620, svg, anchors: { track: [tx, ty], wiper: polar(cx, cy, r, a), wiper_arm: polar(cx, cy, r * 0.55, a),
+          end_a: [ex0, ey0], end_b: [ex1, ey1], pin1: [pinX[0], 580], pin2: [pinX[1], 580], pin3: [pinX[2], 580], body: [cx, cy] } };
+      }
+      // front view: square body, round knob with a pointer line, 3 pins in a row at the bottom
+      const cx = 220, cy = 250, a = potAng(c);
+      const [px, py] = polar(cx, cy, 92, a);
+      const ridges = Array.from({ length: 36 }, (_, i) => { const [x0, y0] = polar(cx, cy, 120, i * 10), [x1, y1] = polar(cx, cy, 134, i * 10);
+        return `M${x0},${y0} L${x1},${y1}`; }).join(' ');
+      const svg = `${pinX.map(x => pin(x, 420)).join('')}
+        <rect x="40" y="70" width="360" height="360" rx="34" fill="url(#gCase)"/>
+        <rect x="40" y="70" width="360" height="360" rx="34" fill="none" stroke="#4a515c" stroke-width="4"/>
+        <circle cx="${cx}" cy="${cy}" r="150" fill="url(#gSilver)" opacity=".85"/>
+        <circle cx="${cx}" cy="${cy}" r="136" fill="#1b1e23"/>
+        <path d="${ridges}" stroke="#4a515c" stroke-width="5"/>
+        <circle cx="${cx}" cy="${cy}" r="116" fill="#2a2e35"/>
+        <circle cx="${cx}" cy="${cy}" r="116" fill="url(#gShine)" opacity=".5"/>
+        <path d="M${cx},${cy} L${px},${py}" stroke="#f1f1f1" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="12" fill="#f1f1f1"/>`;
+      // side padding (70 each side) keeps the part a little smaller, so labels under the pins stay above the subtitles
+      const pad = 70, sh = ([x, y]) => [x + pad, y];
+      return { w: 440 + 2 * pad, h: 620, svg: `<g transform="translate(${pad},0)">${svg}</g>`, anchors: { knob: sh([cx, cy - 120]), body: sh([cx, cy]),
+        pin1: sh([pinX[0], 580]), pin2: sh([pinX[1], 580]), pin3: sh([pinX[2], 580]), legs: sh([pinX[1], 560]) } };
+    },
+    zig(L, y0 = 0) {
+      const m = L / 2, w = 120, n = 6, st = w / n;
+      let d = `M0,${y0} L${m - w / 2},${y0}`;
+      for (let i = 0; i < n; i++) d += ` L${m - w / 2 + st * (i + .5)},${y0 + (i % 2 ? 22 : -22)}`;
+      return d + ` L${m + w / 2},${y0} L${L},${y0}`;
+    },
+    inline(c, L) {
+      // wired as a variable resistor: left terminal = one end, wiper tied to the right terminal
+      const m = L / 2, w = 120, x = m - w / 2 + w * Math.max(0, Math.min(1, c.pos ?? 1));
+      // the far end of the track is left unconnected (open dot); only one end and the wiper are used
+      const z = this.zig(L).replace(/ L[-\d.]+,0$/, ` L${m + w / 2 + 18},0`);
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linejoin="round"><path d="${z}"/>
+        <path d="M${x},30 L${x},62 L${L - 4},62 L${L - 4},0 L${L},0"/><path d="M${x - 12},44 L${x},26 L${x + 12},44" fill="${W}"/></g>
+        <circle cx="${m + w / 2 + 26}" cy="0" r="8" fill="#0A0E14" stroke="${W}" stroke-width="4"/>`,
+        anchors: { body: [m, -30] }, span: [m - 60, m + 60], thick: 40, schematic: 1 };
+    },
+    sym(c, L) {
+      // three-terminal symbol: resistor with the wiper arrow pointing at it from below
+      const m = L / 2;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linejoin="round"><path d="${this.zig(L)}"/>
+        <path d="M${m},74 L${m},30"/><path d="M${m - 13},46 L${m},27 L${m + 13},46" fill="${W}"/></g>
+        <circle cx="${m}" cy="74" r="9" fill="${W}"/>` };
     }
   };
 

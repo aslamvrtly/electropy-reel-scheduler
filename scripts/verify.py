@@ -285,6 +285,13 @@ class Checker:
             self.breadboard(where, c, scene)
         if k == "battery":
             self.add_num(float(c["volts"]))
+        if k == "potentiometer":
+            self.add_num(float(c["ohms"]))
+            if "pos" in c:
+                p = float(c["pos"])
+                if not 0 <= p <= 1:
+                    self.err(f"{where}: potentiometer {c.get('id')} pos must be 0..1")
+                self.add_num(float(c["ohms"]) * p)
         if k in ("led", "diode"):
             self.add_num(float(c.get("vf", 2.0 if k == "led" else 0.7)))
             if c.get("imax"):
