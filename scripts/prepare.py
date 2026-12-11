@@ -30,7 +30,7 @@ def all_components(v):
 def resolve_component(c):
     if c["kind"] == "resistor":
         c["_bands"] = E.resistor_bands(float(c["ohms"]), c.get("tolerance", 5))
-    if c["kind"] in ("led", "bulb") and "on" in c:
+    if c["kind"] in ("led", "bulb", "buzzer") and "on" in c:
         c["_on"] = bool(c["on"])
     if c["kind"] == "breadboard" and c.get("parts"):
         for it in c["parts"]:
@@ -48,7 +48,7 @@ def comp_value_text(c):
     k = c["kind"]
     if k in ("resistor", "potentiometer"):
         return E.fmt_si(float(c["ohms"]), "Ω")
-    if k == "battery":
+    if k in ("battery", "buzzer"):
         return f"{c['volts']:g} V"
     if k == "capacitor":
         return c.get("label", "")
@@ -65,7 +65,7 @@ def resolve_circuit(v):
         v["_solution"] = {"I": sol["I"], "branch_I": sol.get("branch_I", [])}
     for c in all_components(v):
         st = sol.get("comp", {}).get(c.get("id"), {})
-        if c["kind"] in ("led", "bulb"):
+        if c["kind"] in ("led", "bulb", "buzzer"):
             c["_on"] = (st.get("I") or 0) > ON_THRESHOLD if "on" not in c else bool(c["on"])
         if c["kind"] == "led" and c.get("_on") and st.get("I") is not None:
             c["_level"] = min(1.0, (st.get("I") or 0) / float(c.get("imax", 0.02)))

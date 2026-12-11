@@ -1,0 +1,43 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "f1 confirmed: Wikipedia Buzzer ('audio signaling device'; uses incl. alarm devices, timers, microwave ovens and other household appliances) and RS ('Alarms and timers', 'microwaves and washing machines').",
+  "f2 confirmed: flaviocopes ('contains its own oscillator... Apply its rated DC voltage and it produces a fixed tone'), SunFounder ('built-in oscillating source'), DeepBlueEmbedded ('internal oscillators'), Same Sky CMI-1295 (Driving Circuit: Yes, Input Vdc), Core Electronics ('built-in oscillation circuit').",
+  "f3 confirmed: flaviocopes ('needs a changing signal'), SunFounder ('will not beep if DC signals are used'; needs square waves), DeepBlueEmbedded ('need an AC voltage signal').",
+  "f4 confirmed: SunFounder ('+ in the surface represents the anode', 'the longer one is the anode', wrong way 'will not make sound'); second source for longer pin: basic-starter-kit-for-raspberry-pi docs ('The longer pin is positive (+)', 'usually has a + mark or is longer', mixed up 'won't make any sound'); Pimoroni and DeepBlueEmbedded confirm polarity; Core Electronics confirms '+' marking. circuitbasics.com could not be fetched (blocked).",
+  "f5 confirmed: Mouser PB-12N23P-05Q datasheet (Rated 5 Vdc, Operating 4.0~7.0 Vdc, 30 mA max at rated voltage, 2300 +/- 400 Hz); RS 2596196 (5 V, 4-7 V dc, 12 mm, internal drive, 2.3 kHz); LTE12-05 (5 V rated, 30 mA max, 2300 +/- 300 Hz). Reel says 'our buzzer... about 4 to 7 volt', consistent.",
+  "f6 confirmed: electronics-notes (positive of one cell to negative of the next; three 1.5 V cells in series give 4.5 V), SparkFun ('Add the voltage of all the cells'), EEPower (sum of cell voltages). 3 x 1.5 = 4.5 V recomputed.",
+  "f7 confirmed via RS push-button guide (momentary: continual pressure needed; N/O default open, pressing completes the path) and GlobalSpec (momentary reverts when force removed; NO contacts open in unactuated position). Wikipedia Push_switch, SparkFun SIK and Parallax URLs could not be fetched (blocked).",
+  "f8 confirmed via Dummies 'Closed, open and short circuits' (open circuit: current stops flowing; closing the switch completes the conductive path). RMIT and HowStuffWorks URLs could not be fetched (blocked).",
+  "f9 confirmed: DeepBlueEmbedded ('continuous tone of buzzing sound until you disconnect the DC voltage supply'), Core Electronics ('Continuous tone'). flaviocopes says 'fixed tone' only.",
+  "f10 confirmed via DigiKey Maker.io LED Basics (longer lead positive anode, shorter lead negative cathode) and SparkFun Polarity ('longer leg... positive, anode pin'). Jameco and the SparkFun sub-page URL could not be fetched (blocked).",
+  "Visuals: buzzer drawing has the longer leg and '+' mark on the same (left) side; in the circuit the vertical transform (rotate(90) scale(1,-1)) puts the symbol's '+' lead at the top, where conventional current enters from the + rail via the push button; current dots run clockwise from battery + to battery -. 3-cell holder: cells alternate up/down, straps join cell1 - to cell2 + (bottom) and cell2 - to cell3 + (top), + lead from cell1 + end, - lead from cell3 - end up the side: correct series pack of 4.5 V.",
+  "Malayalam matches English line by line with the same numbers; natural Kerala Malayalam with English tech terms. CTA lines match config.json.",
+  "verify.py --no-review: OK (no errors; only warning was the missing review.json).",
+  "Optional cosmetic: in holder() the red + lead is drawn at x=75 (centre of cell 1 only for 2 cells); with 3 cells cell 1's + nub is centred near x=58, so the lead lands at the nub's right edge. Still visibly attached; could use cx(0) instead."
+ ],
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Buzzer",
+  "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/how-do-piezo-buzzers-work",
+  "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html",
+  "https://flaviocopes.com/electronics-components-buzzers/",
+  "https://deepbluembedded.com/active-buzzer-vs-passive-buzzer",
+  "https://www.sameskydevices.com/product/audio/buzzers/audio-indicators/cmi-1295-85t",
+  "https://shop.pimoroni.com/en-us/products/mini-active-buzzer",
+  "https://www.mouser.com/datasheet/2/252/PB_12N23P_05Q-3220967.pdf",
+  "https://ph.rs-online.com/web/p/piezo-buzzers/2596196",
+  "https://alessandra-flammini.unibs.it/EG_FED/EG_AA2324/SED/Datasheet%20componenti/Active%20Buzzer%20LTE12-Series.pdf",
+  "https://www.electronics-notes.com/articles/electronic_components/battery-technology/batteries-cells-wired-in-series-parallel.php",
+  "https://learn.sparkfun.com/tutorials/what-is-a-battery/usage",
+  "https://eepower.com/technical-articles/voltage-cells-in-series/",
+  "https://core-electronics.com.au/active-buzzer-5v.html.plain.md",
+  "https://basic-starter-kit-for-raspberry-pi.readthedocs.io/en/latest/1.2.1%20Active%20Buzzer.html",
+  "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/push-button-switches-guide",
+  "https://www.globalspec.com/learnmore/electrical_electronic_components/switches/pushbutton_switches",
+  "https://www.dummies.com/article/technology/electronics/general-electronics/closed-open-and-short-circuits-141399",
+  "https://www.digikey.com/es/maker/projects/led-basics/75525e402b4d46238e467156a79c24cb",
+  "https://learn.sparkfun.com/tutorials/polarity/all"
+ ]
+}

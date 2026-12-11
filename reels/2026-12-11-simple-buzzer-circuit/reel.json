@@ -1,0 +1,527 @@
+{
+ "date": "2026-12-11",
+ "sheet_row": 28,
+ "chapter": 27,
+ "topic": "How to Build a Simple Buzzer Circuit",
+ "publish_at": "2026-12-11T17:00:00+05:30",
+ "title": {
+  "en": "How to Build a Simple Buzzer Circuit | Electronics Chapter 27",
+  "ml": "ഒരു simple buzzer circuit build ചെയ്യാം | Electronics Chapter 27"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A buzzer or beeper is an audio signalling device; typical uses include alarm devices, timers, and microwave ovens and other household appliances.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Buzzer",
+    "https://uk.rs-online.com/web/content/discovery/ideas-and-advice/how-do-piezo-buzzers-work",
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "An active buzzer contains its own oscillator (drive circuit), so applying its rated DC voltage is enough for it to produce a fixed tone.",
+   "sources": [
+    "https://flaviocopes.com/electronics-components-buzzers/",
+    "https://www.circuitbasics.com/what-is-a-buzzer/",
+    "https://deepbluembedded.com/active-buzzer-vs-passive-buzzer",
+    "https://www.sameskydevices.com/product/audio/buzzers/audio-indicators/cmi-1295-85t"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "A passive buzzer has no built-in oscillator; it needs a changing (AC / square-wave) signal to make sound.",
+   "sources": [
+    "https://flaviocopes.com/electronics-components-buzzers/",
+    "https://www.circuitbasics.com/what-is-a-buzzer/",
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "An active buzzer is polarized: the longer pin is positive and a '+' on its top surface marks the positive side; connected the wrong way round it will not make sound.",
+   "sources": [
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html",
+    "https://www.circuitbasics.com/what-is-a-buzzer/",
+    "https://deepbluembedded.com/active-buzzer-vs-passive-buzzer",
+    "https://shop.pimoroni.com/en-us/products/mini-active-buzzer"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "A typical 12 mm 5 V active buzzer is rated 5 V, operates from about 4 V to 7 V, draws up to about 30 mA and sounds at about 2300 Hz.",
+   "sources": [
+    "https://www.mouser.com/datasheet/2/252/PB_12N23P_05Q-3220967.pdf",
+    "https://ph.rs-online.com/web/p/piezo-buzzers/2596196",
+    "https://alessandra-flammini.unibs.it/EG_FED/EG_AA2324/SED/Datasheet%20componenti/Active%20Buzzer%20LTE12-Series.pdf",
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "An alkaline cell has a nominal voltage of 1.5 V; cells in series (+ of one to - of the next) add their voltages, so 3 cells of 1.5 V give 4.5 V.",
+   "sources": [
+    "https://www.electronics-notes.com/articles/electronic_components/battery-technology/batteries-cells-wired-in-series-parallel.php",
+    "https://learn.sparkfun.com/tutorials/what-is-a-battery/usage",
+    "https://eepower.com/technical-articles/voltage-cells-in-series/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "A common push button is momentary and normally open: its contacts are connected only while it is pressed.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Push_switch",
+    "https://learn.sparkfun.com/tutorials/sik-experiment-guide-for-arduino---v32/experiment-5-push-buttons",
+    "https://learn.parallax.com/courses/sense-pushbutton-presses/lessons/how-it-works-16"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "An open switch breaks the circuit so no current flows; when the switch closes the loop is complete and current flows.",
+   "sources": [
+    "https://learninglab.rmit.edu.au/Toolbox/electrotech/toolbox1204/resources/01principles/05circuits/04circuit.htm",
+    "https://science.howstuffworks.com/environmental/energy/circuit.htm/printable"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "With DC applied, an active buzzer gives a continuous tone until the supply is disconnected.",
+   "sources": [
+    "https://deepbluembedded.com/active-buzzer-vs-passive-buzzer",
+    "https://flaviocopes.com/electronics-components-buzzers/"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "An LED is polarized: the longer leg is the anode (positive) and the shorter leg is the cathode (negative).",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "DC stands for Direct Current; LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "DC": "Direct Current",
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "Build a **buzzer** circuit",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "buzzer",
+       "id": "z1",
+       "volts": 5,
+       "ma": 30,
+       "vmin": 4,
+       "vmax": 7,
+       "hz": 2300
+      },
+      "name": "Active buzzer",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "button",
+       "id": "s1",
+       "pressed": false
+      },
+      "name": "Push button",
+      "at": 2
+     },
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 4.5,
+       "cells": 3
+      },
+      "name": "3 cells, 4.5 V",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "That beep from a microwave or a timer?",
+    "It often comes from a tiny BUZZER.",
+    "<short pause> Let's build a buzzer circuit."
+   ],
+   "ml": [
+    "Microwave-ലോ timer-ലോ കേൾക്കുന്ന ആ beep?",
+    "അത് പലപ്പോഴും ഒരു ചെറിയ BUZZER-ൽ നിന്നാണ്.",
+    "<short pause> നമുക്ക് ഒരു buzzer circuit build ചെയ്യാം."
+   ]
+  },
+  {
+   "heading": "An **active** buzzer",
+   "facts": [
+    "f2",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "buzzer",
+     "id": "z1",
+     "volts": 5,
+     "ma": 30,
+     "vmin": 4,
+     "vmax": 7,
+     "hz": 2300
+    },
+    "labels": [
+     {
+      "anchor": "body",
+      "text": "Built-in oscillator",
+      "side": "right",
+      "at": 1
+     }
+    ],
+    "symbol_at": 2
+   },
+   "en": [
+    "This is an ACTIVE buzzer.",
+    "Inside is an oscillator, a tiny tone circuit,",
+    "so plain DC makes it beep.",
+    "A passive buzzer needs a changing signal."
+   ],
+   "ml": [
+    "ഇത് ഒരു ACTIVE buzzer ആണ്.",
+    "ഉള്ളിൽ ഒരു oscillator ഉണ്ട്, ഒരു ചെറിയ tone circuit,",
+    "അതുകൊണ്ട് വെറും DC കൊടുത്താൽ beep ചെയ്യും.",
+    "Passive buzzer-ന് മാറിക്കൊണ്ടിരിക്കുന്ന ഒരു signal വേണം."
+   ]
+  },
+  {
+   "heading": "Mind the **polarity**",
+   "facts": [
+    "f4",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "buzzer",
+     "id": "z1",
+     "volts": 5,
+     "ma": 30,
+     "vmin": 4,
+     "vmax": 7,
+     "hz": 2300
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "plus_mark",
+      "text": "+ mark",
+      "side": "left",
+      "at": 2
+     },
+     {
+      "anchor": "plus_leg",
+      "text": "Long leg (+)",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "minus_leg",
+      "text": "Short leg (−)",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Like an LED, it has POLARITY.",
+    "The longer leg is positive,",
+    "and a plus sign on top marks it.",
+    "Connect it backwards, and it stays silent."
+   ],
+   "ml": [
+    "LED പോലെ, ഇതിനും POLARITY ഉണ്ട്.",
+    "നീളമുള്ള leg ആണ് positive,",
+    "മുകളിലെ plus sign അത് കാണിക്കുന്നു.",
+    "തിരിച്ച് connect ചെയ്താൽ, ഇത് ശബ്ദിക്കില്ല."
+   ]
+  },
+  {
+   "heading": "Pick the right **voltage**",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "buzzer",
+       "id": "z1",
+       "volts": 5,
+       "ma": 30,
+       "vmin": 4,
+       "vmax": 7,
+       "hz": 2300
+      },
+      "name": "5 V buzzer",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 4.5,
+       "cells": 3
+      },
+      "name": "3 × 1.5 V = 4.5 V",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Our buzzer is rated 5 volt,",
+    "and works from about 4 to 7 volt.",
+    "3 cells of 1.5 volt in series",
+    "give 4.5 volt: just right."
+   ],
+   "ml": [
+    "നമ്മുടെ buzzer 5 volt rated ആണ്,",
+    "ഏകദേശം 4 മുതൽ 7 volt വരെ work ചെയ്യും.",
+    "1.5 volt-ന്റെ 3 cells series-ൽ വെച്ചാൽ",
+    "4.5 volt കിട്ടും: ഇതിന് കൃത്യം."
+   ]
+  },
+  {
+   "heading": "Wire it **up**",
+   "facts": [
+    "f4",
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 4.5,
+     "cells": 3
+    },
+    "top": [
+     {
+      "kind": "button",
+      "id": "s1",
+      "pressed": false
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "buzzer",
+       "id": "z1",
+       "volts": 5,
+       "ma": 30,
+       "vmin": 4,
+       "vmax": 7,
+       "hz": 2300
+      }
+     ]
+    ],
+    "labels": [
+     {
+      "target": "b1",
+      "show": "value",
+      "at": 0
+     },
+     {
+      "target": "s1",
+      "show": "text",
+      "text": "Push button",
+      "side": "below",
+      "at": 0
+     },
+     {
+      "target": "z1",
+      "show": "text",
+      "text": "Long leg (+)",
+      "side": "left",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Plus goes to a push button,",
+    "then to the buzzer's long leg,",
+    "and the short leg back to minus.",
+    "Not pressed, the loop is OPEN: silence."
+   ],
+   "ml": [
+    "Plus ഒരു push button-ലേക്ക് പോകുന്നു,",
+    "പിന്നെ buzzer-ന്റെ നീളമുള്ള leg-ലേക്ക്,",
+    "short leg തിരികെ minus-ലേക്ക്.",
+    "Press ചെയ്തില്ലെങ്കിൽ loop OPEN ആണ്: ശബ്ദമില്ല."
+   ]
+  },
+  {
+   "heading": "Press it: **beep**",
+   "facts": [
+    "f7",
+    "f8",
+    "f9",
+    "f5"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 4.5,
+     "cells": 3
+    },
+    "top": [
+     {
+      "kind": "button",
+      "id": "s1",
+      "pressed": true
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "buzzer",
+       "id": "z1",
+       "volts": 5,
+       "ma": 30,
+       "vmin": 4,
+       "vmax": 7,
+       "hz": 2300
+      }
+     ]
+    ],
+    "current_at": 0,
+    "labels": [
+     {
+      "target": "b1",
+      "show": "value"
+     },
+     {
+      "target": "z1",
+      "show": "text",
+      "text": "About 2300 Hz",
+      "side": "left",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Press the button: the loop CLOSES,",
+    "<short pause> and the BUZZER beeps,",
+    "a continuous tone of about 2300 hertz."
+   ],
+   "ml": [
+    "Button press ചെയ്യൂ: loop CLOSE ആകും,",
+    "<short pause> BUZZER beep ചെയ്യും,",
+    "ഏകദേശം 2300 hertz-ന്റെ ഒരു continuous tone."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f2",
+    "f4"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "An active buzzer needs **DC** and the right **polarity**"
+   },
+   "en": [
+    "So remember: an active buzzer needs",
+    "just DC at the right voltage,",
+    "with the right POLARITY."
+   ],
+   "ml": [
+    "ഓർക്കുക: ഒരു active buzzer-ന് വേണ്ടത്",
+    "ശരിയായ voltage-ൽ DC മാത്രം,",
+    "ശരിയായ POLARITY-യിൽ."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How to use a **multimeter**",
+    "cta_at": 2
+   },
+   "en": [
+    "In the next episode, we'll learn",
+    "how to use a multimeter.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ നമ്മൾ പഠിക്കും,",
+    "ഒരു multimeter എങ്ങനെ use ചെയ്യാമെന്ന്.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Simple build",
+  "pre": "Build a",
+  "title": "Buzzer Circuit",
+  "subtitle": "Press the button, hear the beep",
+  "hero": [
+   {
+    "kind": "buzzer",
+    "id": "z1",
+    "volts": 5,
+    "ma": 30,
+    "vmin": 4,
+    "vmax": 7,
+    "hz": 2300,
+    "on": true
+   },
+   {
+    "kind": "button",
+    "id": "s2",
+    "pressed": false
+   }
+  ]
+ },
+ "caption": {
+  "en": "How do you build a simple buzzer circuit? 🔔\n\nAn active buzzer has a built-in oscillator, so plain DC at the right voltage makes it beep. It has polarity: the longer leg is positive, with a + mark on top. Connect 3 cells of 1.5 V (4.5 V) through a push button to a 5 V active buzzer, press, and you get a steady tone of about 2300 Hz.\n\nChapter 27 of learning electronics from zero. Save it for your next build ⚡",
+  "ml": "ഒരു simple buzzer circuit എങ്ങനെ build ചെയ്യാം? 🔔\n\nActive buzzer-ന്റെ ഉള്ളിൽ ഒരു oscillator ഉണ്ട്, അതുകൊണ്ട് ശരിയായ voltage-ൽ DC കൊടുത്താൽ മതി, അത് beep ചെയ്യും. ഇതിന് polarity ഉണ്ട്: നീളമുള്ള leg ആണ് positive, മുകളിൽ ഒരു + mark ഉം ഉണ്ട്. 1.5 V-ന്റെ 3 cells (4.5 V) ഒരു push button വഴി 5 V active buzzer-ലേക്ക് connect ചെയ്ത് press ചെയ്താൽ, ഏകദേശം 2300 Hz-ന്റെ ഒരു tone കേൾക്കാം.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 27. Save ചെയ്ത് വെക്കൂ ⚡"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#buzzer",
+   "#pushbutton",
+   "#circuit",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#buzzer",
+   "#circuit",
+   "#learnelectronics",
+   "#kerala",
+   "#electropy"
+  ]
+ }
+}

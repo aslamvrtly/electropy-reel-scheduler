@@ -292,6 +292,17 @@ class Checker:
                 if not 0 <= p <= 1:
                     self.err(f"{where}: potentiometer {c.get('id')} pos must be 0..1")
                 self.add_num(float(c["ohms"]) * p)
+        if k == "buzzer":
+            for f in ("volts", "ma", "vmin", "vmax", "hz"):
+                if f in c:
+                    self.add_num(float(c[f]))
+            if "volts" not in c or "ma" not in c:
+                self.err(f"{where}: buzzer {c.get('id')} needs its rated 'volts' and 'ma' (from the datasheet)")
+        if k == "battery" and c.get("cells"):
+            self.add_num(float(c["cells"]))
+            self.add_num(1.5)
+            if abs(float(c["cells"]) * 1.5 - float(c["volts"])) > 1e-6:
+                self.err(f"{where}: battery holder with {c['cells']} cells must be {float(c['cells']) * 1.5:g} V")
         if k in ("led", "diode"):
             self.add_num(float(c.get("vf", 2.0 if k == "led" else 0.7)))
             if c.get("imax"):
@@ -342,6 +353,13 @@ class Checker:
         for b in sol.get("branch_I", []):
             self.add_num(b)
         for c in all_components(v):
+            if c["kind"] == "buzzer":
+                st = sol["comp"].get(c["id"], {})
+                vb = st.get("V") or 0
+                if (st.get("I") or 0) > 0 and "vmin" in c and "vmax" in c and not float(c["vmin"]) <= vb <= float(c["vmax"]):
+                    self.err(f"{where}: buzzer {c['id']} gets {vb:g} V, outside its operating range {c['vmin']}-{c['vmax']} V")
+                if c.get("reversed") and c.get("on"):
+                    self.err(f"{where}: buzzer {c['id']} is connected backwards, so it cannot sound")
             if c["kind"] == "led":
                 I = sol["comp"].get(c["id"], {}).get("I", 0)
                 imax = float(c.get("imax", 0.02))

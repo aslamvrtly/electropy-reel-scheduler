@@ -182,10 +182,36 @@
       <text x="130" y="380" font-size="72" fill="#fff" text-anchor="middle" font-family="Nunito" font-weight="900">${esc(c.label || `${v}V`)}</text>`;
   }
 
+  function holder(c) {
+    // battery holder with c.cells round 1.5 V cells side by side in series (alternating direction), red (+) and
+    // black (−) leads coming out of the top
+    const n = c.cells, cw = 200 / n, v = Number(c.volts);
+    let s = `<rect x="14" y="70" width="232" height="420" rx="14" fill="#202328"/><rect x="14" y="70" width="232" height="420" rx="14" fill="none" stroke="#3a414c" stroke-width="4"/>`;
+    for (let i = 0; i < n; i++) {
+      const x = 30 + i * cw, up = i % 2 === 0, w = cw - 10;
+      s += `<rect x="${x}" y="105" width="${w}" height="350" rx="10" fill="#2c5aa0"/><rect x="${x}" y="${up ? 105 : 365}" width="${w}" height="90" rx="10" fill="#1b1b1b"/>
+        <rect x="${x}" y="105" width="${w}" height="350" rx="10" fill="url(#gCyl)"/>
+        <rect x="${x + w / 2 - 12}" y="${up ? 92 : 455}" width="24" height="13" rx="3" fill="url(#gSilver)"/>
+        <text x="${x + w / 2}" y="${up ? 238 : 352}" font-size="40" fill="#fff" text-anchor="middle" font-family="Nunito" font-weight="900">+</text>`;
+    }
+    // series links: cell 1 − (bottom) to cell 2 + (bottom), cell 2 − (top) to cell 3 + (top), ... ; the first cell's + and
+    // the last cell's − are the pack terminals (the − lead runs up the side of the holder)
+    const cx = i => 30 + i * cw + (cw - 10) / 2;
+    for (let i = 0; i < n - 1; i++) { const y = i % 2 === 0 ? 466 : 86; s += `<rect x="${cx(i) - 10}" y="${y - 6}" width="${cx(i + 1) - cx(i) + 20}" height="12" rx="4" fill="url(#gSilver)"/>`; }
+    const last = cx(n - 1), lastY = (n - 1) % 2 === 0 ? 466 : 86;
+    s += `<path d="M75,92 L75,30" stroke="#d32f2f" stroke-width="12" stroke-linecap="round"/>
+      ${lastY > 200 ? `<path d="M${last},${lastY} L250,${lastY} L250,30" stroke="#2a2a2a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M${last},${lastY} L250,${lastY} L250,30" stroke="#6a7078" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".25"/>`
+        : `<path d="M${last},${lastY} L${last},30" stroke="#2a2a2a" stroke-width="12" stroke-linecap="round"/>`}
+      <circle cx="75" cy="30" r="9" fill="url(#gSilver)"/><circle cx="${lastY > 200 ? 250 : last}" cy="30" r="9" fill="url(#gSilver)"/>`;
+    return s;
+  }
+
   P.battery = {
     name: 'Battery',
     isBlock(c) { const v = Number(c.volts); return !(v <= 1.6 || v === 3.7); },
     big(c) {
+      if (c.cells > 1) return { w: 270, h: 500, svg: holder(c), anchors: { plus: [75, 30], minus: [c.cells % 2 ? 250 : 30 + (c.cells - 1) * 200 / c.cells + (200 / c.cells - 10) / 2, 30], body: [130, 300] } };
       if (this.isBlock(c)) return { w: 260, h: 500, svg: block9(c), anchors: { plus: [75, 30], minus: [167, 30], body: [130, 360] } };
       return { w: 200, h: 520, svg: cell(c), anchors: { plus: [100, 22], minus: [100, 495], body: [100, 300] } };
     },
@@ -381,6 +407,43 @@
       return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linejoin="round"><path d="${this.zig(L)}"/>
         <path d="M${m},74 L${m},30"/><path d="M${m - 13},46 L${m},27 L${m + 13},46" fill="${W}"/></g>
         <circle cx="${m}" cy="74" r="9" fill="${W}"/>` };
+    }
+  };
+
+  // ------------------------------------------------------------------ active buzzer (12 mm, 2 legs, polarized)
+  // Side view of the common round buzzer: black cylinder, sound hole in the middle of the top, '+' moulded on the top
+  // above the positive leg, which is the LONGER leg. c._on (or c.on) draws sound waves. c.reversed swaps the
+  // + marking side in the symbol (as plugged in). In a circuit the solver models it as a polarized load drawing its
+  // rated current at its rated voltage (c.volts, c.ma), only for on/off; c.vmin/c.vmax = operating range.
+  const waves = (cx, cy, rs, a = 48) => rs.map((r, i) => { const [x0, y0] = polar(cx, cy, r, -a), [x1, y1] = polar(cx, cy, r, a);
+    return `<path d="M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}" stroke="#ffb347" stroke-width="${10 - i * 2}" stroke-linecap="round" fill="none" opacity="${0.95 - i * 0.22}"/>`; }).join('');
+  P.buzzer = {
+    name: 'Buzzer',
+    big(c) {
+      const on = c._on ?? c.on, cx = 260, yt = 250, yb = 450, rx = 170, ry = 42;
+      const svg = `${on ? `<circle cx="${cx}" cy="${yt}" r="230" fill="url(#gGlow)" class="glow" opacity=".55"/>${waves(cx, yt - 20, [80, 125, 170])}` : ''}
+        <rect x="${cx - 52}" y="${yb}" width="18" height="${610 - yb}" rx="6" fill="url(#gLeadV)"/>
+        <rect x="${cx + 34}" y="${yb}" width="18" height="${545 - yb}" rx="6" fill="url(#gLeadV)"/>
+        <ellipse cx="${cx}" cy="${yb}" rx="${rx}" ry="${ry}" fill="#15181c"/>
+        <rect x="${cx - rx}" y="${yt}" width="${2 * rx}" height="${yb - yt}" fill="#1d2026"/>
+        <rect x="${cx - rx}" y="${yt}" width="${2 * rx}" height="${yb - yt}" fill="url(#gCyl)"/>
+        <ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}" fill="#2a2e35" stroke="#4a515c" stroke-width="4"/>
+        <ellipse cx="${cx}" cy="${yt}" rx="${rx - 26}" ry="${ry - 7}" fill="none" stroke="#3a414c" stroke-width="3"/>
+        <ellipse cx="${cx}" cy="${yt}" rx="24" ry="8" fill="#07090c"/>
+        <text x="${cx - 96}" y="${yt + 16}" font-size="46" fill="#c9ced6" text-anchor="middle" font-family="Nunito" font-weight="900">+</text>`;
+      return { w: 520, h: 630, svg, anchors: { top: [cx, yt - 10], hole: [cx, yt], plus_mark: [cx - 122, yt + 2], body: [cx, (yt + yb) / 2],
+        plus_leg: [cx - 43, 600], minus_leg: [cx + 43, 540], legs: [cx, 530] } };
+    },
+    inline(c, L) {
+      return Object.assign(this.sym(c, L), { anchors: { body: [L / 2, -60] }, span: [L / 2 - 66, L / 2 + 66], thick: 70, perp: 1, schematic: 1 });
+    },
+    sym(c, L) {
+      // buzzer symbol: a dome (half circle) on a flat base, two leads; '+' next to the positive lead
+      const m = L / 2, r = 56, on = c._on ?? c.on, px = c.reversed ? m + 34 : m - 34;
+      return { svg: `<g stroke="${W}" stroke-width="5" fill="none" stroke-linejoin="round"><path d="M0,0 L${m - 30},0 L${m - 30},-12 M${m + 30},-12 L${m + 30},0 L${L},0"/>
+        <path d="M${m - r},-12 L${m + r},-12 A${r},${r} 0 0 0 ${m - r},-12 Z"/></g>
+        <text x="${px - 30}" y="38" font-size="34" fill="${W}" font-family="Nunito" font-weight="900" text-anchor="middle">+</text>
+        ${on ? waves(m, -12, [86, 116], 40) : ''}` };
     }
   };
 

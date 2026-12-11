@@ -129,6 +129,8 @@ def comp_resistance(c):
         return (0.0 if c.get("pressed", False) else math.inf), 0.0, True
     if k == "potentiometer":  # wired as a variable resistor: one end + wiper, pos = wiper position 0..1
         return float(c["ohms"]) * float(c.get("pos", 1.0)), 0.0, True
+    if k == "buzzer":  # active buzzer: polarized load drawing its rated current (ma) at its rated voltage (volts)
+        return float(c["volts"]) / (float(c["ma"]) / 1000.0), 0.0, False
     if k in ("wire", "fuse"):
         return 0.0, 0.0, True
     return None, 0.0, True
