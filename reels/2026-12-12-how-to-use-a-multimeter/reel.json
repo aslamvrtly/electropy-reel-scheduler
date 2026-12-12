@@ -1,0 +1,474 @@
+{
+ "date": "2026-12-12",
+ "sheet_row": 29,
+ "chapter": 28,
+ "topic": "How to Use a Multimeter",
+ "publish_at": "2026-12-12T17:00:00+05:30",
+ "title": {
+  "en": "How to Use a Multimeter | Electronics Chapter 28",
+  "ml": "Multimeter എങ്ങനെ use ചെയ്യാം | Electronics Chapter 28"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A digital multimeter can measure voltage, current and resistance (it combines a voltmeter, an ammeter and an ohmmeter).",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-3-digital-multimeters/",
+    "https://www.dur.ac.uk/departments/academic/physics/labs/skills/multimeters/",
+    "https://www.fluke.com/en/learn/blog/digital-multimeters/what-is-a-digital-multimeter",
+    "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electrical_Fundamentals_Competency_(Industry_Training_Authority_of_BC)/04%3A_Unit_IV-_Using_Multimeters/12%3A_Describe_the_use_and_storage_of_meters/12.03%3A_Digital_Multimeters"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "On a digital multimeter the display is at the top, the function switch (dial) in the middle, and the jacks for the test leads at the bottom.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-3-digital-multimeters/",
+    "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electrical_Fundamentals_Competency_(Industry_Training_Authority_of_BC)/04%3A_Unit_IV-_Using_Multimeters/12%3A_Describe_the_use_and_storage_of_meters/12.03%3A_Digital_Multimeters"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The black probe (test lead) plugs into the COM (common) jack.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage",
+    "https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632",
+    "https://www.dur.ac.uk/departments/academic/physics/labs/skills/multimeters/",
+    "https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "To measure voltage, the red probe plugs into the jack marked V (often shared with Ω, e.g. 'VΩ' or 'mAVΩ').",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage",
+    "https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632",
+    "https://www.dur.ac.uk/departments/academic/physics/labs/skills/multimeters/",
+    "https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "COM stands for Common.",
+   "sources": [
+    "glossary.json",
+    "https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The dial (function switch) selects what the meter measures: volts, amps or ohms.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-3-digital-multimeters/",
+    "https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632",
+    "https://www.dur.ac.uk/departments/academic/physics/labs/skills/multimeters/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "On the dial, a V with a straight line marks DC voltage and a V with a wavy line marks AC voltage.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage",
+    "https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display",
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-3-digital-multimeters/",
+    "https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "To measure a battery, set the dial to DC voltage and touch the red probe to the positive (+) terminal and the black probe to the negative (-) terminal.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage",
+    "https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "An alkaline AA cell has a nominal (rated) voltage of 1.5 V, and a multimeter reads around 1.5 V across it.",
+   "sources": [
+    "https://www.ee.columbia.edu/sites/default/files/content/docs/Duracell%20AA%20battery.pdf",
+    "https://courses.egr.uh.edu/ECE/ECE2100/Archive/Spring%202024%20Honors/E91.pdf",
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "If the probes are reversed when measuring DC voltage, the reading is simply negative (a minus sign); it does no harm.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter/measuring-voltage",
+    "https://www.ifixit.com/Guide/How+to+Use+a+Multimeter/25632"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "The input jack used for the red test lead must match the function selected on the dial; a mismatch (e.g. measuring voltage with the leads in the amps jack) can damage the meter and endanger the person.",
+   "sources": [
+    "https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display",
+    "https://www.fluke.com/en-us/learn/blog/digital-multimeters/choosing-the-correct-fuse-for-your-tester",
+    "https://iaeimagazine.org/2008/july2008/multimeter-accident-prevention-plan-an-electrical-inspectors-survival-guide/"
+   ]
+  },
+  {
+   "id": "f12",
+   "claim": "DC stands for Direct Current and AC stands for Alternating Current.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "COM": "Common",
+  "DC": "Direct Current",
+  "AC": "Alternating Current"
+ },
+ "scenes": [
+  {
+   "heading": "What is a **multimeter**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 1.5
+      },
+      "name": "Cell",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "multimeter",
+       "id": "m1",
+       "mode": "OFF",
+       "reading": "0.00"
+      },
+      "name": "Multimeter",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "How much voltage is in this battery?",
+    "A MULTIMETER can tell you.",
+    "It measures voltage, current and resistance."
+   ],
+   "ml": [
+    "ഈ battery-ൽ എത്ര voltage ഉണ്ട്?",
+    "ഒരു MULTIMETER പറഞ്ഞുതരും.",
+    "ഇത് voltage, current, resistance എല്ലാം measure ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Know its **parts**",
+   "facts": [
+    "f2",
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "multimeter",
+     "id": "m1",
+     "mode": "OFF",
+     "reading": "0.00"
+    },
+    "labels": [
+     {
+      "anchor": "display",
+      "text": "Display",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "dial",
+      "text": "Dial",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "com",
+      "text": "Jacks",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "On top, the DISPLAY shows the reading.",
+    "In the middle, the dial picks what to measure.",
+    "At the bottom, jacks for the probes."
+   ],
+   "ml": [
+    "മുകളിൽ DISPLAY, അവിടെ reading കാണാം.",
+    "നടുവിൽ dial, എന്ത് measure ചെയ്യണമെന്ന് അത് select ചെയ്യും.",
+    "താഴെ, probes plug ചെയ്യാനുള്ള jacks."
+   ]
+  },
+  {
+   "heading": "Plug in the **probes**",
+   "facts": [
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "multimeter",
+     "id": "m1",
+     "mode": "OFF",
+     "reading": "0.00"
+    },
+    "labels": [
+     {
+      "anchor": "black_tip",
+      "text": "Black: COM",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "red_tip",
+      "text": "Red: V jack",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "The black probe goes into COM, the common jack.",
+    "The red probe goes into the jack marked V.",
+    "That's the setup for measuring VOLTAGE."
+   ],
+   "ml": [
+    "Black probe COM-ലേക്ക്, അതായത് common jack-ലേക്ക്.",
+    "Red probe, V എന്ന് എഴുതിയ jack-ലേക്ക്.",
+    "Voltage measure ചെയ്യാനുള്ള setup ഇതാണ്."
+   ]
+  },
+  {
+   "heading": "Pick the **setting**",
+   "facts": [
+    "f6",
+    "f7",
+    "f8",
+    "f12"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "multimeter",
+     "id": "m1",
+     "mode": "V",
+     "reading": "0.00"
+    },
+    "labels": [
+     {
+      "anchor": "dial",
+      "text": "DC volts",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Now turn the dial.",
+    "A V with a straight line is DC voltage,",
+    "a V with a wavy line is AC voltage.",
+    "For a battery, pick DC voltage."
+   ],
+   "ml": [
+    "ഇനി dial തിരിക്കുക.",
+    "Straight line ഉള്ള V ആണ് DC voltage,",
+    "Wavy line ഉള്ള V ആണ് AC voltage.",
+    "Battery-ക്ക് DC voltage select ചെയ്യുക."
+   ]
+  },
+  {
+   "heading": "Read the **cell**",
+   "facts": [
+    "f8",
+    "f9"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "multimeter",
+     "id": "m1",
+     "mode": "V",
+     "reading": "1.50",
+     "test": {
+      "volts": 1.5
+     }
+    },
+    "labels": [
+     {
+      "anchor": "red_tip",
+      "text": "Red on plus",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "black_tip",
+      "text": "Black on minus",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "display",
+      "text": "1.50 V",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Red tip on plus, black tip on minus.",
+    "<short pause> The display reads about 1.5 volt,",
+    "close to the cell's rated voltage."
+   ],
+   "ml": [
+    "Red tip plus-ൽ, black tip minus-ൽ.",
+    "<short pause> Display-ൽ ഏകദേശം 1.5 volt കാണിക്കും,",
+    "ഇത് cell-ന്റെ rated voltage-ന് അടുത്താണ്."
+   ]
+  },
+  {
+   "heading": "Probes **swapped**?",
+   "facts": [
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "multimeter",
+     "id": "m1",
+     "mode": "V",
+     "reading": "-1.50",
+     "test": {
+      "volts": 1.5,
+      "swapped": true
+     }
+    },
+    "labels": [
+     {
+      "anchor": "display",
+      "text": "Minus sign",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "red_tip",
+      "text": "Red on minus",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "black_tip",
+      "text": "Black on plus",
+      "side": "right",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Swap the probes, and you see a MINUS sign.",
+    "It does no harm.",
+    "It just means the probes are reversed."
+   ],
+   "ml": [
+    "Probes മാറ്റി വെച്ചാൽ, ഒരു MINUS sign കാണാം.",
+    "ഇതുകൊണ്ട് ഒരു കുഴപ്പവുമില്ല.",
+    "Probes തിരിഞ്ഞിരിക്കുന്നു എന്ന് മാത്രം അർത്ഥം."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f11",
+    "f3"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "The red probe's jack must **match the dial**"
+   },
+   "en": [
+    "So remember this SAFETY rule:",
+    "the red probe's jack must match the dial.",
+    "A wrong match risks the meter, and you."
+   ],
+   "ml": [
+    "അപ്പോൾ ഈ SAFETY rule ഓർക്കുക:",
+    "Red probe-ന്റെ jack, dial-ന് match ആകണം.",
+    "Match ആയില്ലെങ്കിൽ meter-നും നിങ്ങൾക്കും risk ആണ്."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Measure **voltage, current** and resistance",
+    "cta_at": 2
+   },
+   "en": [
+    "In the next episode, we'll measure",
+    "voltage, current and resistance.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ നമ്മൾ measure ചെയ്യും,",
+    "voltage, current, resistance എന്നിവ.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Tools",
+  "pre": "How to use a",
+  "title": "Multimeter",
+  "subtitle": "One tool for volts, amps and ohms",
+  "hero": [
+   {
+    "kind": "multimeter",
+    "id": "m1",
+    "mode": "V",
+    "reading": "1.50",
+    "test": {
+     "volts": 1.5
+    }
+   }
+  ]
+ },
+ "caption": {
+  "en": "How do you use a multimeter? 🔧⚡\n\nA multimeter measures voltage, current and resistance. The display on top shows the reading, the dial in the middle picks what to measure, and the jacks at the bottom take the probes. The black probe goes into COM, the red probe into the V jack. Set the dial to DC voltage, touch red to plus and black to minus, and a 1.5 V cell reads about 1.5 V. Swap the probes and you just see a minus sign. Safety rule: the red probe's jack must always match the dial setting.\n\nChapter 28 of learning electronics from zero. Save it for your first measurement 📌",
+  "ml": "Multimeter എങ്ങനെ use ചെയ്യാം? 🔧⚡\n\nMultimeter voltage, current, resistance എല്ലാം measure ചെയ്യും. മുകളിലെ display-ൽ reading കാണാം, നടുവിലെ dial എന്ത് measure ചെയ്യണമെന്ന് select ചെയ്യും, താഴെയുള്ള jacks-ൽ probes plug ചെയ്യാം. Black probe COM-ലേക്ക്, red probe V jack-ലേക്ക്. Dial DC voltage-ൽ വെച്ച്, red plus-ൽ, black minus-ൽ തൊട്ടാൽ, ഒരു 1.5 V cell ഏകദേശം 1.5 V കാണിക്കും. Probes മാറിയാൽ ഒരു minus sign മാത്രം. Safety rule: red probe-ന്റെ jack എപ്പോഴും dial setting-ന് match ആകണം.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 28. Save ചെയ്ത് വെക്കൂ 📌"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#multimeter",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#DIYelectronics",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#multimeter",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#electropy"
+  ]
+ }
+}

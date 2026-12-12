@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  "scene 1: multimeter reading '0.00' is typed by hand; it is checked against the number registry only",
+  "scene 2: multimeter reading '0.00' is typed by hand; it is checked against the number registry only",
+  "scene 3: multimeter reading '0.00' is typed by hand; it is checked against the number registry only",
+  "scene 4: multimeter reading '0.00' is typed by hand; it is checked against the number registry only",
+  "scene 5: multimeter reading '1.50' is typed by hand; it is checked against the number registry only",
+  "scene 6: multimeter reading '-1.50' is typed by hand; it is checked against the number registry only",
+  "thumbnail hero: multimeter reading '1.50' is typed by hand; it is checked against the number registry only"
+ ]
+}

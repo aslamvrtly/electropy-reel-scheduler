@@ -454,8 +454,46 @@
       const pos = { OFF: -90, 'V~': -40, V: 0, 'Ω': 45, A: 120, mA: 150 };
       const ang = pos[mode] ?? 0;
       const marks = [['OFF', -90], ['V~', -40], ['V⎓', 0], ['Ω', 45], ['A', 120]];
-      const reading = esc(c._reading || c.reading || '0.00');
-      return { w: 420, h: 760, svg: `<rect x="10" y="10" width="400" height="660" rx="44" fill="#3b414b"/>
+      // display is blank when the dial is OFF
+      const reading = mode === 'OFF' ? '' : esc(c._reading || c.reading || '0.00');
+      // test probes: handle + finger guard + metal tip, drawn with the tip at (0,0) pointing down, rotated by a (deg)
+      const probe = (tx, ty, a, red) => {
+        const body = red ? '#c62828' : '#1c1f24', edge = red ? '#7f1717' : '#555b63';
+        return `<g transform="translate(${tx} ${ty}) rotate(${a})">
+          <path d="M-3,-62 L-3,-8 L0,0 L3,-8 L3,-62 Z" fill="url(#gSilver)" stroke="#6d737a" stroke-width="1.5"/>
+          <rect x="-11" y="-74" width="22" height="14" rx="4" fill="${body}" stroke="${edge}" stroke-width="2"/>
+          <ellipse cx="0" cy="-78" rx="24" ry="8" fill="${body}" stroke="${edge}" stroke-width="2.5"/>
+          <rect x="-15" y="-196" width="30" height="116" rx="12" fill="${body}" stroke="${edge}" stroke-width="2.5"/>
+          ${[0, 1, 2, 3].map(i => `<rect x="-15" y="${-176 + i * 16}" width="30" height="5" rx="2" fill="${edge}" opacity=".7"/>`).join('')}
+          <rect x="-8" y="-212" width="16" height="18" rx="4" fill="${body}" stroke="${edge}" stroke-width="2"/></g>`;
+      };
+      const top = (tx, ty, a) => [tx + 212 * Math.sin(a * Math.PI / 180), ty - 212 * Math.cos(a * Math.PI / 180)];
+      const wire = (x0, y0, x1, y1, col) => `<path d="M${x0},${y0} C${x0},${y0 + 110} ${x1},${y1 - 120} ${x1},${y1}" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round"/>` +
+        (col === '#1a1a1a' ? `<path d="M${x0},${y0} C${x0},${y0 + 110} ${x1},${y1 - 120} ${x1},${y1}" stroke="#555" stroke-width="3" fill="none"/>` : '');
+      // optional c.test = {volts: 1.5, swapped: false}: a cell held between the probe tips (minus left, plus right)
+      const T = c.test, h = T ? 1090 : 960;
+      let leads = '', cell = '', anchors;
+      if (T) {
+        const cy = 1010, x0 = 110, x1 = 310, tl = [x0 - 8, cy], tr = [x1 + 14, cy];
+        cell = `<rect x="${x0}" y="${cy - 32}" width="${x1 - x0}" height="64" rx="10" fill="#2b2f36"/>
+          <rect x="${x1 - 52}" y="${cy - 32}" width="52" height="64" rx="10" fill="url(#gGold)"/>
+          <rect x="${x0}" y="${cy - 32}" width="${x1 - x0}" height="64" rx="10" fill="url(#gShine)" opacity=".5"/>
+          <rect x="${x1}" y="${cy - 13}" width="12" height="26" rx="3" fill="url(#gSilver)"/>
+          <rect x="${x0 - 6}" y="${cy - 26}" width="7" height="52" rx="2" fill="url(#gSilver)"/>
+          <text x="${x1 - 26}" y="${cy + 12}" font-size="34" fill="#1b1b1b" text-anchor="middle" font-family="Nunito" font-weight="900">+</text>
+          <text x="${(x0 + x1 - 52) / 2}" y="${cy + 11}" font-size="30" fill="#fff" text-anchor="middle" font-family="Nunito" font-weight="900">${esc(String(T.volts ?? 1.5))}V</text>`;
+        const L = { tip: tl, a: -24 }, R = { tip: tr, a: 24 };
+        const red = T.swapped ? L : R, blk = T.swapped ? R : L;
+        const rt = top(...red.tip, red.a), bt = top(...blk.tip, blk.a);
+        leads = wire(210, 580, bt[0], bt[1], '#1a1a1a') + wire(310, 580, rt[0], rt[1], '#c62828') +
+          probe(...blk.tip, blk.a, false) + probe(...red.tip, red.a, true);
+        anchors = { red_tip: red.tip, black_tip: blk.tip, cell_plus: [x1 + 6, cy], cell_minus: [x0 - 3, cy], cell: [(x0 + x1) / 2, cy] };
+      } else {
+        const tb = [120, 950], tr = [300, 950];
+        leads = wire(210, 580, 120, 950 - 212, '#1a1a1a') + wire(310, 580, 300, 950 - 212, '#c62828') + probe(...tb, 0, false) + probe(...tr, 0, true);
+        anchors = { red_tip: tr, black_tip: tb };
+      }
+      return { w: 420, h, svg: `<rect x="10" y="10" width="400" height="660" rx="44" fill="#3b414b"/>
         <rect x="34" y="34" width="352" height="612" rx="28" fill="url(#gCase)"/>
         <rect x="64" y="64" width="292" height="128" rx="12" fill="#c5d0bd"/>
         <rect x="64" y="64" width="292" height="128" rx="12" fill="url(#gShine)" opacity=".4"/>
@@ -465,9 +503,8 @@
           return `<text x="${x}" y="${y + 10}" font-size="28" fill="${(t === mode || (t === 'V⎓' && mode === 'V')) ? '#FFD400' : '#c9ced6'}" text-anchor="middle" font-family="Nunito" font-weight="800">${t}</text>`; }).join('')}
         <g transform="rotate(${ang} 210 360)"><rect x="196" y="252" width="28" height="216" rx="14" fill="#3e4550"/><path d="M210,256 L210,300" stroke="#FFD400" stroke-width="8" stroke-linecap="round"/></g>
         ${[[110, '10A', '#c62828'], [210, 'COM', '#111'], [310, 'VΩmA', '#c62828']].map(([x, t, col]) => `<circle cx="${x}" cy="580" r="24" fill="#111" stroke="${col === '#111' ? '#555' : col}" stroke-width="7"/><text x="${x}" y="545" font-size="22" fill="#c9ced6" text-anchor="middle" font-family="Nunito" font-weight="800">${t}</text>`).join('')}
-        <path d="M210,580 C210,700 120,690 80,750" stroke="#1a1a1a" stroke-width="12" fill="none"/><path d="M210,580 C210,700 120,690 80,750" stroke="#555" stroke-width="3" fill="none"/>
-        <path d="M310,580 C310,700 360,690 380,750" stroke="#c62828" stroke-width="12" fill="none"/>`,
-        anchors: { display: [210, 128], dial: [210, 360], com: [210, 580], v_jack: [310, 580], probes: [230, 720] } };
+        ${cell}${leads}`,
+        anchors: Object.assign({ display: [350, 128], dial: [210, 360], dial_v: [210 + 148 * Math.sin(0), 360 - 148], com: [210, 580], v_jack: [310, 580], probes: [210, h - 160] }, anchors) };
     },
     sym(c, L) {
       const m = L / 2, t = { V: 'V', A: 'A', 'Ω': 'Ω' }[c.mode || 'V'] || 'V';
