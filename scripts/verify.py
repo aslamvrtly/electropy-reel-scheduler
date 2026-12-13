@@ -310,6 +310,8 @@ class Checker:
         if k == "capacitor" and c.get("label"):
             for n in E.numbers_in(c["label"]):
                 self.add_num(n)
+        if k == "multimeter" and (c.get("test") or {}).get("ohms"):
+            self.add_num(float(c["test"]["ohms"]))
         if k == "multimeter" and c.get("reading") and not c.get("_reading"):
             self.warn(f"{where}: multimeter reading '{c['reading']}' is typed by hand; it is checked against the number registry only")
 

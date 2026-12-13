@@ -30,6 +30,8 @@ def all_components(v):
 def resolve_component(c):
     if c["kind"] == "resistor":
         c["_bands"] = E.resistor_bands(float(c["ohms"]), c.get("tolerance", 5))
+    if c["kind"] == "multimeter" and (c.get("test") or {}).get("ohms"):
+        c["test"]["_bands"] = E.resistor_bands(float(c["test"]["ohms"]), c["test"].get("tolerance", 5))
     if c["kind"] in ("led", "bulb", "buzzer") and "on" in c:
         c["_on"] = bool(c["on"])
     if c["kind"] == "breadboard" and c.get("parts"):

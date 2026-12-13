@@ -1,0 +1,442 @@
+{
+ "date": "2026-12-13",
+ "sheet_row": 30,
+ "chapter": 29,
+ "topic": "How to Measure Voltage, Current and Resistance",
+ "publish_at": "2026-12-13T17:00:00+05:30",
+ "title": {
+  "en": "How to Measure Voltage, Current and Resistance | Electronics Chapter 29",
+  "ml": "Voltage, Current, Resistance എങ്ങനെ measure ചെയ്യാം | Electronics Chapter 29"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A digital multimeter can measure voltage, current and resistance.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-3-digital-multimeters/",
+    "https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-multimeter"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "To measure voltage, the meter is set to volts and its probes are connected across the component, i.e. in parallel with it.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-4-introduction-to-voltage-measurements/",
+    "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/electrical-measuring-instruments/",
+    "https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-multimeter"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "To measure current, the circuit is broken open and the meter is inserted in series in the gap, so the current flows through the meter.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-5-introduction-to-current-measurements/",
+    "https://www.allaboutcircuits.com/textbook/experiments/chpt-2/ammeter-usage/",
+    "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/electrical-measuring-instruments/"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "When measuring current, the red lead may need a different jack (A or mA) from the one used for voltage.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-5-introduction-to-current-measurements/",
+    "https://www.allaboutcircuits.com/textbook/experiments/chpt-2/ammeter-usage/",
+    "https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-multimeter"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "A meter set to measure current (ammeter) has very little resistance, so placed directly across a battery or voltage source it acts like a short circuit; the current surge can blow the meter's fuse or damage the meter.",
+   "sources": [
+    "https://www.allaboutcircuits.com/textbook/experiments/chpt-2/ammeter-usage/",
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-5-introduction-to-current-measurements/",
+    "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/electrical-measuring-instruments/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Resistance is measured with the circuit's power turned off.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-6-introduction-to-resistance-measurements/",
+    "https://www.fluke.com/en-us/learn/best-practices/test-tools-basics/digital-multimeters/how-to-measure-resistance",
+    "https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-multimeter"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "For an accurate resistance reading, the component should be removed from the circuit, because other parts connected to it change the reading.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-6-introduction-to-resistance-measurements/",
+    "https://www.fluke.com/en-us/learn/best-practices/test-tools-basics/digital-multimeters/how-to-measure-resistance",
+    "https://www.digikey.com/en/blog/how-to-properly-measure-resistance"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "To measure resistance, set the dial to ohms (Ω) and touch the probes across the two ends of the component.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-6-introduction-to-resistance-measurements/",
+    "https://www.fluke.com/en-us/learn/best-practices/test-tools-basics/digital-multimeters/how-to-measure-resistance",
+    "https://www.digikey.com/en/blog/how-to-properly-measure-resistance"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "In resistance mode the meter sends its own small current (from its internal battery) through the component to measure its resistance.",
+   "sources": [
+    "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-6-introduction-to-resistance-measurements/",
+    "https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-multimeter"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "Ohm's law: current I = V / R. With 9 V across a 1000 ohm resistor, I = 9 / 1000 = 0.009 A = 9 mA; the circuit solver computes the same.",
+   "sources": [
+    "https://pressbooks.online.ucf.edu/phy2053bc/chapter/ohms-law-resistance-and-simple-circuits/",
+    "https://courses.lumenlearning.com/suny-physics/chapter/20-2-ohms-law-resistance-and-simple-circuits/",
+    "code: electro.solve_circuit"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "In this circuit the whole 9 V of the battery is across the 1000 ohm resistor (it is the only part in the loop), so an ideal voltmeter across it reads about 9 V.",
+   "sources": [
+    "code: electro.solve_circuit",
+    "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/electrical-measuring-instruments/"
+   ]
+  },
+  {
+   "id": "f12",
+   "claim": "1000 ohm (1 kΩ) is a standard E12 resistor value.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/",
+    "code: electro.in_series"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "Volts, amps and **ohms**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 9
+      },
+      "name": "9 V battery",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 1000,
+       "tolerance": 5,
+       "standard": "E12"
+      },
+      "name": "1 kΩ resistor",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "multimeter",
+       "id": "m1",
+       "mode": "V",
+       "reading": "0.00"
+      },
+      "name": "Multimeter",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "One meter measures three things:",
+    "voltage, current and resistance.",
+    "But each one connects DIFFERENTLY."
+   ],
+   "ml": [
+    "ഒരു meter മൂന്ന് കാര്യങ്ങൾ measure ചെയ്യും:",
+    "voltage, current, resistance എന്നിവ.",
+    "പക്ഷേ ഓരോന്നും connect ചെയ്യുന്നത് DIFFERENT ആയിട്ടാണ്."
+   ]
+  },
+  {
+   "heading": "Voltage: **across**",
+   "facts": [
+    "f2",
+    "f11"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "branches": [
+     [
+      {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 1000,
+       "tolerance": 5,
+       "standard": "E12"
+      }
+     ],
+     [
+      {
+       "kind": "multimeter",
+       "id": "m1",
+       "mode": "V",
+       "at": 1
+      }
+     ]
+    ],
+    "labels": [
+     {
+      "target": "r1",
+      "show": "voltage",
+      "side": "left",
+      "at": 3
+     }
+    ]
+   },
+   "en": [
+    "For VOLTAGE, set the dial to volts.",
+    "Touch the probes across the part,",
+    "that is, in parallel with it.",
+    "Here it reads about 9 volt."
+   ],
+   "ml": [
+    "VOLTAGE-ന്, dial volts-ലേക്ക് വെക്കുക.",
+    "Probes part-ന്റെ രണ്ട് വശത്തും തൊടുക,",
+    "അതായത് അതിന് parallel ആയി.",
+    "ഇവിടെ ഏകദേശം 9 volt കാണിക്കും."
+   ]
+  },
+  {
+   "heading": "Current: **in series**",
+   "facts": [
+    "f3",
+    "f4",
+    "f10"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 1000,
+      "tolerance": 5,
+      "standard": "E12"
+     },
+     {
+      "kind": "multimeter",
+      "id": "m1",
+      "mode": "A",
+      "at": 1
+     }
+    ],
+    "current_at": 3,
+    "labels": [
+     {
+      "target": "m1",
+      "show": "text",
+      "text": "Ammeter",
+      "side": "above",
+      "at": 1
+     },
+     {
+      "target": "current",
+      "show": "current",
+      "at": 4
+     }
+    ]
+   },
+   "en": [
+    "For CURRENT, break the circuit open",
+    "and put the meter in the gap.",
+    "Its red probe may need another jack.",
+    "Now the current flows through it.",
+    "<short pause> It reads 9 mA."
+   ],
+   "ml": [
+    "CURRENT-ന്, circuit ഒരിടത്ത് open ചെയ്യുക,",
+    "ആ gap-ൽ meter വെക്കുക.",
+    "Red probe-ന് വേറെ jack വേണ്ടിവരാം.",
+    "ഇപ്പോൾ current meter-ലൂടെ ഒഴുകും.",
+    "<short pause> ഇത് 9 mA കാണിക്കും."
+   ]
+  },
+  {
+   "heading": "Never **across** a battery",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "label": "WARNING",
+    "text": "On current, never put the meter **across a battery**"
+   },
+   "en": [
+    "On current, never touch the probes",
+    "straight across a battery.",
+    "The meter has very little resistance,",
+    "so it acts like a short circuit",
+    "and can blow its fuse."
+   ],
+   "ml": [
+    "Current-ൽ ഇട്ട്, ഒരിക്കലും probes",
+    "battery-ക്ക് നേരെ കുറുകെ തൊടരുത്.",
+    "Meter-ന് resistance വളരെ കുറവാണ്,",
+    "അപ്പോൾ അത് ഒരു short circuit പോലെയാകും,",
+    "അതിന്റെ fuse പോകാം."
+   ]
+  },
+  {
+   "heading": "Resistance: **power off**",
+   "facts": [
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f12"
+   ],
+   "visual": {
+    "type": "component",
+    "symbol": false,
+    "component": {
+     "kind": "multimeter",
+     "id": "m1",
+     "mode": "Ω",
+     "reading": "1.000",
+     "test": {
+      "ohms": 1000
+     }
+    },
+    "labels": [
+     {
+      "anchor": "dial",
+      "text": "Ohms",
+      "side": "right",
+      "at": 2
+     },
+     {
+      "anchor": "display",
+      "text": "About 1 kΩ",
+      "side": "right",
+      "at": 4
+     }
+    ]
+   },
+   "en": [
+    "For RESISTANCE, switch the power off,",
+    "take the part out of the circuit,",
+    "set the dial to ohms, and touch both ends.",
+    "The meter sends its own tiny current,",
+    "<short pause> and reads about 1000 ohm."
+   ],
+   "ml": [
+    "RESISTANCE-ന്, power off ചെയ്യുക,",
+    "part circuit-ൽ നിന്ന് പുറത്തെടുക്കുക,",
+    "dial ohms-ലേക്ക് വെച്ച്, രണ്ട് അറ്റത്തും തൊടുക.",
+    "Meter സ്വന്തം ചെറിയ current അയക്കും,",
+    "<short pause> ഏകദേശം 1000 ohm കാണിക്കും."
+   ]
+  },
+  {
+   "heading": "How to **connect**",
+   "facts": [
+    "f2",
+    "f3",
+    "f6"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Voltage **across**, current **in series**, resistance with **power off**"
+   },
+   "en": [
+    "So remember:",
+    "voltage across, current in series,",
+    "resistance with the power off."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക:",
+    "voltage across, current series-ൽ,",
+    "resistance power off ചെയ്തിട്ട്."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Common circuit **mistakes** and how to fix them",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: common circuit mistakes",
+    "and how to fix them.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode: സാധാരണ circuit mistakes,",
+    "അവ എങ്ങനെ fix ചെയ്യാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Tools",
+  "pre": "How to measure",
+  "title": "V, A and Ω",
+  "subtitle": "Across, in series, power off",
+  "hero": [
+   {
+    "kind": "multimeter",
+    "id": "m1",
+    "mode": "Ω",
+    "reading": "1.000",
+    "test": {
+     "ohms": 1000
+    }
+   }
+  ]
+ },
+ "caption": {
+  "en": "How do you measure voltage, current and resistance? 🔧⚡\n\nVoltage: set the dial to volts and touch the probes across the part (in parallel). Current: break the circuit open and put the meter in the gap (in series), so the current flows through it; a 9 V battery with a 1 kΩ resistor gives 9 mA. Never put a meter set to current across a battery: it acts like a short circuit and can blow the fuse. Resistance: switch the power off, take the part out, set the dial to ohms and touch both ends.\n\nChapter 29 of learning electronics from zero. Save it for your next measurement 📌",
+  "ml": "Voltage, current, resistance എങ്ങനെ measure ചെയ്യാം? 🔧⚡\n\nVoltage: dial volts-ൽ വെച്ച്, probes part-ന് കുറുകെ (parallel) തൊടുക. Current: circuit open ചെയ്ത്, ആ gap-ൽ meter വെക്കുക (series), current meter-ലൂടെ ഒഴുകും; 9 V battery-യും 1 kΩ resistor-ഉം ആണെങ്കിൽ 9 mA. Current-ൽ ഇട്ട meter ഒരിക്കലും battery-ക്ക് കുറുകെ തൊടരുത്: അത് short circuit പോലെയാകും, fuse പോകാം. Resistance: power off ചെയ്ത്, part പുറത്തെടുത്ത്, dial ohms-ൽ വെച്ച് രണ്ട് അറ്റത്തും തൊടുക.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 29. Save ചെയ്ത് വെക്കൂ 📌"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#multimeter",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#DIYelectronics",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#multimeter",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#electropy"
+  ]
+ }
+}

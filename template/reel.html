@@ -260,6 +260,7 @@ function visCircuit(v, scene) {
   }
   const labelsOut = [];
   const place = (c, gx, gy, vertical) => {
+    c._vert = !!vertical;
     const r = (P[c.kind].inline || P[c.kind].sym).call(P[c.kind], c, Lc);
     const tf = vertical ? `translate(${gx},${gy}) rotate(90) scale(1,-1)` : `translate(${gx},${gy})`;
     const at = c.at != null ? `data-line="${c.at}" data-d="0.05"` : `data-d="${(0.7 + 0.25 * (window.__pc = (window.__pc || 0) + 1) % 6).toFixed(2)}"`;

@@ -471,9 +471,18 @@
       const wire = (x0, y0, x1, y1, col) => `<path d="M${x0},${y0} C${x0},${y0 + 110} ${x1},${y1 - 120} ${x1},${y1}" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round"/>` +
         (col === '#1a1a1a' ? `<path d="M${x0},${y0} C${x0},${y0 + 110} ${x1},${y1 - 120} ${x1},${y1}" stroke="#555" stroke-width="3" fill="none"/>` : '');
       // optional c.test = {volts: 1.5, swapped: false}: a cell held between the probe tips (minus left, plus right)
+      // or c.test = {ohms: 1000}: a resistor (out of any circuit) held between the probe tips
       const T = c.test, h = T ? 1090 : 960;
       let leads = '', cell = '', anchors;
-      if (T) {
+      if (T && T.ohms) {
+        const cy = 1010, xl = 40, xr = 380, tl = [xl + 6, cy], tr = [xr - 6, cy];
+        cell = `<line x1="${xl}" y1="${cy}" x2="${xr}" y2="${cy}" stroke="#b9bec6" stroke-width="6" stroke-linecap="round"/>
+          <g transform="translate(210,${cy}) scale(0.62)">${resistorBody({ _bands: T._bands || [] })}</g>`;
+        const rt = top(...tr, 24), bt = top(...tl, -24);
+        leads = wire(210, 580, bt[0], bt[1], '#1a1a1a') + wire(310, 580, rt[0], rt[1], '#c62828') +
+          probe(...tl, -24, false) + probe(...tr, 24, true);
+        anchors = { red_tip: tr, black_tip: tl, resistor: [210, cy - 30] };
+      } else if (T) {
         const cy = 1010, x0 = 110, x1 = 310, tl = [x0 - 8, cy], tr = [x1 + 14, cy];
         cell = `<rect x="${x0}" y="${cy - 32}" width="${x1 - x0}" height="64" rx="10" fill="#2b2f36"/>
           <rect x="${x1 - 52}" y="${cy - 32}" width="52" height="64" rx="10" fill="url(#gGold)"/>
@@ -509,7 +518,8 @@
     sym(c, L) {
       const m = L / 2, t = { V: 'V', A: 'A', 'Ω': 'Ω' }[c.mode || 'V'] || 'V';
       return { svg: `<g stroke="${W}" stroke-width="5" fill="none"><path d="M0,0 L${m - 40},0 M${m + 40},0 L${L},0"/><circle cx="${m}" cy="0" r="40"/></g>
-        <text x="${m}" y="14" font-size="40" fill="${W}" text-anchor="middle" font-family="Nunito" font-weight="900">${t}</text>` };
+        <g ${c._vert ? `transform="matrix(0,1,1,0,${m},${-m})"` : ''}><text x="${m}" y="14" font-size="40" fill="${W}" text-anchor="middle" font-family="Nunito" font-weight="900">${t}</text></g>` };
+      // in a vertical branch the part is drawn rotated and mirrored (a swap of x and y), so the letter is swapped back to stay upright
     }
   };
 

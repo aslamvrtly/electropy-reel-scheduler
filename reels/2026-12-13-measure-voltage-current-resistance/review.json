@@ -1,0 +1,30 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Non-blocking: scene 3 says 'It reads 9 mA' (ideal value from 9 V / 1000 ohm) while scene 2 and 5 say 'about'; 'about 9 mA' would be slightly more consistent with 5% tolerance and real battery voltage. Not false as an ideal worked example.",
+  "Non-blocking: scene 5 display shows '1.000' with no kΩ unit on the LCD; the 'About 1 kΩ' label pill makes the unit clear.",
+  "Non-blocking: scene 4 heading 'Never across a battery' is short; the on-screen takeaway and voice both qualify it with 'On current', so it is not misleading.",
+  "Sources that could not be fetched (permission timeout): ecampusontario 1-3 digital multimeters (f1) and eepower resistor values (f12). f1 confirmed instead by Science Buddies and Fluke 'What is a digital multimeter'; f12 confirmed by code (electro.in_series E12 list includes 10, so 1000 ohm = 10 x 10^2) and is not voiced.",
+  "f9 note: the ecampus 1-6 page confirms the internal battery supplies the measuring current but does not call it small; Science Buddies says 'own small amount of current'.",
+  "f7 note: ecampus 1-6 says 'Remove or isolate the component' without giving the reason; Fluke (parallel components change the reading) and DigiKey ('only reliable way ... remove the component') give it."
+ ],
+ "checked_sources": [
+  "https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-multimeter",
+  "https://www.fluke.com/en-us/learn/blog/electrical/what-is-a-digital-multimeter",
+  "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-4-introduction-to-voltage-measurements/",
+  "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-5-introduction-to-current-measurements/",
+  "https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-6-introduction-to-resistance-measurements/",
+  "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/electrical-measuring-instruments/",
+  "https://www.allaboutcircuits.com/textbook/experiments/chpt-2/ammeter-usage/",
+  "https://www.fluke.com/en-us/learn/best-practices/test-tools-basics/digital-multimeters/how-to-measure-resistance",
+  "https://www.digikey.com/en/blog/how-to-properly-measure-resistance",
+  "https://pressbooks.online.ucf.edu/phy2053bc/chapter/ohms-law-resistance-and-simple-circuits/",
+  "https://courses.lumenlearning.com/suny-physics/chapter/20-2-ohms-law-resistance-and-simple-circuits/",
+  "code: electro.solve_circuit (scene 2: r1 V = 9.0 V, voltmeter I = 0; scene 3: I = 0.009 A through r1 and ammeter)",
+  "code: electro.in_series(1000) = True; electro.resistor_bands(1000, 5) = brown-black-red-gold",
+  "NOT FETCHED (permission timeout): https://ecampusontario.pressbooks.pub/multimeters101/chapter/1-3-digital-multimeters/",
+  "NOT FETCHED (permission timeout): https://eepower.com/resistor-guide/resistor-standards-and-codes/resistor-values/"
+ ]
+}

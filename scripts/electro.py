@@ -133,6 +133,12 @@ def comp_resistance(c):
         return float(c["volts"]) / (float(c["ma"]) / 1000.0), 0.0, False
     if k in ("wire", "fuse"):
         return 0.0, 0.0, True
+    if k == "multimeter":  # ideal meter: on current (A/mA) almost no resistance, on volts (V/V~) almost no current
+        mode = c.get("mode", "V")
+        if mode in ("A", "mA"):
+            return 0.0, 0.0, True
+        if mode in ("V", "V~"):
+            return math.inf, 0.0, True
     return None, 0.0, True
 
 
