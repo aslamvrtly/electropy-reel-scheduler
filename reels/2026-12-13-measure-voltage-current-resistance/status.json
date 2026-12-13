@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-13T00:35:08+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": true,
+  "audio_check_ml": true
+ },
+ "posts": {
+  "en": {
+   "status": "uploaded",
+   "duplicate": false,
+   "posts": [
+    {
+     "id": "dc1dbbfc5f",
+     "platform": "Instagram",
+     "username": "electropy_",
+     "status": "scheduled",
+     "at_iso": "2026-12-13T11:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "705c662d15",
+     "platform": "Facebook",
+     "username": "Electropy",
+     "status": "scheduled",
+     "at_iso": "2026-12-13T11:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "fb677391ec",
+     "platform": "YouTube",
+     "username": "Electropy",
+     "status": "scheduled",
+     "at_iso": "2026-12-13T11:30:00Z",
+     "error": ""
+    }
+   ]
+  },
+  "ml": {
+   "status": "uploaded",
+   "duplicate": false,
+   "posts": [
+    {
+     "id": "ee0449fe4e",
+     "platform": "Instagram",
+     "username": "electropy.malayalam",
+     "status": "scheduled",
+     "at_iso": "2026-12-13T11:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "6e6aa10946",
+     "platform": "Facebook",
+     "username": "Electropy Malayalam",
+     "status": "scheduled",
+     "at_iso": "2026-12-13T11:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "5722998d1b",
+     "platform": "YouTube",
+     "username": "Electropy Malayalam",
+     "status": "scheduled",
+     "at_iso": "2026-12-13T11:30:00Z",
+     "error": ""
+    }
+   ]
+  }
+ },
+ "status": "uploaded",
+ "reasons": []
+}
