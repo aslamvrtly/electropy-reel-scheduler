@@ -333,21 +333,9 @@
     "f6"
    ],
    "visual": {
-    "type": "circuit",
-    "battery": {
-     "kind": "battery",
-     "id": "b1",
-     "volts": 9
-    },
-    "expect_short": true,
-    "labels": [
-     {
-      "target": "current",
-      "show": "text",
-      "text": "Plus wired to minus",
-      "at": 1
-     }
-    ]
+    "type": "takeaway",
+    "label": "WARNING",
+    "text": "Plus wired straight to minus: **huge current**"
    },
    "en": [
     "Mistake three: a short circuit.",
