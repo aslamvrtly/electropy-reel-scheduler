@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-14T00:36:19+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": true,
+  "audio_check_ml": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "ml audio: 00:55: The script says 'ഒരു part-ലൂടെ' (through a part), but the speaker read it as 'ഒരു path-ലൂടെ' (പാത്തിലൂടെ / through a path)."
+ ]
+}
