@@ -1,0 +1,24 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Worked example recomputed with scripts/electro.py solve_circuit: scene 3 (fixed LED) I = (9 - 2.0) / 390 = 17.95 mA (~18 mA), below the 20 mA rating and inside SparkFun's suggested 16-18 mA; scene 2 (reversed LED) I = 0; scene 5 flagged as an intentional short (expect_short). 390 ohm is E12 (39 x 10); bands orange-white-brown-gold correct.",
+  "Polarity correct: LED anode faces the battery + side through the resistor; 'long leg to +' matches f2 (SparkFun, Jameco 'usually', makeabilitylab).",
+  "Observation, not an error: the reel never claims a reversed LED is safe at any voltage (9 V exceeds the 5 V reverse rating typical of many LEDs), so no change needed; Jameco states a backwards LED won't break in typical use.",
+  "Malayalam matches English line for line (same line counts, same claims); 'kedakam' (can get damaged) for 'burn out' is an acceptable natural rendering. Tech terms kept in English. Outro and CTA match config; next episode matches schedule row 32 (What is a Microcontroller?).",
+  "verify.py --no-review: OK, no errors (only warning: review.json missing, now written)."
+ ],
+ "checked_sources": [
+  "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity (opened: current only anode to cathode; longer leg = anode) -> f1, f2",
+  "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html (opened: backwards LED won't light and blocks current; longer lead usually anode; too much current can break the LED, resistors limit current) -> f1, f2, f3, f4",
+  "https://makeabilitylab.github.io/physcomp/electronics/leds.html (opened: one direction anode to cathode; longer leg anode; without resistor LED draws too much current and destroys itself; resistor limits current in the loop; does not mention shorts/power-off, but f7 is fully backed by SparkFun) -> f1, f2, f3, f4",
+  "https://www.sparkfun.com/tutorials/219 (opened: without resistor LED draws a bunch of current and can burn out; series resistor keeps current at forward current) -> f3, f4, f10",
+  "https://learn.sparkfun.com/tutorials/what-is-a-circuit/short-and-open-circuits (opened: wire + to - is a short, current as much as supply can give; can burn wire, damage supply, drain battery; breakers prevent fires; immediately turn off power and look for shorts; with a load current is limited) -> f5, f6, f7",
+  "https://en.wikipedia.org/wiki/Short_circuit (opened: unintended path with no or very low impedance; excessive current; damage, overheating, fire) -> f5, f6",
+  "https://sparkfun.com/products/9590 (opened: typical Vf 2.0 V (1.8-2.2 V), max 20 mA, suggested 16-18 mA) -> f9",
+  "https://docs.cirkitdesigner.com/component/6a1de34e-f94b-4998-b9b6-4303352adc9a/red-led-5mm (opened: Vf 1.8-2.2 V, If 20 mA) -> f9 (secondary source, consistent with SparkFun datasheet values)",
+  "glossary.json: LED = Light Emitting Diode -> f8",
+  "code: electro.solve_circuit / electro.resistor_bands / electro.E12 -> f10"
+ ]
+}

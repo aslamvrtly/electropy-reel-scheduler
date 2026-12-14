@@ -1,0 +1,473 @@
+{
+ "date": "2026-12-14",
+ "sheet_row": 31,
+ "chapter": 30,
+ "topic": "Common Circuit Mistakes and How to Fix Them",
+ "publish_at": "2026-12-14T17:00:00+05:30",
+ "title": {
+  "en": "Common Circuit Mistakes and How to Fix Them | Electronics Chapter 30",
+  "ml": "സാധാരണ Circuit Mistakes, അവ എങ്ങനെ Fix ചെയ്യാം | Electronics Chapter 30"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Current through an LED (a diode) can only flow one way, from the anode to the cathode; an LED connected the wrong way round does not light and blocks current through that path.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "On an LED the longer leg is the anode (+), the side that connects toward positive; the shorter leg is the cathode (-).",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html",
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "An LED connected to a voltage source above its forward voltage without a current-limiting resistor draws too much current and can burn out.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "A resistor in series with an LED limits the current through it.",
+   "sources": [
+    "https://www.sparkfun.com/tutorials/219",
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "A short circuit is an unintended path with no or very low resistance, for example a wire connecting a battery's positive and negative terminals directly, with nothing to limit the current; a very high current flows.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Short_circuit",
+    "https://learn.sparkfun.com/tutorials/what-is-a-circuit/short-and-open-circuits"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "A short circuit can cause overheating, damage (burnt wire, damaged supply, drained battery) and even fire.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Short_circuit",
+    "https://learn.sparkfun.com/tutorials/what-is-a-circuit/short-and-open-circuits"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "If you suspect a short circuit, immediately turn off the power and look for the short; with a load (such as a resistor) in the path, the current is limited.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/what-is-a-circuit/short-and-open-circuits",
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "LED stands for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "A basic red 5 mm LED has a typical forward voltage of about 2.0 V and a maximum forward current of about 20 mA.",
+   "sources": [
+    "https://sparkfun.com/products/9590",
+    "https://docs.cirkitdesigner.com/component/6a1de34e-f94b-4998-b9b6-4303352adc9a/red-led-5mm"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "With a 9 V battery, a 390 ohm resistor and a red LED (about 2 V), the current is (9 - 2) / 390 = about 18 mA, below the LED's 20 mA rating; 390 ohm is a standard E12 value.",
+   "sources": [
+    "code: electro.solve_circuit",
+    "code: electro.in_series",
+    "https://www.sparkfun.com/tutorials/219"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "Why won't it **work**?",
+   "facts": [
+    "f1",
+    "f3",
+    "f5"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "battery",
+       "id": "b1",
+       "volts": 9
+      },
+      "name": "9 V battery",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 390,
+       "tolerance": 5,
+       "standard": "E12"
+      },
+      "name": "390 Ω resistor",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "on": false
+      },
+      "name": "Red LED",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "You built a circuit, but nothing happens?",
+    "Here are three MISTAKES to check,",
+    "and how to fix each one."
+   ],
+   "ml": [
+    "Circuit ഉണ്ടാക്കി, പക്ഷേ ഒന്നും സംഭവിക്കുന്നില്ലേ?",
+    "Check ചെയ്യേണ്ട മൂന്ന് MISTAKES ഇതാ,",
+    "ഓരോന്നും എങ്ങനെ fix ചെയ്യാമെന്നും നോക്കാം."
+   ]
+  },
+  {
+   "heading": "Mistake: LED **backwards**",
+   "tag": "MISTAKE 1",
+   "facts": [
+    "f1",
+    "f8",
+    "f9",
+    "f10"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390,
+      "tolerance": 5,
+      "standard": "E12"
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "reversed": true
+      }
+     ]
+    ],
+    "labels": [
+     {
+      "target": "d1",
+      "show": "text",
+      "text": "LED turned around",
+      "side": "left",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Mistake one: the LED is backwards.",
+    "Current flows through an LED",
+    "only ONE way, anode to cathode,",
+    "so turned around, it stays dark."
+   ],
+   "ml": [
+    "Mistake ഒന്ന്: LED തിരിച്ചാണ് വെച്ചിരിക്കുന്നത്.",
+    "LED-ലൂടെ current ഒഴുകുന്നത്",
+    "ഒരു ദിശയിൽ മാത്രമാണ്, anode-ൽ നിന്ന് cathode-ലേക്ക്,",
+    "അതുകൊണ്ട് തിരിച്ചുവെച്ചാൽ അത് കത്തില്ല."
+   ]
+  },
+  {
+   "heading": "Fix: long leg to **plus**",
+   "tag": "MISTAKE 1",
+   "facts": [
+    "f1",
+    "f2",
+    "f9",
+    "f10"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "top": [
+     {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390,
+      "tolerance": 5,
+      "standard": "E12"
+     }
+    ],
+    "branches": [
+     [
+      {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0
+      }
+     ]
+    ],
+    "current_at": 2,
+    "labels": [
+     {
+      "target": "d1",
+      "show": "text",
+      "text": "Long leg to +",
+      "side": "left",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "The fix: flip it around.",
+    "The long leg, the anode, goes to plus.",
+    "Now current flows, and it lights."
+   ],
+   "ml": [
+    "Fix: അത് തിരിച്ചിടുക.",
+    "നീളമുള്ള കാൽ, അതായത് anode, plus-ലേക്ക്.",
+    "ഇപ്പോൾ current ഒഴുകും, LED കത്തും."
+   ]
+  },
+  {
+   "heading": "Mistake: **no resistor**",
+   "tag": "MISTAKE 2",
+   "facts": [
+    "f3",
+    "f4"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "No resistor",
+     "component": {
+      "kind": "led",
+      "id": "d1",
+      "color": "red",
+      "on": false
+     },
+     "points": [
+      {
+       "text": "Too much current",
+       "cross": true
+      },
+      {
+       "text": "LED can burn out",
+       "cross": true
+      }
+     ],
+     "at": 0
+    },
+    "right": {
+     "title": "With resistor",
+     "component": {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 390,
+      "tolerance": 5,
+      "standard": "E12"
+     },
+     "points": [
+      "Limits the current",
+      "LED is protected"
+     ],
+     "at": 3
+    }
+   },
+   "en": [
+    "Mistake two: no resistor.",
+    "Without one, the LED draws",
+    "too much CURRENT and can burn out.",
+    "The fix: add a resistor in series",
+    "to limit the current."
+   ],
+   "ml": [
+    "Mistake രണ്ട്: resistor ഇല്ല.",
+    "Resistor ഇല്ലെങ്കിൽ, LED",
+    "അമിതമായി CURRENT എടുക്കും, കേടാകാം.",
+    "Fix: ഒരു resistor series-ൽ ചേർക്കുക,",
+    "അത് current limit ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Mistake: **short circuit**",
+   "tag": "MISTAKE 3",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "visual": {
+    "type": "circuit",
+    "battery": {
+     "kind": "battery",
+     "id": "b1",
+     "volts": 9
+    },
+    "expect_short": true,
+    "labels": [
+     {
+      "target": "current",
+      "show": "text",
+      "text": "Plus wired to minus",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Mistake three: a short circuit.",
+    "A wire runs straight from plus to minus,",
+    "with nothing to limit the current.",
+    "<short pause> A huge current flows,",
+    "and things can overheat, or even catch fire."
+   ],
+   "ml": [
+    "Mistake മൂന്ന്: short circuit.",
+    "ഒരു wire plus-ൽ നിന്ന് നേരെ minus-ലേക്ക്,",
+    "current limit ചെയ്യാൻ ഒന്നുമില്ല.",
+    "<short pause> വലിയ current ഒഴുകും,",
+    "ചൂടാകാം, തീ പിടിക്കാനും സാധ്യതയുണ്ട്."
+   ]
+  },
+  {
+   "heading": "Fix: power **off** first",
+   "tag": "MISTAKE 3",
+   "facts": [
+    "f7",
+    "f4"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Switch **off**, then find the **short**"
+   },
+   "en": [
+    "The fix: switch the power off at once,",
+    "then find the short and remove it.",
+    "Current should always pass through a part",
+    "that limits it, like a resistor."
+   ],
+   "ml": [
+    "Fix: ഉടനെ power off ചെയ്യുക,",
+    "എന്നിട്ട് short കണ്ടുപിടിച്ച് മാറ്റുക.",
+    "Current എപ്പോഴും ഒരു part-ലൂടെ പോകണം,",
+    "അതിനെ limit ചെയ്യുന്ന, resistor പോലെ."
+   ]
+  },
+  {
+   "heading": "Before you **power up**",
+   "facts": [
+    "f1",
+    "f3",
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Check **polarity**, the **resistor** and the **wiring**"
+   },
+   "en": [
+    "So before you power up, check",
+    "polarity, the resistor, and the wiring."
+   ],
+   "ml": [
+    "അപ്പോൾ power on ചെയ്യും മുൻപ് check ചെയ്യുക:",
+    "polarity, resistor, പിന്നെ wiring."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "What is a **microcontroller**?",
+    "cta_at": 1
+   },
+   "en": [
+    "Next episode: what is a microcontroller?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode: എന്താണ് microcontroller?",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Troubleshooting",
+  "pre": "Common circuit",
+  "title": "Mistakes",
+  "subtitle": "And how to fix them",
+  "hero": [
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": false
+   },
+   {
+    "kind": "resistor",
+    "id": "r1",
+    "ohms": 390,
+    "tolerance": 5,
+    "standard": "E12"
+   }
+  ]
+ },
+ "caption": {
+  "en": "Built a circuit and nothing happens? 🔧💡\n\nThree mistakes to check: an LED put in backwards (current flows only one way, so the long leg, the anode, goes to plus), an LED with no resistor (it draws too much current and can burn out, so add a resistor in series), and a short circuit (a wire straight from plus to minus, so a huge current flows and things can overheat: switch off at once and remove the short).\n\nChapter 30 of learning electronics from zero. Save it for your next build 📌",
+  "ml": "Circuit ഉണ്ടാക്കി, പക്ഷേ ഒന്നും സംഭവിക്കുന്നില്ലേ? 🔧💡\n\nCheck ചെയ്യേണ്ട മൂന്ന് mistakes: LED തിരിച്ചുവെച്ചത് (current ഒരു ദിശയിൽ മാത്രം, നീളമുള്ള കാൽ, anode, plus-ലേക്ക്), resistor ഇല്ലാത്ത LED (അമിതമായി current എടുത്ത് കേടാകാം, resistor series-ൽ ചേർക്കുക), short circuit (plus-ൽ നിന്ന് നേരെ minus-ലേക്ക് wire, വലിയ current ഒഴുകി ചൂടാകാം: ഉടനെ power off ചെയ്ത് short മാറ്റുക).\n\nElectronics zero-യിൽ നിന്ന്: Chapter 30. Save ചെയ്ത് വെക്കൂ 📌"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#DIYelectronics",
+   "#troubleshooting",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#troubleshooting",
+   "#arduino",
+   "#electropy"
+  ]
+ }
+}
