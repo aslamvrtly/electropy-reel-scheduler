@@ -1,0 +1,21 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": "All fact-sheet claims f1-f9 confirmed in the sources (washing machines: Wikipedia, AWS, electronics-notes; microwaves: Wikipedia, electronics-notes; remote controls/toys: Wikipedia, IBM; cars: Wikipedia, AWS, IBM, electronics-notes). Abbreviations MCU, IC, CPU, LED, GPIO match glossary.json. Malayalam matches English line by line (same line counts, no added or dropped claims) and reads naturally. The new microcontroller drawing is a 28-pin DIP (14 per side), half-moon notch at the left end, pin 1 dot and 'Pin 1' label on the bottom-left pin, consistent with counter-clockwise numbering seen from the top. Compare card uses cross marks for the microprocessor's needs, which is the template's usual downside marker. verify.py --no-review: OK (only the missing-review warning). Stills checked; no overlaps or text in the subtitle zone.",
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Microcontroller",
+  "https://www.ibm.com/think/topics/microcontroller",
+  "https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/",
+  "https://www.techtarget.com/iotagenda/definition/microcontroller",
+  "https://www.ibm.com/topics/microcontroller-vs-microprocessor",
+  "https://www.electronics-notes.com/articles/digital-embedded-processing/computer-technology/microprocessor-vs-microcontroller.php",
+  "https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/gpio.html",
+  "https://learn.adafruit.com/ladyadas-learn-arduino-lesson-number-0?view=all",
+  "https://learn.sparkfun.com/tutorials/integrated-circuits/ic-packages",
+  "https://www.evilmadscientist.com/2010/basics-finding-pin-1",
+  "https://en.wikipedia.org/wiki/General-purpose_input/output",
+  "https://docs.zephyrproject.org/latest/hardware/peripherals/gpio.html",
+  "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html"
+ ]
+}

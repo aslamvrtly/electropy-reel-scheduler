@@ -733,6 +733,41 @@
     }
   };
 
+  // ------------------------------------------------------------------ microcontroller (DIP chip, top view)
+  // Generic through-hole microcontroller in a DIP (dual in-line) package, seen from the top, no markings or brand.
+  // c.pins = total pin count (even, default 28; 2.54 mm pitch drawn as 50 px). The half-moon notch is at the left end
+  // and the pin 1 dot sits next to pin 1, which is the bottom-left pin when the notch is on the left; pins are
+  // numbered counter-clockwise from the top (1..n/2 along the bottom left to right, then back along the top).
+  // No schematic symbol: a microcontroller has no single standard symbol (it is drawn as a box with named pins).
+  P.microcontroller = {
+    name: 'Microcontroller',
+    big(c) {
+      const n = Math.max(8, Math.round((c.pins || 28) / 2) * 2), per = n / 2, p = 50;
+      const bw = per * p + 40, bh = 220, x0 = 40, y0 = 90, w = bw + 2 * x0, h = y0 * 2 + bh;
+      const px = i => x0 + 20 + p / 2 + i * p;  // i = 0..per-1, left to right
+      const leg = (x, top) => {
+        const yb = top ? y0 : y0 + bh, d = top ? -1 : 1;
+        // shoulder (wide part next to the body) then the narrower tip that goes into the board
+        return `<path d="M${x - 13},${yb} L${x + 13},${yb} L${x + 13},${yb + d * 26} L${x + 7},${yb + d * 34} L${x + 7},${yb + d * 70}
+          L${x - 7},${yb + d * 70} L${x - 7},${yb + d * 34} L${x - 13},${yb + d * 26} Z" fill="url(#gSilver)" stroke="#5d636b" stroke-width="2.5" stroke-linejoin="round"/>`;
+      };
+      let legs = '';
+      for (let i = 0; i < per; i++) legs += leg(px(i), true) + leg(px(i), false);
+      const cy = y0 + bh / 2;
+      const svg = `${legs}
+        <rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" rx="12" fill="#1b1e23"/>
+        <rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" rx="12" fill="url(#gShine)" opacity=".35"/>
+        <rect x="${x0 + 10}" y="${y0 + 10}" width="${bw - 20}" height="${bh - 20}" rx="8" fill="none" stroke="#2f343c" stroke-width="3"/>
+        <rect x="${x0}" y="${y0}" width="${bw}" height="${bh}" rx="12" fill="none" stroke="#4a515c" stroke-width="4"/>
+        <path d="M${x0 - 2},${cy - 34} A34,34 0 0 1 ${x0 - 2},${cy + 34} Z" fill="#0d0f12" stroke="#4a515c" stroke-width="3"/>
+        <circle cx="${px(0)}" cy="${y0 + bh - 42}" r="15" fill="#0d0f12" stroke="#3a414c" stroke-width="3"/>`;
+      return { w, h, svg, anchors: {
+        body: [w / 2, cy], notch: [x0 + 10, cy], pin1_dot: [px(0), y0 + bh - 42],
+        pin1: [px(0), h - 25], pins_top: [px(Math.floor(per / 2)), 25], pins_bottom: [px(Math.floor(per / 2)), h - 25],
+        legs: [px(per - 2), h - 25] } };
+    }
+  };
+
   window.EPY_PARTS = P;
   window.EPY_DEFS = DEFS;
   window.EPY_esc = esc;

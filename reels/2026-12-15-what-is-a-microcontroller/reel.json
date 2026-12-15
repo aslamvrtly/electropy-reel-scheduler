@@ -1,0 +1,446 @@
+{
+ "date": "2026-12-15",
+ "sheet_row": 32,
+ "chapter": 31,
+ "topic": "What is a Microcontroller?",
+ "publish_at": "2026-12-15T17:00:00+05:30",
+ "title": {
+  "en": "What is a Microcontroller? | Electronics Chapter 31",
+  "ml": "എന്താണ് Microcontroller? | Electronics Chapter 31"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A microcontroller (MCU) is a small computer on a single integrated circuit (IC) chip.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Microcontroller",
+    "https://www.ibm.com/think/topics/microcontroller",
+    "https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "A microcontroller contains a processor (CPU) core, memory, and programmable input/output peripherals and pins on the same chip.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Microcontroller",
+    "https://www.techtarget.com/iotagenda/definition/microcontroller",
+    "https://www.ibm.com/topics/microcontroller-vs-microprocessor"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The microcontroller's program is stored in its own on-chip memory (such as flash), and the processor (CPU) runs those stored instructions.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Microcontroller",
+    "https://www.techtarget.com/iotagenda/definition/microcontroller",
+    "https://www.electronics-notes.com/articles/digital-embedded-processing/computer-technology/microprocessor-vs-microcontroller.php"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "Through its pins a microcontroller reads inputs, such as a button or a sensor, and drives outputs, such as an LED or a motor.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Microcontroller",
+    "https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/gpio.html",
+    "https://learn.adafruit.com/ladyadas-learn-arduino-lesson-number-0?view=all"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Microcontrollers are used in everyday devices such as washing machines, microwave ovens, remote controls, toys and cars.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Microcontroller",
+    "https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/",
+    "https://www.ibm.com/think/topics/microcontroller",
+    "https://www.electronics-notes.com/articles/digital-embedded-processing/computer-technology/microprocessor-vs-microcontroller.php"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "On a DIP integrated circuit, a notch (half-moon) at one end or a small dot marks where pin 1 is.",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/integrated-circuits/ic-packages",
+    "https://www.evilmadscientist.com/2010/basics-finding-pin-1"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "GPIO (General Purpose Input Output) pins can be set by software (the program) to work as an input or as an output; microcontrollers usually include GPIO pins.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/General-purpose_input/output",
+    "https://docs.zephyrproject.org/latest/hardware/peripherals/gpio.html"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "An Arduino board has a microcontroller on it; you tell the board what to do by sending a set of instructions to that microcontroller.",
+   "sources": [
+    "https://learn.adafruit.com/ladyadas-learn-arduino-lesson-number-0?view=all",
+    "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "A microprocessor on its own needs separate external chips for memory and for input/output, while a microcontroller has memory and input/output built in on the same chip.",
+   "sources": [
+    "https://www.techtarget.com/iotagenda/definition/microcontroller",
+    "https://www.ibm.com/topics/microcontroller-vs-microprocessor",
+    "https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/",
+    "https://www.electronics-notes.com/articles/digital-embedded-processing/computer-technology/microprocessor-vs-microcontroller.php"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "MCU stands for Microcontroller Unit, IC for Integrated Circuit, CPU for Central Processing Unit, LED for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "A tiny **computer**",
+   "facts": [
+    "f1",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "microcontroller",
+     "id": "u1",
+     "pins": 28
+    },
+    "symbol": false
+   },
+   "en": [
+    "What makes a washing machine",
+    "or a remote control so smart?",
+    "<short pause> A tiny COMPUTER on one chip."
+   ],
+   "ml": [
+    "ഒരു washing machine-നെയോ",
+    "remote control-നെയോ smart ആക്കുന്നത് എന്താണ്?",
+    "<short pause> ഒരു chip-ൽ ഉള്ള ഒരു കുഞ്ഞ് COMPUTER."
+   ]
+  },
+  {
+   "heading": "What is a **microcontroller**?",
+   "facts": [
+    "f1",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "microcontroller",
+     "id": "u1",
+     "pins": 28
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "pins_top",
+      "text": "Microcontroller (MCU)",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "pins_bottom",
+      "text": "One IC chip",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "This is a MICROCONTROLLER,",
+    "or MCU for short:",
+    "a small computer on a single IC,",
+    "an integrated circuit."
+   ],
+   "ml": [
+    "ഇതാണ് ഒരു MICROCONTROLLER,",
+    "ചുരുക്കത്തിൽ MCU:",
+    "ഒരൊറ്റ IC-യിലുള്ള ഒരു ചെറിയ computer,",
+    "അതായത് ഒരു integrated circuit."
+   ]
+  },
+  {
+   "heading": "What's **inside**?",
+   "facts": [
+    "f2",
+    "f3",
+    "f10"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "label": "ON ONE CHIP",
+    "text": "**CPU** + **memory** + **input and output pins**"
+   },
+   "en": [
+    "Inside, there are three main parts:",
+    "a CPU, the brain that runs the program,",
+    "MEMORY that stores the program,",
+    "and input and output pins."
+   ],
+   "ml": [
+    "അതിനുള്ളിൽ മൂന്ന് പ്രധാന ഭാഗങ്ങളുണ്ട്:",
+    "program run ചെയ്യുന്ന തലച്ചോറായ CPU,",
+    "program സൂക്ഷിക്കുന്ന MEMORY,",
+    "പിന്നെ input, output pins."
+   ]
+  },
+  {
+   "heading": "Not a **microprocessor**",
+   "facts": [
+    "f9"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Microprocessor",
+     "points": [
+      {
+       "text": "Needs extra memory chips",
+       "cross": true
+      },
+      {
+       "text": "Needs extra input/output chips",
+       "cross": true
+      }
+     ],
+     "at": 0
+    },
+    "right": {
+     "title": "MCU",
+     "points": [
+      "Memory built in",
+      "Inputs, outputs built in"
+     ],
+     "at": 3
+    }
+   },
+   "en": [
+    "A MICROPROCESSOR on its own",
+    "needs extra chips for memory",
+    "and for inputs and outputs.",
+    "A microcontroller has them built in."
+   ],
+   "ml": [
+    "ഒരു MICROPROCESSOR-ന് തനിയെ",
+    "memory-ക്ക് വേറെ chips വേണം,",
+    "inputs-നും outputs-നും വേറെ chips വേണം.",
+    "Microcontroller-ൽ ഇവയെല്ലാം ഉള്ളിൽ തന്നെയുണ്ട്."
+   ]
+  },
+  {
+   "heading": "How it **works**",
+   "facts": [
+    "f3",
+    "f4",
+    "f10"
+   ],
+   "visual": {
+    "type": "parts",
+    "symbols": false,
+    "parts": [
+     {
+      "component": {
+       "kind": "button",
+       "id": "s1"
+      },
+      "name": "Input",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "microcontroller",
+       "id": "u1",
+       "pins": 28
+      },
+      "name": "Program",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "on": true
+      },
+      "name": "Output",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "It reads an INPUT, like a button,",
+    "runs the program in its memory,",
+    "and controls an OUTPUT, like an LED."
+   ],
+   "ml": [
+    "അത് ഒരു INPUT വായിക്കും, button പോലെ,",
+    "memory-യിലുള്ള program run ചെയ്യും,",
+    "എന്നിട്ട് ഒരു OUTPUT control ചെയ്യും, LED പോലെ."
+   ]
+  },
+  {
+   "heading": "Meet the **pins**",
+   "facts": [
+    "f6",
+    "f7"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "microcontroller",
+     "id": "u1",
+     "pins": 28
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "notch",
+      "text": "Notch",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "pin1",
+      "text": "Pin 1",
+      "side": "bottom",
+      "at": 0
+     },
+     {
+      "anchor": "pins_top",
+      "text": "GPIO pins",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "A notch or a dot marks pin 1.",
+    "Many pins are GPIO pins:",
+    "General Purpose Input Output.",
+    "The program sets each one",
+    "as an input or an output."
+   ],
+   "ml": [
+    "ഒരു notch അല്ലെങ്കിൽ dot, pin 1 കാണിക്കും.",
+    "പല pins-ഉം GPIO pins ആണ്:",
+    "അതായത് General Purpose Input Output.",
+    "Program ഓരോ pin-നെയും set ചെയ്യും,",
+    "input ആയോ output ആയോ."
+   ]
+  },
+  {
+   "heading": "Where they **hide**",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "label": "EVERYWHERE",
+    "text": "Washing machines, microwaves, remotes, **toys** and **cars**"
+   },
+   "en": [
+    "You'll find them in washing machines,",
+    "microwaves and remotes,",
+    "toys and even cars."
+   ],
+   "ml": [
+    "Washing machines-ൽ ഇവയുണ്ട്,",
+    "microwaves-ലും remotes-ലും,",
+    "toys-ൽ, എന്തിന്, cars-ൽ പോലും."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f1",
+    "f4"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "A tiny computer that **reads inputs** and **controls outputs**"
+   },
+   "en": [
+    "So remember: a microcontroller",
+    "is a tiny computer that reads INPUTS",
+    "and controls OUTPUTS."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: microcontroller",
+    "INPUTS വായിക്കുന്ന ഒരു കുഞ്ഞ് computer ആണ്,",
+    "അത് OUTPUTS control ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f8"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "What is **Arduino**?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: Arduino, a board",
+    "built around a microcontroller.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode: Arduino, ഒരു microcontroller",
+    "വെച്ച് ഉണ്ടാക്കിയ ഒരു board.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Microcontrollers",
+  "pre": "What is a",
+  "title": "Microcontroller?",
+  "subtitle": "A tiny computer on one chip",
+  "hero": [
+   {
+    "kind": "microcontroller",
+    "id": "u1",
+    "pins": 28
+   },
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "What makes a washing machine or a remote control smart? A microcontroller 🧠💡\n\nA microcontroller (MCU) is a small computer on a single chip: a CPU that runs the program, memory that stores it, and input and output pins. It reads inputs like a button and controls outputs like an LED. A notch or dot shows where pin 1 is, and the program sets each GPIO pin as an input or an output.\n\nChapter 31 of learning electronics from zero. Next up: Arduino 🔌",
+  "ml": "ഒരു washing machine-നെയോ remote control-നെയോ smart ആക്കുന്നത് എന്താണ്? ഒരു microcontroller 🧠💡\n\nMicrocontroller (MCU) ഒരു chip-ൽ ഉള്ള ചെറിയ computer ആണ്: program run ചെയ്യുന്ന CPU, അത് സൂക്ഷിക്കുന്ന memory, പിന്നെ input, output pins. Button പോലുള്ള inputs വായിച്ച് LED പോലുള്ള outputs control ചെയ്യും. Notch അല്ലെങ്കിൽ dot, pin 1 എവിടെയെന്ന് കാണിക്കും; program ഓരോ GPIO pin-നെയും input ആയോ output ആയോ set ചെയ്യും.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 31. അടുത്തത്: Arduino 🔌"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#microcontroller",
+   "#embedded",
+   "#arduino",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#microcontroller",
+   "#arduino",
+   "#electropy"
+  ]
+ }
+}
