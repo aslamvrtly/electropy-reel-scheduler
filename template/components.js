@@ -768,6 +768,67 @@
     }
   };
 
+  // ------------------------------------------------------------------ Arduino Uno (R3 layout, top view, no logo or text)
+  // Drawn from the Uno R3 board outline (68.58 x 53.34 mm) in millimetres, then turned upright (portrait, USB end at the top)
+  // so it fits the vertical video. Landscape reference (USB on the left): digital header (SCL..8 and 7..0) along the top
+  // edge, power header (NC, IOREF, RESET, 3.3V, 5V, GND, GND, VIN) and analog header (A0..A5) along the bottom edge,
+  // USB-B port top-left, DC barrel jack bottom-left, reset button in the top-left corner, the 28-pin DIP ATmega328P in its
+  // socket bottom-right with the notch towards the right edge, 6-pin ICSP header on the right edge.
+  // After turning: USB + jack at the top, digital pins down the right side, power + analog pins down the left side.
+  P.arduino_uno = {
+    name: 'Arduino Uno', fitW: 400, fitH: 600,
+    big(c) {
+      const k = 14, ox = 7.2, oy = 1.2;                    // px per mm, landscape offset (room for the USB overhang)
+      const X = x => (x + ox) * k, Y = y => (y + oy) * k, Lw = 77 * k, Lh = 55.8 * k;
+      const r = (x, y, w, h, a) => `x="${X(x)}" y="${Y(y)}" width="${w * k}" height="${h * k}"${a != null ? ` rx="${a * k}"` : ''}`;
+      const outline = [[0, 0], [64.52, 0], [66.04, 1.52], [66.04, 13.72], [68.58, 16.26], [68.58, 50.8], [66.04, 53.34], [0, 53.34]];
+      let s = `<path d="M${outline.map(([x, y]) => `${X(x)},${Y(y)}`).join(' L')} Z" fill="#0f7f8c" stroke="#0a5a63" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M${outline.map(([x, y]) => `${X(x)},${Y(y)}`).join(' L')} Z" fill="url(#gShine)" opacity=".18"/>`;
+      // mounting holes
+      [[13.97, 50.8], [15.24, 2.54], [66.04, 45.72], [66.04, 17.78]].forEach(([x, y]) => {
+        s += `<circle cx="${X(x)}" cy="${Y(y)}" r="${2.6 * k}" fill="#c9ced6" stroke="#8a9099" stroke-width="2"/><circle cx="${X(x)}" cy="${Y(y)}" r="${1.6 * k}" fill="#0A0E14"/>`; });
+      // female headers (black strips with square holes), 2.54 mm pitch
+      const header = (x0, n, y) => { let h = `<rect ${r(x0 - 1.27, y - 1.27, n * 2.54, 2.54, .3)} fill="#16191e" stroke="#30353d" stroke-width="2"/>`;
+        for (let i = 0; i < n; i++) h += `<rect ${r(x0 + i * 2.54 - .55, y - .55, 1.1, 1.1)} fill="#050608" stroke="#4a515c" stroke-width="1.5"/>`; return h; };
+      s += header(18.8, 10, 2.54) + header(45.72, 8, 2.54) + header(27.94, 8, 50.8) + header(50.8, 6, 50.8);
+      // male 2x3 ICSP headers
+      const icsp = (pts) => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+        let h = `<rect ${r(Math.min(...xs) - 1.27, Math.min(...ys) - 1.27, Math.max(...xs) - Math.min(...xs) + 2.54, Math.max(...ys) - Math.min(...ys) + 2.54, .2)} fill="#16191e"/>`;
+        pts.forEach(([x, y]) => h += `<rect ${r(x - .32, y - .32, .64, .64)} fill="#e8c96a" stroke="#9c8030" stroke-width="1.5"/>`); return h; };
+      const g2 = []; for (const x of [64.0, 66.54]) for (const y of [24.1, 26.64, 29.18]) g2.push([x, y]); s += icsp(g2);
+      const g1 = []; for (const x of [18.0, 20.54, 23.08]) for (const y of [5.3, 7.84]) g1.push([x, y]); s += icsp(g1);
+      // USB-B port (metal shell overhanging the left edge) and DC barrel jack (black)
+      s += `<rect ${r(-6.35, 9.3, 16.3, 12, .4)} fill="url(#gSilver)" stroke="#5d636b" stroke-width="3"/>
+        <rect ${r(-6.35, 9.3, 1.6, 12)} fill="#8a9099"/><line x1="${X(-2)}" y1="${Y(9.6)}" x2="${X(-2)}" y2="${Y(21)}" stroke="#7a8089" stroke-width="2"/>
+        <rect ${r(-1.9, 41.3, 14.2, 9, .6)} fill="#1b1e23" stroke="#3a414c" stroke-width="3"/>
+        <rect ${r(-1.9, 41.3, 2.2, 9, .3)} fill="#2a2e35"/>
+        ${[3, 5.5, 8, 10.5].map(x => `<line x1="${X(x)}" y1="${Y(42)}" x2="${X(x)}" y2="${Y(49.6)}" stroke="#2a2e35" stroke-width="3"/>`).join('')}`;
+      // voltage regulator and two electrolytic capacitors (top view) beside the jack
+      s += `<rect ${r(14.2, 35.5, 6.5, 3.6, .2)} fill="#1b1e23"/><rect ${r(15.2, 33.6, 4.5, 2, .1)} fill="url(#gSilver)"/>
+        ${[[18.4, 45.2], [24.6, 45.2]].map(([x, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${3 * k}" fill="url(#gSilver)" stroke="#5d636b" stroke-width="2.5"/>
+          <path d="M${X(x) - 3 * k},${Y(y)} A${3 * k},${3 * k} 0 0 1 ${X(x)},${Y(y) - 3 * k} L${X(x)},${Y(y)} Z" fill="#2a2e35" opacity=".85"/>`).join('')}`;
+      // reset button, USB interface chip, small SMD LEDs (L, TX, RX, ON)
+      s += `<rect ${r(2.6, 1.6, 6, 6, .4)} fill="url(#gSilver)" stroke="#5d636b" stroke-width="2.5"/><circle cx="${X(5.6)}" cy="${Y(4.6)}" r="${1.8 * k}" fill="#1b1e23" stroke="#3a414c" stroke-width="2"/>
+        <rect ${r(15, 11.5, 5, 5, .3)} fill="#1b1e23" stroke="#3a414c" stroke-width="2"/>
+        ${[[27.5, 8.4, '#ffb000'], [27.5, 11.2, '#ffb000'], [27.5, 13.2, '#ffb000'], [60.5, 13.2, '#3ddc68']].map(([x, y, f]) =>
+          `<rect ${r(x - .9, y - .45, 1.8, .9, .15)} fill="${f}" opacity=".9" stroke="#0b3c42" stroke-width="1"/>`).join('')}`;
+      // 28-pin DIP microcontroller in its socket, notch towards the right edge
+      const cx0 = 28.6, cx1 = 64.2, cyt = 37.1, cyb = 44.5;
+      s += `<rect ${r(cx0 - .8, cyt - 2.1, cx1 - cx0 + 1.6, cyb - cyt + 4.2, .4)} fill="#2a2e35" stroke="#3a414c" stroke-width="2"/>`;
+      for (let i = 0; i < 14; i++) { const x = cx0 + 1.27 + i * 2.54;
+        s += `<rect ${r(x - .5, cyt - 1.5, 1, 1.5)} fill="url(#gSilver)"/><rect ${r(x - .5, cyb, 1, 1.5)} fill="url(#gSilver)"/>`; }
+      s += `<rect ${r(cx0, cyt, cx1 - cx0, cyb - cyt, .5)} fill="#1b1e23" stroke="#4a515c" stroke-width="3"/>
+        <rect ${r(cx0, cyt, cx1 - cx0, cyb - cyt, .5)} fill="url(#gShine)" opacity=".3"/>
+        <path d="M${X(cx1) + 2},${Y(40.8) - 1.3 * k} A${1.3 * k},${1.3 * k} 0 0 0 ${X(cx1) + 2},${Y(40.8) + 1.3 * k} Z" fill="#0d0f12" stroke="#4a515c" stroke-width="2"/>`;
+      // turn upright: landscape (x, y) -> portrait (Lh - y, x)
+      const svg = `<g transform="translate(${Lh},0) rotate(90)">${s}</g>`;
+      const A = (x, y) => [Lh - Y(y), X(x)];
+      return { w: Lh, h: Lw, svg, anchors: {
+        body: A(34, 27), usb: A(-3, 15.3), power_jack: A(4, 45.8), chip: A(46.4, 40.8), digital_pins: A(41, 1.3), analog_pins: A(57.1, 52),
+        power_pins: A(36.8, 52), reset: A(5.6, 4.6), icsp: A(65.3, 26.6), led_l: A(27.5, 8.4), led_on: A(60.5, 13.2) } };
+    }
+  };
+
   window.EPY_PARTS = P;
   window.EPY_DEFS = DEFS;
   window.EPY_esc = esc;

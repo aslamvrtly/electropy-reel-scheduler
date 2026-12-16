@@ -1,0 +1,428 @@
+{
+ "date": "2026-12-16",
+ "sheet_row": 33,
+ "chapter": 32,
+ "topic": "What is Arduino?",
+ "publish_at": "2026-12-16T17:00:00+05:30",
+ "title": {
+  "en": "What is Arduino? | Electronics Chapter 32",
+  "ml": "എന്താണ് Arduino? | Electronics Chapter 32"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Arduino is an open-source electronics platform with simple, easy-to-use hardware (boards) and software.",
+   "sources": [
+    "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html",
+    "https://community.element14.com/products/arduino/w/documents/3147/introduction-to-arduino",
+    "https://en.wikipedia.org/wiki/Arduino"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "Arduino boards are open-source hardware: their hardware reference designs are shared openly (Creative Commons licence) so anyone can build them.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arduino",
+    "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Arduino started at the Interaction Design Institute Ivrea in Italy as a simple tool for students, including novices with no electronics or programming experience.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arduino",
+    "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html",
+    "https://spectrum.ieee.org/the-making-of-arduino"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "An Arduino board is a single-board microcontroller: it makes a microcontroller easy to use, and you tell the board what to do by sending instructions to the board's microcontroller.",
+   "sources": [
+    "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html",
+    "https://community.element14.com/products/arduino/w/documents/3147/introduction-to-arduino",
+    "https://en.wikipedia.org/wiki/Arduino"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The Arduino Uno (R1 to R3) is a microcontroller board based on the ATmega328P microcontroller, with a USB connection, a power jack and a reset button.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arduino_Uno",
+    "https://www.wevolver.com/specs/arduino-uno-rev3",
+    "https://circuitcellar.com/newsletter/arduino-uno-rev3-open-source-mcu-has-digital-and-analog-i-os/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The Arduino Uno has 14 digital input/output pins and 6 analog input pins.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arduino_Uno",
+    "https://www.wevolver.com/specs/arduino-uno-rev3",
+    "https://circuitcellar.com/newsletter/arduino-uno-rev3-open-source-mcu-has-digital-and-analog-i-os/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "Arduino boards read inputs, such as a finger on a button or a sensor, and turn them into outputs, such as turning on an LED or activating a motor.",
+   "sources": [
+    "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html",
+    "https://en.wikipedia.org/wiki/Arduino"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "IDE stands for Integrated Development Environment; the Arduino IDE is the software used to write programs for Arduino boards, and a program written in the Arduino IDE is called a sketch.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arduino",
+    "https://openlab.bmcc.cuny.edu/mea211/programming-the-arduino/",
+    "https://community.element14.com/products/arduino/w/documents/3147/introduction-to-arduino"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "To upload, the board is connected to the computer with a USB cable; the cable powers the board and lets the IDE send the sketch to the board, which then runs it.",
+   "sources": [
+    "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE",
+    "https://community.element14.com/products/arduino/w/documents/3147/introduction-to-arduino",
+    "https://en.wikipedia.org/wiki/Arduino_Uno",
+    "https://openlab.bmcc.cuny.edu/mea211/programming-the-arduino/"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "LED stands for Light Emitting Diode, USB for Universal Serial Bus.",
+   "sources": [
+    "glossary.json"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "A microcontroller is a small computer on a single integrated circuit (IC) chip.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Microcontroller",
+    "https://www.ibm.com/think/topics/microcontroller",
+    "https://aws.amazon.com/compare/the-difference-between-microprocessors-and-microcontrollers/"
+   ]
+  }
+ ],
+ "terms": {
+  "IDE": "Integrated Development Environment"
+ },
+ "scenes": [
+  {
+   "heading": "Meet **Arduino**",
+   "facts": [
+    "f11",
+    "f4"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false
+   },
+   "en": [
+    "A microcontroller is a tiny computer.",
+    "But how do you program one easily?",
+    "<short pause> Meet ARDUINO."
+   ],
+   "ml": [
+    "Microcontroller ഒരു കുഞ്ഞ് computer ആണ്.",
+    "പക്ഷേ അത് എങ്ങനെ എളുപ്പത്തിൽ program ചെയ്യും?",
+    "<short pause> ഇതാ ARDUINO."
+   ]
+  },
+  {
+   "heading": "What is **Arduino**?",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "label": "OPEN SOURCE",
+    "text": "Simple **hardware** + simple **software**"
+   },
+   "en": [
+    "Arduino is an OPEN-SOURCE platform:",
+    "simple hardware, a board,",
+    "and simple software to program it.",
+    "Its designs are shared openly."
+   ],
+   "ml": [
+    "Arduino ഒരു OPEN-SOURCE platform ആണ്:",
+    "ലളിതമായ hardware, അതായത് ഒരു board,",
+    "പിന്നെ അത് program ചെയ്യാൻ ലളിതമായ software.",
+    "അതിന്റെ designs എല്ലാവർക്കുമായി തുറന്നു share ചെയ്തിരിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Made for **beginners**",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "label": "THE IDEA",
+    "text": "Electronics made easy for **students**"
+   },
+   "en": [
+    "It began in Italy",
+    "as a simple tool for students,",
+    "even with no electronics experience."
+   ],
+   "ml": [
+    "ഇത് തുടങ്ങിയത് Italy-യിലാണ്,",
+    "students-നുള്ള ഒരു ലളിതമായ tool ആയി,",
+    "electronics പരിചയം ഇല്ലാത്തവർക്ക് പോലും."
+   ]
+  },
+  {
+   "heading": "The **Uno** board",
+   "facts": [
+    "f4",
+    "f5",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "chip",
+      "text": "ATmega328P",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "usb",
+      "text": "USB port",
+      "side": "right",
+      "at": 2
+     },
+     {
+      "anchor": "power_jack",
+      "text": "Power jack",
+      "side": "left",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "This is the Arduino Uno board.",
+    "Its brain is this MICROCONTROLLER chip,",
+    "with a USB port and a power jack."
+   ],
+   "ml": [
+    "ഇതാണ് Arduino Uno board.",
+    "ഇതിന്റെ തലച്ചോറ് ഈ MICROCONTROLLER chip ആണ്,",
+    "കൂടെ ഒരു USB port-ഉം power jack-ഉം."
+   ]
+  },
+  {
+   "heading": "Lots of **pins**",
+   "facts": [
+    "f6",
+    "f7",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "14 digital",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "analog_pins",
+      "text": "6 analog",
+      "side": "left",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "It has 14 digital pins",
+    "and 6 analog input pins,",
+    "to connect buttons, sensors and LEDs."
+   ],
+   "ml": [
+    "ഇതിൽ 14 digital pins ഉണ്ട്,",
+    "പിന്നെ 6 analog input pins,",
+    "buttons, sensors, LEDs ഒക്കെ connect ചെയ്യാൻ."
+   ]
+  },
+  {
+   "heading": "How it **works**",
+   "facts": [
+    "f7"
+   ],
+   "visual": {
+    "type": "parts",
+    "symbols": false,
+    "parts": [
+     {
+      "component": {
+       "kind": "button",
+       "id": "s1"
+      },
+      "name": "Input",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Arduino",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "on": true
+      },
+      "name": "Output",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "It reads an INPUT, like a button,",
+    "follows your instructions,",
+    "and turns on an OUTPUT, like an LED."
+   ],
+   "ml": [
+    "അത് ഒരു INPUT വായിക്കും, button പോലെ,",
+    "നിങ്ങളുടെ instructions follow ചെയ്യും,",
+    "എന്നിട്ട് ഒരു OUTPUT on ആക്കും, LED പോലെ."
+   ]
+  },
+  {
+   "heading": "Program it by **USB**",
+   "facts": [
+    "f8",
+    "f9",
+    "f10"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "label": "ARDUINO IDE",
+    "text": "Write a **sketch**, upload it by **USB**"
+   },
+   "en": [
+    "You write your program, a SKETCH,",
+    "in the Arduino IDE on your computer,",
+    "then upload it with a USB cable.",
+    "The same cable powers the board."
+   ],
+   "ml": [
+    "നിങ്ങളുടെ program, അതായത് SKETCH,",
+    "computer-ലെ Arduino IDE-യിൽ എഴുതും,",
+    "എന്നിട്ട് USB cable വഴി upload ചെയ്യും.",
+    "അതേ cable തന്നെ board-ന് power-ഉം കൊടുക്കും."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f1",
+    "f4",
+    "f11"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "A **microcontroller board** with **simple software**"
+   },
+   "en": [
+    "So remember: Arduino is",
+    "a microcontroller board",
+    "that you program with simple software."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: Arduino",
+    "ഒരു microcontroller board ആണ്,",
+    "ലളിതമായ software കൊണ്ട് നമ്മൾ അത് program ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "Understanding the Arduino **Uno** board",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: we explore",
+    "the parts of the Arduino Uno board.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ നമ്മൾ നോക്കും",
+    "Arduino Uno board-ന്റെ ഓരോ ഭാഗവും.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "What is",
+  "title": "Arduino?",
+  "subtitle": "A microcontroller board made simple",
+  "hero": [
+   {
+    "kind": "arduino_uno",
+    "id": "a1"
+   },
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "A microcontroller is a tiny computer, but how do you program one easily? With Arduino 🔌💡\n\nArduino is an open-source platform: a simple board plus simple software. The Arduino Uno has a microcontroller chip, a USB port, a power jack, 14 digital pins and 6 analog input pins. You write a program called a sketch in the Arduino IDE on your computer and upload it with a USB cable, which also powers the board. Then it reads inputs like a button and controls outputs like an LED.\n\nChapter 32 of learning electronics from zero. Next up: the parts of the Arduino Uno board 🧩",
+  "ml": "Microcontroller ഒരു കുഞ്ഞ് computer ആണ്, പക്ഷേ അത് എങ്ങനെ എളുപ്പത്തിൽ program ചെയ്യും? Arduino കൊണ്ട് 🔌💡\n\nArduino ഒരു open-source platform ആണ്: ലളിതമായ ഒരു board-ഉം ലളിതമായ software-ഉം. Arduino Uno-യിൽ ഒരു microcontroller chip, USB port, power jack, 14 digital pins, 6 analog input pins എന്നിവയുണ്ട്. Computer-ലെ Arduino IDE-യിൽ sketch എന്ന program എഴുതി USB cable വഴി upload ചെയ്യാം; അതേ cable board-ന് power-ഉം കൊടുക്കും. പിന്നെ button പോലുള്ള inputs വായിച്ച് LED പോലുള്ള outputs control ചെയ്യും.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 32. അടുത്തത്: Arduino Uno board-ന്റെ ഭാഗങ്ങൾ 🧩"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#arduinouno",
+   "#microcontroller",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#microcontroller",
+   "#electropy"
+  ]
+ }
+}

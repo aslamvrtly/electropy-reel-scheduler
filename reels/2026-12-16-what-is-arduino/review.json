@@ -1,0 +1,21 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Arduino",
+  "https://en.wikipedia.org/wiki/Arduino_Uno",
+  "https://www.jameco.com/Jameco/workshop/ProductNews/new-to-arduino.html",
+  "https://community.element14.com/products/arduino/w/documents/3147/introduction-to-arduino",
+  "https://spectrum.ieee.org/the-making-of-arduino",
+  "https://www.wevolver.com/specs/arduino-uno-rev3",
+  "https://circuitcellar.com/newsletter/arduino-uno-rev3-open-source-mcu-has-digital-and-analog-i-os/",
+  "https://openlab.bmcc.cuny.edu/mea211/programming-the-arduino/",
+  "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE",
+  "https://en.wikipedia.org/wiki/Microcontroller",
+  "https://ibm.com/think/topics/microcontroller",
+  "https://www.techtarget.com/iotagenda/definition/microcontroller",
+  "https://www.elektormagazine.com/news/a-small-introduction-to-arduino",
+  "glossary.json"
+ ]
+}
