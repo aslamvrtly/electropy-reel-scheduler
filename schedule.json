@@ -253,7 +253,7 @@
    "date": "2026-12-16",
    "topic": "What is Arduino?",
    "post_time": "17:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 32
   },
   {
@@ -801,5 +801,5 @@
    "chapter": 100
   }
  ],
- "synced_at": "2026-12-15T16:20:25+00:00"
+ "synced_at": "2026-12-16T10:02:02+00:00"
 }
