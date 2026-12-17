@@ -122,6 +122,9 @@ unsafe or not supported. Check:
    numbers or terms; English technical terms kept in English). Flag Malayalam that is grammatically wrong
    or sounds unnatural enough to confuse a learner.
 5. Claims must be supported by the fact sheet. Anything stated that the fact sheet does not support is an error.
+   The reels are told as short stories: clearly hypothetical scenes addressed to the viewer ("imagine...",
+   "you plug in...") are allowed and are not claims, but what happens in them (the physics, values, outcome)
+   must be backed by the fact sheet. Invented real events, people, quotes or results are errors.
 6. Anything about mains voltage must include a safety warning.
 Use severity "error" for anything false, unsupported, unsafe, or a mismatch between languages;
 "warning" for style only. verdict = "fail" if there is any error.

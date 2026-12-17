@@ -50,7 +50,13 @@ Layers 4 (Gemini script review) and 5 (Gemini listens to each voiceover and comp
 run automatically in the Action.
 
 ## Content rules
-- One concept per reel, 35-60 s of English speech (about 6-9 scenes). Hook first, outro last.
+- One concept per reel, 35-60 s of English speech (about 6-9 scenes), told as a STORY (see `style/voice.md`):
+  hook -> stakes -> turn/reveal -> how it works -> payoff that answers the hook -> takeaway -> cliffhanger outro.
+  Hook first (scroll-stopping, true, never a definition or "today we learn"), outro last.
+- Story on screen too: headings follow the beat ("It **died** in a second", "The **secret**", "Problem **solved**"),
+  show the problem when the visuals allow (e.g. a circuit with `expect_damage`, a `compare` of wrong vs right),
+  the thumbnail title is a curiosity line from the hook, and the caption's first line is the hook.
+- Hypothetical "imagine / you plug in..." scenes are fine; invented real events, people, quotes or results are not.
 - Each line is one subtitle chunk of 3-8 words. English and Malayalam must have the SAME number of lines
   in every scene (visual cues use line numbers), and the same numbers.
 - Numbers as digits in the voice ("9 volt", "220 ohm", "20 mA"). Every number must come from the fact
@@ -130,6 +136,8 @@ part's facts (pinout etc.) to the fact sheet.
 > 3. Check that the Malayalam says exactly what the English says (no added/dropped claims) and reads as
 >    natural Kerala Malayalam with English tech terms.
 > 4. Check the visuals describe physically correct circuits (current direction, polarity, right parts).
+>    Clearly hypothetical story scenes ("imagine...", "you plug in...") are allowed, but their physics and outcome
+>    must be backed by the fact sheet; the hook must be true and the reel must actually answer it.
 > 5. Run `python3 scripts/verify.py reels/<dir> --no-review` and include any errors.
 > Write `reels/<dir>/review.json`:
 > `{"reviewer":"independent-agent","verdict":"pass|fail","issues":[{"where":"scene 3","problem":"...","fix":"..."}],"checked_sources":["..."]}`
