@@ -1,0 +1,16 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": "All fact-sheet claims confirmed against the sources (Arduino Uno Rev3 datasheet: ATmega328P, 16 MHz, 14 digital I/O, 6 analog inputs with 10-bit/1024 values measuring ground to 5 V, USB or external power, 7-12 V recommended / 6-20 V limits, 5V/3.3V/GND/VIN pins, reset button, built-in LED on pin 13; each backed by at least one more independent source: components101, Napier, Wevolver, PSU, FOSSEE, WikiChip). Voice lines, headings, labels, takeaway, outro, thumbnail and captions match the fact sheet. EN/ML line counts equal in every scene; Malayalam says the same as the English (scene 7 'pins puramlokavumaayi connect' = 'pins connect your world', same meaning) and reads as natural Kerala Malayalam with English tech terms; CTAs match config.json. Next episode matches schedule row 35. P.arduino_uno anchors checked against the R3 layout in the drawing code: usb, power_jack, chip, digital_pins (on the digital header), analog_pins (centre of A0-A5 header), power_pins (between 3.3V and 5V pins of the power header), reset (corner next to USB, as on R3 per WikiChip), led_l (L LED next to pin 13) all point at the right parts; label sides match the rotated layout. verify.py --no-review: OK, no errors.",
+ "checked_sources": [
+  "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+  "https://components101.com/microcontrollers/arduino-uno",
+  "https://bdavison.napier.ac.uk/iot/Notes/microprocessors/arduino",
+  "https://wevolver.com/specs/arduino-uno-rev3",
+  "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino",
+  "https://openhw-studio.fossee.in/docs/components/openhw-arduino-uno.html",
+  "https://en.wikichip.org/wiki/Arduino_Uno",
+  "glossary.json"
+ ]
+}

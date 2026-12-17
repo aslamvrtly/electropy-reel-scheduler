@@ -1,0 +1,460 @@
+{
+ "date": "2026-12-17",
+ "sheet_row": 34,
+ "chapter": 33,
+ "topic": "Understanding the Arduino Uno Board",
+ "publish_at": "2026-12-17T17:00:00+05:30",
+ "title": {
+  "en": "Understanding the Arduino Uno R3 Board | Electronics Chapter 33",
+  "ml": "Arduino Uno R3 board മനസ്സിലാക്കാം | Electronics Chapter 33"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "The Arduino Uno R3 (Rev3) is a microcontroller board based on the ATmega328P microcontroller (the board's brain, which runs the uploaded program). Newer Uno R4 boards use a different chip, so these specs are for the R3.",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://bdavison.napier.ac.uk/iot/Notes/microprocessors/arduino",
+    "https://wevolver.com/specs/arduino-uno-rev3"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "The Arduino Uno R3 runs at a clock speed of 16 MHz (16 megahertz).",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://bdavison.napier.ac.uk/iot/Notes/microprocessors/arduino"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The Arduino Uno R3 has 14 digital input/output pins (0 to 13); each can be used as an input or an output, and a digital pin is either HIGH or LOW (on or off).",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://bdavison.napier.ac.uk/iot/Notes/microprocessors/arduino",
+    "https://wevolver.com/specs/arduino-uno-rev3",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The Arduino Uno R3 has 6 analog input pins, labelled A0 to A5.",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://openhw-studio.fossee.in/docs/components/openhw-arduino-uno.html",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The analog inputs have 10-bit resolution (1024 values, 0 to 1023) and by default measure from ground to 5 volts.",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://wevolver.com/specs/arduino-uno-rev3"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The Arduino Uno R3 can be powered through the USB connection or from an external power supply through the DC barrel power jack.",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://openhw-studio.fossee.in/docs/components/openhw-arduino-uno.html",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "For the Arduino Uno R3, the recommended input voltage for the external supply is 7 to 12 V (limits 6 to 20 V).",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://bdavison.napier.ac.uk/iot/Notes/microprocessors/arduino",
+    "https://wevolver.com/specs/arduino-uno-rev3"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "The board connects to a computer with a USB cable to load (upload) code to it.",
+   "sources": [
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "The power header has a 5V pin (regulated 5 V output), a 3.3V pin (3.3 V supply from the on-board regulator), GND (ground) pins and Vin (input voltage from an external source).",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://openhw-studio.fossee.in/docs/components/openhw-arduino-uno.html",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "The reset button resets the microcontroller / board.",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://en.wikichip.org/wiki/Arduino_Uno",
+    "https://sites.psu.edu/mehardwarekit/home-page/getstarted/arduino-overview/what-is-arduino"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "The Uno R3 has a built-in LED (marked L) connected to digital pin 13.",
+   "sources": [
+    "https://assets.alliedelec.com/v1666346725/Datasheets/1fc4e705fd6603c4514361ceec13cc09.pdf",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://openhw-studio.fossee.in/docs/components/openhw-arduino-uno.html",
+    "https://wevolver.com/specs/arduino-uno-rev3",
+    "https://bdavison.napier.ac.uk/iot/Notes/microprocessors/arduino"
+   ]
+  },
+  {
+   "id": "f12",
+   "claim": "USB stands for Universal Serial Bus, GND for Ground, LED for Light Emitting Diode, DC for Direct Current.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "A0": "Analog input pin 0",
+  "A5": "Analog input pin 5",
+  "R3": "Revision 3"
+ },
+ "scenes": [
+  {
+   "heading": "Meet the **Uno R3**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false
+   },
+   "en": [
+    "What does each part",
+    "of this little board do?",
+    "<short pause> Let's explore the Arduino Uno R3."
+   ],
+   "ml": [
+    "ഈ ചെറിയ board-ലെ",
+    "ഓരോ ഭാഗവും എന്താണ് ചെയ്യുന്നത്?",
+    "<short pause> നമുക്ക് Arduino Uno R3 നോക്കാം."
+   ]
+  },
+  {
+   "heading": "**USB** and power",
+   "facts": [
+    "f6",
+    "f7",
+    "f8",
+    "f12"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "usb",
+      "text": "USB port",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "power_jack",
+      "text": "DC power jack",
+      "side": "left",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "This USB port connects to your computer,",
+    "to load your code and power the board.",
+    "Or use this DC power jack,",
+    "with 7 to 12 volt recommended."
+   ],
+   "ml": [
+    "ഈ USB port computer-മായി connect ചെയ്യും,",
+    "code load ചെയ്യാനും board-ന് power കൊടുക്കാനും.",
+    "അല്ലെങ്കിൽ ഈ DC power jack ഉപയോഗിക്കാം,",
+    "7 മുതൽ 12 volt വരെയാണ് recommended."
+   ]
+  },
+  {
+   "heading": "The **brain**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "chip",
+      "text": "ATmega328P",
+      "side": "left",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "This chip is the brain:",
+    "the MICROCONTROLLER that runs your code,",
+    "with a 16 megahertz clock."
+   ],
+   "ml": [
+    "ഈ chip ആണ് തലച്ചോറ്:",
+    "നിങ്ങളുടെ code run ചെയ്യുന്ന MICROCONTROLLER,",
+    "16 megahertz clock-ഓടു കൂടി."
+   ]
+  },
+  {
+   "heading": "**Digital** pins",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "14 digital pins",
+      "side": "right",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "These are the 14 DIGITAL pins.",
+    "They work as inputs or outputs,",
+    "and each is HIGH or LOW:",
+    "simply on or off."
+   ],
+   "ml": [
+    "ഇവയാണ് 14 DIGITAL pins.",
+    "ഇവ input ആയോ output ആയോ പ്രവർത്തിക്കും,",
+    "ഓരോ pin-ഉം HIGH അല്ലെങ്കിൽ LOW ആയിരിക്കും:",
+    "അതായത് on അല്ലെങ്കിൽ off."
+   ]
+  },
+  {
+   "heading": "**Analog** inputs",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "analog_pins",
+      "text": "A0 to A5",
+      "side": "left",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "These 6 ANALOG pins read voltages",
+    "from 0 to 5 volt,",
+    "as a number from 0 to 1023."
+   ],
+   "ml": [
+    "ഈ 6 ANALOG pins voltage വായിക്കും,",
+    "0 മുതൽ 5 volt വരെ,",
+    "0 മുതൽ 1023 വരെയുള്ള ഒരു number ആയി."
+   ]
+  },
+  {
+   "heading": "**Power** pins",
+   "facts": [
+    "f9",
+    "f12"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "power_pins",
+      "text": "5V  3.3V  GND",
+      "side": "left",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "These POWER pins give out",
+    "5 volt and 3.3 volt,",
+    "with GND, the ground,",
+    "to power your circuits."
+   ],
+   "ml": [
+    "ഈ POWER pins തരുന്നത്",
+    "5 volt-ഉം 3.3 volt-ഉം ആണ്,",
+    "കൂടെ GND, അതായത് ground,",
+    "നിങ്ങളുടെ circuits-ന് power കൊടുക്കാൻ."
+   ]
+  },
+  {
+   "heading": "**Reset** and **LED**",
+   "facts": [
+    "f10",
+    "f11",
+    "f12"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "reset",
+      "text": "Reset button",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "led_l",
+      "text": "LED on pin 13",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "This button RESETS the board.",
+    "And this tiny built-in LED",
+    "is connected to pin 13."
+   ],
+   "ml": [
+    "ഈ button board-നെ RESET ചെയ്യും.",
+    "പിന്നെ ഈ ചെറിയ built-in LED",
+    "pin 13-ലേക്ക് connect ചെയ്തിരിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f1",
+    "f3",
+    "f8"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "USB loads, the **chip** runs, the **pins** connect"
+   },
+   "en": [
+    "So remember: USB loads your code,",
+    "the chip runs it,",
+    "and the pins connect your world."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: USB code load ചെയ്യും,",
+    "chip അത് run ചെയ്യും,",
+    "pins പുറംലോകവുമായി connect ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Write your **first Arduino code**",
+    "cta_at": 2
+   },
+   "en": [
+    "Next episode: we install the software",
+    "and write our very first code.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്ത episode-ൽ നമ്മൾ software install ചെയ്ത്",
+    "നമ്മുടെ ആദ്യത്തെ code എഴുതും.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "Understanding the",
+  "title": "Arduino Uno R3",
+  "subtitle": "The main parts and pins explained",
+  "hero": [
+   {
+    "kind": "arduino_uno",
+    "id": "a1"
+   },
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "Every part of the Arduino Uno R3 has a job 🔌🧠\n\nThe USB port loads your code and powers the board, or you can use the DC power jack (7 to 12 V recommended). The ATmega328P microcontroller is the brain, with a 16 MHz clock. 14 digital pins work as inputs or outputs, 6 analog pins (A0 to A5) read 0 to 5 V as a number from 0 to 1023, the power pins give 5 V, 3.3 V and GND, and there's a reset button and a built-in LED on pin 13.\n\nChapter 33 of learning electronics from zero. Next up: installing the software and writing our first code 💻",
+  "ml": "Arduino Uno R3-ലെ ഓരോ ഭാഗത്തിനും ഒരു ജോലിയുണ്ട് 🔌🧠\n\nUSB port വഴി code load ചെയ്യാം, board-ന് power-ഉം കിട്ടും; അല്ലെങ്കിൽ DC power jack ഉപയോഗിക്കാം (7 മുതൽ 12 V വരെ recommended). ATmega328P microcontroller ആണ് തലച്ചോറ്, 16 MHz clock-ഓടെ. 14 digital pins input ആയോ output ആയോ പ്രവർത്തിക്കും, 6 analog pins (A0 മുതൽ A5) 0 മുതൽ 5 V വരെ 0 മുതൽ 1023 വരെയുള്ള number ആയി വായിക്കും, power pins 5 V, 3.3 V, GND തരും, പിന്നെ ഒരു reset button-ഉം pin 13-ൽ ഒരു built-in LED-ഉം.\n\nElectronics zero-യിൽ നിന്ന്: Chapter 33. അടുത്തത്: software install ചെയ്ത് ആദ്യത്തെ code എഴുതാം 💻"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#arduinouno",
+   "#microcontroller",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#arduinouno",
+   "#electropy"
+  ]
+ }
+}
