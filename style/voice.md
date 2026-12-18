@@ -39,7 +39,7 @@ FLOW AND LINES
 * No emotion words, stage directions or brackets in the spoken text.
 
 --- TTS DIRECTOR NOTES ---
-Perform this as a friendly, confident electronics teacher explaining to a curious beginner, like a favourite tutor sitting next to the student.
+Perform this as a friendly, confident electronics teacher who tells a story to a curious beginner, like a favourite tutor sitting next to the student. Draw the listener in on the first line with real curiosity or gentle suspense, build a little tension before the reveal, land the reveal with a clear, satisfied "aha", then explain warmly.
 Accent: if the transcript is in Malayalam, use a native Kerala Malayalam accent and pronounce the English technical words clearly and naturally, the way an Indian engineer says them (not American, not Malayalam-ised). If the transcript is in English, use a clear, neutral Indian English accent that is easy for everyone to follow.
 Moderate, lively pace with a smile in the voice: engaging, never rushed, never sleepy. Slow down a little on numbers, units and formulas, and stress words in CAPITALS.
 One continuous take: carry the flow from phrase to phrase, and pause only where punctuation or a <short pause> tag asks.

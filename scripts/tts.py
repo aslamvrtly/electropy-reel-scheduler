@@ -28,11 +28,22 @@ class NoAudio(RuntimeError):
     pass
 
 
-def gemini_tts(text, voice, model, key):
+def short_style(text):
+    """One-line direction, used when a take with the full notes came out far too long (notes read aloud)."""
+    if re.search(r"[\u0d00-\u0d7f]", text):
+        return ("Read aloud in Malayalam, word for word, as a warm, friendly electronics teacher with a native Kerala "
+                "accent, saying the English technical words clearly:")
+    return "Read aloud, word for word, as a warm, friendly electronics teacher with a clear Indian English accent:"
+
+
+def gemini_tts(text, voice, model, key, short=False):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    prompt = ("STYLE NOTES (for how to speak; never read these aloud):\n" + director_notes() +
-              "\n\nNow speak ONLY the transcript below, word for word, starting with its first word. "
-              "Do not say anything from the style notes.\n\nTRANSCRIPT:\n" + text)
+    if short:
+        prompt = short_style(text) + "\n\n" + text
+    else:
+        prompt = ("STYLE NOTES (for how to speak; never read these aloud):\n" + director_notes() +
+                  "\n\nNow speak ONLY the transcript below, word for word, starting with its first word. "
+                  "Do not say anything from the style notes.\n\nTRANSCRIPT:\n" + text)
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
@@ -104,16 +115,18 @@ def main():
         # or far shorter (lines skipped) is re-recorded
         n = sum(weight(l) for ls in scenes for l in ls)
         expect = n * (0.062 if lang == "en" else 0.07)
-        pcm, last = None, None
+        pcm, last, short = None, None, False
         for m in candidates("tts", c["voice"].get("tts_model")):
             try:
                 for take in range(3):
-                    got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"])
+                    got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"], short=short)
                     secs = len(got) / 2 / RATE
-                    print(f"TTS model {m}, take {take + 1}: {secs:.1f}s (script suggests about {expect:.0f}s)")
+                    print(f"TTS model {m}, take {take + 1}{' (short style prompt)' if short else ''}: {secs:.1f}s (script suggests about {expect:.0f}s)")
                     if 0.6 * expect <= secs <= 1.35 * expect:
                         pcm = got; break
                     last = f"take {take + 1} was {secs:.0f}s for a script of about {expect:.0f}s"
+                    if secs > 1.8 * expect:
+                        short = True   # the style notes were read aloud: retry with a one-line direction
                 if pcm is not None:
                     break
             except requests.HTTPError as e:
