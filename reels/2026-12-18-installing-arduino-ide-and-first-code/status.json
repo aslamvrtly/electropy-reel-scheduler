@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-18T01:25:21+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": true
+ },
+ "posts": {},
+ "status": "failed",
+ "reasons": [
+  "ml voice failed:     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your "
+ ]
+}
