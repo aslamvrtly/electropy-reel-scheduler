@@ -20,7 +20,7 @@
   },
   {
    "id": "f2",
-   "claim": "The desktop Arduino IDE is available for Windows, macOS and Linux, from the official Arduino software page.",
+   "claim": "The desktop Arduino IDE is available for Windows, macOS (Mac computers) and Linux, from the official Arduino software page.",
    "sources": [
     "https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE",
     "https://academy.arduino.cc/pages/download-software",
@@ -151,13 +151,13 @@
     "First, install the Arduino IDE,",
     "the Integrated Development Environment.",
     "It's the app where you write code,",
-    "on Windows, macOS or Linux."
+    "on Windows, Mac or Linux computers."
    ],
    "ml": [
-    "ആദ്യം Arduino IDE install ചെയ്യുക,",
-    "അതായത് Integrated Development Environment.",
-    "code എഴുതാനുള്ള app ആണ് ഇത്,",
-    "Windows, macOS, Linux എന്നിവയിൽ കിട്ടും."
+    "ആദ്യം Arduino IDE install ചെയ്യണം.",
+    "IDE എന്നാൽ Integrated Development Environment,",
+    "അതായത് code എഴുതാനുള്ള app.",
+    "Windows, Mac, Linux computers-ൽ ഇത് കിട്ടും."
    ]
   },
   {
