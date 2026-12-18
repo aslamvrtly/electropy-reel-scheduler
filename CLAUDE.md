@@ -72,7 +72,8 @@ run automatically in the Action.
 ```jsonc
 {
   "date": "2026-12-06", "sheet_row": 2, "chapter": 1, "topic": "<sheet topic>",
-  "publish_at": "2026-12-06T17:00:00+05:30",             // row date + post_time from the sheet, IST
+  "publish_at": "2026-12-19T18:30:00+05:30",             // row date + post_time from schedule.json, IST
+                                                         // (config.json post_time_override: 18:30 from 2026-12-19)
   "title": {"en": "...", "ml": "..."},                    // YouTube titles
   "fact_sheet": [{"id": "f1", "claim": "...", "sources": ["https://...", "https://..."]}],
   "terms": {"LED": "Light Emitting Diode"},              // abbreviations used and what they stand for

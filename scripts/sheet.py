@@ -68,6 +68,12 @@ def pull():
                      "status": str(r.get("status", "")).strip()})
     for i, r in enumerate(rows):
         r["chapter"] = i + 1
+    ov = cfg.get("post_time_override") or {}
+    if ov.get("time"):
+        # owner's fixed posting time for both pages, overriding the sheet from ov["from"] (YYYY-MM-DD) on
+        for r in rows:
+            if r["date"] and r["date"] >= ov.get("from", ""):
+                r["post_time"] = ov["time"]
     if j.get("headers"):
         print("sheet headers:", j["headers"])
     if rows and all(not str(r.get("post_time", "")).strip() for r in j["rows"] if str(r.get("topic", "")).strip()):

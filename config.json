@@ -34,6 +34,11 @@
   },
   "timezone_offset": "+05:30",
   "default_post_time": "17:00",
+  "post_time_override": {
+    "time": "18:30",
+    "from": "2026-12-19",
+    "_note": "Owner's request: every reel dated on or after 'from' posts at 'time' (IST) on both pages, whatever the sheet's post time says. Remove this block to go back to the sheet's times."
+  },
   "build_days_ahead": 1,
   "portal": {
     "url": "https://studio.youknowwhy.co/api/v1/posts"
