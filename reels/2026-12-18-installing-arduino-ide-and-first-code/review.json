@@ -1,0 +1,37 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "f8: 'marked L' was backed only by flaviocopes in the fact sheet; independently confirmed by Adafruit Lesson 1 ('often referred to as the L LED as this is how it is labelled on the board') and Wokwi Uno reference ('L' LED connected to digital pin 13). Optional: add these URLs to f8.",
+  "f8: components101.com could not be opened (fetch blocked); claim is still backed by bdavison.napier.ac.uk, flaviocopes, the Arduino digitalWrite reference (pin 13 = built-in LED), Adafruit and Wokwi.",
+  "f4: wiki.wpi.edu does not mention setup()/loop(); claim is still backed by SparkFun ('required in every Arduino sketch'), Arduino BareMinimum ('bare minimum of code you need for a sketch to compile') and SunFounder ('indispensable').",
+  "f2: Arduino support page lists Windows 10 64-bit+, macOS, Linux 64-bit; Academy page and arduino.cc/en/software agree on Windows, macOS, Linux.",
+  "Code shown in scene 6 (pinMode(13, OUTPUT); digitalWrite(13, HIGH); in setup, empty loop) is a valid sketch and keeps the L LED on, matching the scene 7 visual (l_on) and narration.",
+  "Highlight indices (scene 4: lines 0-2 = setup block; scene 5: lines 4-6 = loop block; scene 6: lines 1-2) match the code. Stills checked: no overlaps, nothing in the subtitle zone.",
+  "Malayalam matches English line by line (same line counts); scene 7 line 2 adds 'board-ലേക്ക്' (to the board), which is implied by the English and the 'Code goes in' label. Hook ('every program needs these two blocks') is true and paid off in scenes 4, 5 and 8; hook type differs from the last 3 reels (all questions).",
+  "verify.py --no-review: OK, no errors (only the missing-review warning)."
+ ],
+ "checked_sources": [
+  "https://makeabilitylab.github.io/physcomp/arduino/arduino-ide.html",
+  "https://wiki.wpi.edu/robotics/Introduction_to_Arduino_IDE",
+  "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/01_install_arduino_ide.html",
+  "https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE",
+  "https://academy.arduino.cc/pages/download-software",
+  "https://www.arduino.cc/en/software",
+  "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE",
+  "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/04_basic_upload.html",
+  "https://learn.sparkfun.com/tutorials/digital-sandbox-arduino-companion/0-setup-and-loop",
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/BareMinimum",
+  "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/05_basic_code_struct.html",
+  "https://docs.arduino.cc/language-reference/en/structure/sketch/setup/raw/",
+  "https://ecampusontario.pressbooks.pub/rwsnotes/chapter/arduino-basics/",
+  "https://docs.arduino.cc/language-reference/en/structure/sketch/loop/raw/",
+  "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/",
+  "https://bdavison.napier.ac.uk/iot/Tutorials/Arduino/blink",
+  "https://flaviocopes.com/arduino-built-in-led",
+  "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+  "https://docs.wokwi.com/parts/wokwi-arduino-uno",
+  "glossary.json"
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "date": "2026-12-18",
+ "sheet_row": 35,
+ "chapter": 34,
+ "topic": "Installing Arduino IDE and Writing Your First Code",
+ "publish_at": "2026-12-18T17:00:00+05:30",
+ "title": {
+  "en": "Install Arduino IDE and Write Your First Code | Electronics Chapter 34",
+  "ml": "Arduino IDE install ചെയ്ത് ആദ്യത്തെ code എഴുതാം | Electronics Chapter 34"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "IDE stands for Integrated Development Environment. The Arduino IDE is the program where you write code and upload it to the Arduino board.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/arduino/arduino-ide.html",
+    "https://wiki.wpi.edu/robotics/Introduction_to_Arduino_IDE",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/01_install_arduino_ide.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "The desktop Arduino IDE is available for Windows, macOS and Linux, from the official Arduino software page.",
+   "sources": [
+    "https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE",
+    "https://academy.arduino.cc/pages/download-software",
+    "https://www.arduino.cc/en/software",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/01_install_arduino_ide.html"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "To upload, connect the board to the computer with a USB cable, then select the board and its port in the IDE.",
+   "sources": [
+    "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/04_basic_upload.html",
+    "https://learn.sparkfun.com/tutorials/digital-sandbox-arduino-companion/0-setup-and-loop"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "An Arduino program is called a sketch, and every sketch needs two functions: setup() and loop() (the bare minimum for a sketch to compile).",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/digital-sandbox-arduino-companion/0-setup-and-loop",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/BareMinimum",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/05_basic_code_struct.html",
+    "https://wiki.wpi.edu/robotics/Introduction_to_Arduino_IDE"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "setup() is called when a sketch starts and runs only once, after each power-up or reset of the board; it is used to set things like pin modes.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/structure/sketch/setup/raw/",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/05_basic_code_struct.html",
+    "https://ecampusontario.pressbooks.pub/rwsnotes/chapter/arduino-basics/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "After setup(), the loop() function runs again and again (loops consecutively), without stopping.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/structure/sketch/loop/raw/",
+    "https://ecampusontario.pressbooks.pub/rwsnotes/chapter/arduino-basics/",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/05_basic_code_struct.html"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "pinMode(13, OUTPUT) sets digital pin 13 as an output; digitalWrite(13, HIGH) then sets pin 13 HIGH (on).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/",
+    "https://bdavison.napier.ac.uk/iot/Tutorials/Arduino/blink",
+    "https://flaviocopes.com/arduino-built-in-led"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "The Arduino Uno has a small built-in LED, marked L, connected to digital pin 13; setting pin 13 as an output and writing it HIGH turns this LED on.",
+   "sources": [
+    "https://bdavison.napier.ac.uk/iot/Tutorials/Arduino/blink",
+    "https://flaviocopes.com/arduino-built-in-led",
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/",
+    "https://components101.com/microcontrollers/arduino-uno",
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+    "https://docs.wokwi.com/parts/wokwi-arduino-uno"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "Clicking the Upload button in the IDE programs the board with the sketch, sending it over the USB connection.",
+   "sources": [
+    "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/04_basic_upload.html",
+    "https://wiki.wpi.edu/robotics/Introduction_to_Arduino_IDE"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "USB stands for Universal Serial Bus and LED for Light Emitting Diode.",
+   "sources": [
+    "glossary.json"
+   ]
+  }
+ ],
+ "terms": {
+  "IDE": "Integrated Development Environment"
+ },
+ "scenes": [
+  {
+   "heading": "Just **two** blocks",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  // runs once\n}\n\nvoid loop() {\n  // runs again and again\n}"
+    },
+    "symbol": false
+   },
+   "en": [
+    "Every Arduino program you will write",
+    "needs these TWO blocks.",
+    "<short pause> Let's write your very first one."
+   ],
+   "ml": [
+    "നിങ്ങൾ എഴുതുന്ന ഓരോ Arduino program-നും",
+    "ഈ രണ്ട് blocks വേണം.",
+    "<short pause> നമുക്ക് ആദ്യത്തേത് എഴുതാം."
+   ]
+  },
+  {
+   "heading": "Install the **IDE**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  // runs once\n}\n\nvoid loop() {\n  // runs again and again\n}"
+    },
+    "symbol": false
+   },
+   "en": [
+    "First, install the Arduino IDE,",
+    "the Integrated Development Environment.",
+    "It's the app where you write code,",
+    "on Windows, macOS or Linux."
+   ],
+   "ml": [
+    "ആദ്യം Arduino IDE install ചെയ്യുക,",
+    "അതായത് Integrated Development Environment.",
+    "code എഴുതാനുള്ള app ആണ് ഇത്,",
+    "Windows, macOS, Linux എന്നിവയിൽ കിട്ടും."
+   ]
+  },
+  {
+   "heading": "Plug in your **Uno**",
+   "facts": [
+    "f3",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "usb",
+      "text": "USB cable here",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Plug your Uno into the computer",
+    "with a USB cable.",
+    "Then, in the IDE,",
+    "select your board and its port."
+   ],
+   "ml": [
+    "നിങ്ങളുടെ Uno computer-ലേക്ക്",
+    "ഒരു USB cable വഴി connect ചെയ്യുക.",
+    "എന്നിട്ട് IDE-ൽ",
+    "നിങ്ങളുടെ board-ഉം port-ഉം select ചെയ്യുക."
+   ]
+  },
+  {
+   "heading": "The **secret**: setup",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  // runs once\n}\n\nvoid loop() {\n  // runs again and again\n}",
+     "hl": [
+      0,
+      1,
+      2
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "<short pause> Here's the secret.",
+    "Every program, called a SKETCH,",
+    "starts with SETUP.",
+    "It runs just ONE time,",
+    "when the board powers up or resets."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് secret.",
+    "SKETCH എന്ന് വിളിക്കുന്ന ഓരോ program-ഉം",
+    "SETUP-ൽ ആണ് തുടങ്ങുന്നത്.",
+    "അത് ഒരു തവണ മാത്രം run ചെയ്യും,",
+    "board power on ആകുമ്പോഴോ reset ആകുമ്പോഴോ."
+   ]
+  },
+  {
+   "heading": "Then **loop** repeats",
+   "facts": [
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  // runs once\n}\n\nvoid loop() {\n  // runs again and again\n}",
+     "hl": [
+      4,
+      5,
+      6
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Then comes LOOP.",
+    "It runs again and again,",
+    "over and over, without stopping."
+   ],
+   "ml": [
+    "പിന്നെ വരുന്നത് LOOP.",
+    "അത് വീണ്ടും വീണ്ടും run ചെയ്യും,",
+    "നിർത്താതെ, ആവർത്തിച്ച്."
+   ]
+  },
+  {
+   "heading": "Your **first** code",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n  digitalWrite(13, HIGH);\n}\n\nvoid loop() {\n}",
+     "hl": [
+      1,
+      2
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Now, your first code.",
+    "Set pin 13 as an OUTPUT,",
+    "then write it HIGH,",
+    "which switches the pin on."
+   ],
+   "ml": [
+    "ഇനി നിങ്ങളുടെ ആദ്യത്തെ code.",
+    "pin 13-നെ OUTPUT ആക്കുക,",
+    "എന്നിട്ട് അതിനെ HIGH ആക്കുക,",
+    "അപ്പോൾ ആ pin on ആകും."
+   ]
+  },
+  {
+   "heading": "Upload and it **glows**",
+   "facts": [
+    "f8",
+    "f9",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1",
+     "l_on": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "usb",
+      "text": "Code goes in",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "led_l",
+      "text": "L LED on pin 13",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Now click the UPLOAD button.",
+    "Your code travels through the USB cable,",
+    "and the tiny L LED on pin 13",
+    "lights up. You just programmed your board!"
+   ],
+   "ml": [
+    "ഇനി UPLOAD button click ചെയ്യുക.",
+    "നിങ്ങളുടെ code USB cable വഴി board-ലേക്ക് പോകും,",
+    "pin 13-ലെ ചെറിയ L LED",
+    "തെളിയും. നിങ്ങൾ board program ചെയ്തു കഴിഞ്ഞു!"
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "**Setup** runs once, **loop** repeats"
+   },
+   "en": [
+    "So remember: setup runs once,",
+    "and loop runs again and again."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: setup ഒരു തവണ run ചെയ്യും,",
+    "loop വീണ്ടും വീണ്ടും run ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Make the LED **blink**",
+    "cta_at": 2
+   },
+   "en": [
+    "So how do we make it BLINK?",
+    "Find out in the next episode.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അപ്പോൾ ഇത് എങ്ങനെ BLINK ചെയ്യിക്കാം?",
+    "അടുത്ത episode-ൽ കാണാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "Write your",
+  "title": "First Code",
+  "subtitle": "Install the IDE and light an LED",
+  "hero": [
+   {
+    "kind": "code_editor",
+    "id": "ide",
+    "code": "void setup() {\n  pinMode(13, OUTPUT);\n  digitalWrite(13, HIGH);\n}\n\nvoid loop() {\n}"
+   },
+   {
+    "kind": "arduino_uno",
+    "id": "a1",
+    "l_on": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "Every Arduino program needs just two blocks: setup and loop 💻\n\nInstall the Arduino IDE (Integrated Development Environment) on Windows, macOS or Linux, plug in your Uno with a USB cable and select your board and port. setup runs once when the board powers up or resets, and loop runs again and again. Our first code sets pin 13 as an OUTPUT and writes it HIGH, so after you click Upload the built-in L LED lights up 💡\n\nChapter 34 of learning electronics from zero. Next up: making the LED blink ✨",
+  "ml": "ഓരോ Arduino program-നും രണ്ട് blocks വേണം: setup-ഉം loop-ഉം 💻\n\nArduino IDE (Integrated Development Environment) Windows, macOS, Linux-ൽ install ചെയ്യാം. Uno ഒരു USB cable വഴി connect ചെയ്ത് board-ഉം port-ഉം select ചെയ്യുക. Board power on ആകുമ്പോഴോ reset ആകുമ്പോഴോ setup ഒരു തവണ run ചെയ്യും, loop വീണ്ടും വീണ്ടും run ചെയ്യും. നമ്മുടെ ആദ്യത്തെ code pin 13-നെ OUTPUT ആക്കി HIGH ആക്കുന്നു, Upload click ചെയ്താൽ built-in L LED തെളിയും 💡\n\nElectronics zero-യിൽ നിന്ന്: Chapter 34. അടുത്തത്: LED blink ചെയ്യിക്കാം ✨"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#arduinoide",
+   "#coding",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#arduinoide",
+   "#electropy"
+  ]
+ }
+}

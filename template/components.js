@@ -820,12 +820,59 @@
       s += `<rect ${r(cx0, cyt, cx1 - cx0, cyb - cyt, .5)} fill="#1b1e23" stroke="#4a515c" stroke-width="3"/>
         <rect ${r(cx0, cyt, cx1 - cx0, cyb - cyt, .5)} fill="url(#gShine)" opacity=".3"/>
         <path d="M${X(cx1) + 2},${Y(40.8) - 1.3 * k} A${1.3 * k},${1.3 * k} 0 0 0 ${X(cx1) + 2},${Y(40.8) + 1.3 * k} Z" fill="#0d0f12" stroke="#4a515c" stroke-width="2"/>`;
+      // c.l_on: the built-in "L" LED (pin 13) is lit: warm glow around it
+      if (c.l_on) s += `<circle cx="${X(27.5)}" cy="${Y(8.4)}" r="${7 * k}" fill="url(#gGlow)"/>
+        <rect ${r(27.5 - .9, 8.4 - .45, 1.8, .9, .15)} fill="#ffe08a" stroke="#ffb000" stroke-width="1.5"/>`;
       // turn upright: landscape (x, y) -> portrait (Lh - y, x)
       const svg = `<g transform="translate(${Lh},0) rotate(90)">${s}</g>`;
       const A = (x, y) => [Lh - Y(y), X(x)];
       return { w: Lh, h: Lw, svg, anchors: {
         body: A(34, 27), usb: A(-3, 15.3), power_jack: A(4, 45.8), chip: A(46.4, 40.8), digital_pins: A(41, 1.3), analog_pins: A(57.1, 52),
         power_pins: A(36.8, 52), reset: A(5.6, 4.6), icsp: A(65.3, 26.6), led_l: A(27.5, 8.4), led_on: A(60.5, 13.2) } };
+    }
+  };
+
+  // ------------------------------------------------------------------ code editor (generic IDE window, no logo or brand)
+  // c.code: the sketch as one string, lines split on "\n" (shown exactly as typed, monospace, simple colouring)
+  // c.hl: optional list of 0-based line numbers to mark with a soft yellow bar
+  // Toolbar: round Verify (check mark) and Upload (arrow) buttons, like the Arduino IDE toolbar.
+  P.code_editor = {
+    name: 'Code editor', fitW: 860, fitH: 700,
+    big(c) {
+      const lines = String(c.code || '').split('\n'), fs = 34, lh = 58, cw = fs * 0.602;
+      const maxLen = Math.max(24, ...lines.map(l => l.length));
+      const gut = 84, padX = 26, top = 168, w = Math.max(760, gut + padX * 2 + maxLen * cw), h = top + lines.length * lh + 40;
+      const hl = new Set(c.hl || []);
+      const KW = /\b(void|int|if|else|for|while|return)\b/g, CONST = /\b(HIGH|LOW|OUTPUT|INPUT|LED_BUILTIN)\b/g;
+      const colour = l => {
+        const ci = l.indexOf('//');
+        const code = ci >= 0 ? l.slice(0, ci) : l, cm = ci >= 0 ? l.slice(ci) : '';
+        let t = esc(code).replace(KW, '<tspan fill="#7fb6e0">$1</tspan>').replace(CONST, '<tspan fill="#f2a65a">$1</tspan>')
+          .replace(/\b(setup|loop|pinMode|digitalWrite)\b/g, '<tspan fill="#FFD400">$1</tspan>');
+        return t + (cm ? `<tspan fill="#6b7686">${esc(cm)}</tspan>` : '');
+      };
+      let s = `<rect x="0" y="0" width="${w}" height="${h}" rx="26" fill="#121821" stroke="#2c3646" stroke-width="4"/>
+        <path d="M26,0 H${w - 26} A26,26 0 0 1 ${w},26 V64 H0 V26 A26,26 0 0 1 26,0 Z" fill="#1c2430"/>
+        ${[34, 70, 106].map(x => `<circle cx="${x}" cy="32" r="11" fill="#3a4557"/>`).join('')}
+        <rect x="0" y="64" width="${w}" height="76" fill="#17202b"/>
+        <line x1="0" y1="140" x2="${w}" y2="140" stroke="#2c3646" stroke-width="3"/>
+        <circle cx="54" cy="102" r="26" fill="#0f7f8c" stroke="#0a5a63" stroke-width="3"/>
+        <path d="M42,102 L51,112 L67,92" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="120" cy="102" r="26" fill="#0f7f8c" stroke="#0a5a63" stroke-width="3"/>
+        <path d="M106,102 H132 M122,91 L133,102 L122,113" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2,140 H${gut - 10} V${h - 2} H26 A24,24 0 0 1 2,${h - 26} Z" fill="#0f141c"/>`;
+      lines.forEach((l, i) => {
+        const y = top + i * lh;
+        if (hl.has(i)) s += `<rect x="${gut - 4}" y="${y - 4}" width="${w - gut - 14}" height="${lh}" rx="10" fill="#FFD400" fill-opacity=".14" stroke="#FFD400" stroke-opacity=".55" stroke-width="2"/>`;
+        s += `<text x="${gut - 26}" y="${y + lh * 0.68}" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="26" fill="#4a5568">${i + 1}</text>
+          <text x="${gut + padX - 10}" y="${y + lh * 0.68}" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="${fs}" fill="#e8edf3" xml:space="preserve">${colour(l)}</text>`;
+      });
+      const find = re => { const i = lines.findIndex(l => re.test(l)); return i < 0 ? 0 : i; };
+      const ly = i => top + i * lh + lh / 2;
+      return { w, h, svg: s, anchors: {
+        body: [w / 2, h / 2], verify: [54, 102], upload: [120, 102],
+        setup: [gut + 200, ly(find(/setup\s*\(/))], loop: [gut + 200, ly(find(/loop\s*\(/))],
+        line0: [w - 40, ly(0)], line1: [w - 40, ly(1)], line2: [w - 40, ly(2)], line3: [w - 40, ly(3)], line4: [w - 40, ly(4)] } };
     }
   };
 
