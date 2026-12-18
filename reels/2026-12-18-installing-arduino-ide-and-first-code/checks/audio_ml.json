@@ -3,9 +3,9 @@
  "issues": [
   {
    "severity": "error",
-   "where": "00:00 - 00:25",
-   "problem": "Lines 1.1 to 2.4 are read twice, and between 00:18 and 00:24, system instructions were read aloud in English ('Now speak only the transcript below...').",
-   "fix": "Remove the false start and the English prompt instructions from 00:00 to 00:24."
+   "where": "00:00 - 00:09",
+   "problem": "The speaker read the system prompt directions aloud before starting the script: 'Read aloud in Malayalam, word for word, as a warm, friendly electronics teacher with a native Kerala accent, saying the English technical words clearly.'",
+   "fix": "Remove the initial prompt reading from 00:00 to 00:09 so the audio begins directly with line 1.1."
   }
  ],
  "ok": false,
