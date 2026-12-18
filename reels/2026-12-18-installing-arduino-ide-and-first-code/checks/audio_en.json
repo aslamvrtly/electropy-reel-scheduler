@@ -1,7 +1,14 @@
 {
- "verdict": "pass",
- "issues": [],
- "ok": true,
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "2.4",
+   "problem": "The speaker said 'Mac' instead of 'macOS'.",
+   "fix": "Pronounce 'macOS' as written in the script."
+  }
+ ],
+ "ok": false,
  "model": [
   "gemini-flash-latest",
   "gemini-pro-latest",

@@ -3,9 +3,9 @@
  "issues": [
   {
    "severity": "error",
-   "where": "00:00 - 00:22",
-   "problem": "The recording contains a false take of lines 1.1-2.4 followed by the AI reading prompt instructions aloud in English ('Now speak only the transcript below, word for word...'), before restarting the script at 00:23.",
-   "fix": "Cut the audio from 00:00 to 00:22 so the voiceover begins cleanly with the proper take at 00:23."
+   "where": "00:00 - 00:25",
+   "problem": "Lines 1.1 to 2.4 are read twice, and between 00:18 and 00:24, system instructions were read aloud in English ('Now speak only the transcript below...').",
+   "fix": "Remove the false start and the English prompt instructions from 00:00 to 00:24."
   }
  ],
  "ok": false,

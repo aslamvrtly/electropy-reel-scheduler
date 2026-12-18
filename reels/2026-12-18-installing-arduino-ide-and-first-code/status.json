@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-18T00:48:54+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": false,
+  "audio_check_ml": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "en audio: 2.4: The speaker said 'Mac' instead of 'macOS'.",
+  "ml audio: 00:00 - 00:25: Lines 1.1 to 2.4 are read twice, and between 00:18 and 00:24, system instructions were read aloud in English ('Now speak only the transcript below...')."
+ ]
+}
