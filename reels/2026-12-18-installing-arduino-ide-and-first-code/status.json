@@ -1,0 +1,13 @@
+{
+ "at": "2026-12-18T01:01:40+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": true
+ },
+ "posts": {},
+ "status": "failed",
+ "reasons": [
+  "ml voice failed: KeyError: 'content'"
+ ]
+}
