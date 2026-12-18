@@ -24,6 +24,10 @@ def director_notes():
     return t.split("--- TTS DIRECTOR NOTES ---", 1)[1].strip()
 
 
+class NoAudio(RuntimeError):
+    pass
+
+
 def gemini_tts(text, voice, model, key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     prompt = ("STYLE NOTES (for how to speak; never read these aloud):\n" + director_notes() +
@@ -41,10 +45,11 @@ def gemini_tts(text, voice, model, key):
             last = f"{r.status_code} {r.text[:200]}"
             wait = 30 * (attempt + 1); print(f"Gemini TTS {r.status_code}, retry in {wait}s"); time.sleep(wait); continue
         r.raise_for_status()
-        for part in r.json()["candidates"][0]["content"]["parts"]:
+        cand = (r.json().get("candidates") or [{}])[0]
+        for part in (cand.get("content") or {}).get("parts", []):
             if "inlineData" in part:
                 return base64.b64decode(part["inlineData"]["data"])
-        raise RuntimeError("Gemini TTS returned no audio")
+        raise NoAudio(f"Gemini TTS returned no audio (finishReason {cand.get('finishReason')})")
     raise RuntimeError(f"Gemini TTS failed after retries: {last}")
 
 
@@ -113,6 +118,8 @@ def main():
                     break
             except requests.HTTPError as e:
                 last = f"{m}: {e} {e.response.text[:300] if e.response is not None else ''}"; print("TTS model refused:", last)
+            except NoAudio as e:
+                last = f"{m}: {e}"; print("TTS model gave no audio:", last)
         if pcm is None:
             raise RuntimeError(f"no usable voice take: {last}")
     raw = out / "voice_raw.wav"
