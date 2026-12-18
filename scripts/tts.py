@@ -31,15 +31,14 @@ class NoAudio(RuntimeError):
 def short_style(text):
     """One-line direction, used when a take with the full notes came out far too long (notes read aloud)."""
     if re.search(r"[\u0d00-\u0d7f]", text):
-        return ("Read aloud in Malayalam, word for word, as a warm, friendly electronics teacher with a native Kerala "
-                "accent, saying the English technical words clearly:")
+        return ""   # Malayalam: even a one-line English direction got read aloud, so send the bare transcript
     return "Read aloud, word for word, as a warm, friendly electronics teacher with a clear Indian English accent:"
 
 
 def gemini_tts(text, voice, model, key, short=False):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     if short:
-        prompt = short_style(text) + "\n\n" + text
+        prompt = (short_style(text) + "\n\n" + text) if short_style(text) else text
     else:
         prompt = ("STYLE NOTES (for how to speak; never read these aloud):\n" + director_notes() +
                   "\n\nNow speak ONLY the transcript below, word for word, starting with its first word. "
