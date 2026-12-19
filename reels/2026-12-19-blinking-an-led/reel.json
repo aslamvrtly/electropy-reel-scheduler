@@ -1,0 +1,443 @@
+{
+ "date": "2026-12-19",
+ "sheet_row": 36,
+ "chapter": 35,
+ "topic": "Your First Project – Blinking an LED",
+ "publish_at": "2026-12-19T19:00:00+05:30",
+ "title": {
+  "en": "Your First Arduino Project: Blink an LED | Electronics Chapter 35",
+  "ml": "ആദ്യത്തെ Arduino project: LED blink ചെയ്യിക്കാം | Electronics Chapter 35"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "The Arduino Uno has a built-in LED (marked L) connected to digital pin 13; the Blink example uses it, so no extra parts are needed to see it blink.",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+    "https://courses.ideate.cmu.edu/16-223/f2016/text/lib/Blink.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "delay() pauses the program for the amount of time, in milliseconds, given as its parameter; 1000 milliseconds is 1 second.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://courses.ideate.cmu.edu/16-223/f2016/text/lib/Blink.html",
+    "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/23%3A_Bits_and_Pieces__delay()/23.1%3A_delay()"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The Blink sketch sets pin 13 as an OUTPUT in setup(), then in loop() writes pin 13 HIGH (LED on), delay(1000), writes it LOW (LED off), delay(1000): the LED is on for one second, then off for one second, repeatedly.",
+   "sources": [
+    "https://courses.ideate.cmu.edu/16-223/f2016/text/lib/Blink.html",
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "On the Uno, digitalWrite HIGH puts 5 V on the pin (supplying the LED anode) and LOW takes the pin back to 0 V (ground).",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The loop() function runs again and again: after it finishes its commands it immediately starts again, until the board is powered off.",
+   "sources": [
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+    "https://learn.illuminations.mit.edu/chapter/blink",
+    "https://www.hackster.io/glowascii/led-blinkies-arduino-basics-9a1bbb"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Clicking Upload in the Arduino IDE sends the sketch to the board over USB (covered in the previous chapter); USB = Universal Serial Bus, LED = Light Emitting Diode, GND = Ground.",
+   "sources": [
+    "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE",
+    "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/04_basic_upload.html",
+    "glossary.json"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "To blink an external LED, connect a 220 ohm resistor in series with it from the digital pin (pin 13 in the Arduino Blink example): the LED's long leg (anode, positive) goes to the resistor on the pin side and its short leg (cathode, negative) goes to GND.",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "The resistor in series limits the current through the LED; without one the LED can burn out.",
+   "sources": [
+    "https://learn.adafruit.com/adafruit-arduino-lesson-2-leds.md?view=all",
+    "https://www.hackster.io/glowascii/led-blinkies-arduino-basics-9a1bbb",
+    "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "A smaller delay value makes the LED blink faster; changing 1000 to 500 makes it blink twice as fast.",
+   "sources": [
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+    "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "pinMode() configures a digital pin to behave either as an INPUT or an OUTPUT, so Arduino pins can also read signals, not only switch things on.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/raw/",
+    "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/21:_Bits_and_Pieces__pinMode()/21.1:_pinMode()",
+    "https://docs.arduino.cc:443/learn/microcontrollers/digital-pins"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "Can it **blink**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1",
+     "l_on": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "led_l",
+      "text": "L LED",
+      "side": "right",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Your board's tiny LED is glowing.",
+    "But can you make it BLINK?",
+    "<short pause> The secret is one small command."
+   ],
+   "ml": [
+    "നിങ്ങളുടെ board-ലെ ചെറിയ LED തെളിഞ്ഞു നിൽക്കുന്നു.",
+    "പക്ഷേ അതിനെ BLINK ചെയ്യിക്കാൻ പറ്റുമോ?",
+    "<short pause> അതിന്റെ secret ഒരു ചെറിയ command ആണ്."
+   ]
+  },
+  {
+   "heading": "The **secret**: delay",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}",
+     "hl": [
+      6,
+      8
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "It's called DELAY.",
+    "It pauses the program",
+    "for a number of milliseconds.",
+    "1000 milliseconds is one second."
+   ],
+   "ml": [
+    "അതിന്റെ പേര് DELAY.",
+    "അത് program-നെ കുറച്ച് നേരം നിർത്തി വെക്കും,",
+    "എത്ര milliseconds എന്ന് നമ്മൾ പറയുന്നത്ര.",
+    "1000 milliseconds എന്നാൽ ഒരു second."
+   ]
+  },
+  {
+   "heading": "Step one: **on**",
+   "facts": [
+    "f3",
+    "f4"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}",
+     "hl": [
+      5,
+      6
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Inside loop, write pin 13 HIGH.",
+    "That puts 5 volts on the pin,",
+    "so the LED turns on.",
+    "Then wait 1000 milliseconds."
+   ],
+   "ml": [
+    "loop-ന്റെ ഉള്ളിൽ pin 13-നെ HIGH ആക്കുക.",
+    "അപ്പോൾ pin-ൽ 5 volt വരും,",
+    "അതുകൊണ്ട് LED on ആകും.",
+    "എന്നിട്ട് 1000 milliseconds wait ചെയ്യുക."
+   ]
+  },
+  {
+   "heading": "Step two: **off**",
+   "facts": [
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}",
+     "hl": [
+      7,
+      8
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Now write it LOW, 0 volts,",
+    "so the LED turns off.",
+    "Wait another second,",
+    "and loop starts all over again."
+   ],
+   "ml": [
+    "ഇനി അതിനെ LOW ആക്കുക, 0 volt,",
+    "അപ്പോൾ LED off ആകും.",
+    "ഒരു second കൂടി wait ചെയ്യുക,",
+    "പിന്നെ loop വീണ്ടും ആദ്യം മുതൽ തുടങ്ങും."
+   ]
+  },
+  {
+   "heading": "It **blinks**!",
+   "facts": [
+    "f1",
+    "f3",
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1",
+     "l_on": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "usb",
+      "text": "Code in via USB",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "led_l",
+      "text": "L LED on pin 13",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Click upload and watch.",
+    "On for one second, off for one second,",
+    "again and again.",
+    "Your LED BLINKS!"
+   ],
+   "ml": [
+    "Upload click ചെയ്ത് നോക്കൂ.",
+    "ഒരു second on, ഒരു second off,",
+    "വീണ്ടും വീണ്ടും.",
+    "നിങ്ങളുടെ LED BLINK ചെയ്യുന്നു!"
+   ]
+  },
+  {
+   "heading": "Add a **bigger** LED",
+   "facts": [
+    "f7",
+    "f8",
+    "f6"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 220,
+       "tolerance": 5,
+       "standard": "E12"
+      },
+      "name": "220 Ω resistor",
+      "at": 2
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "vf": 2.0,
+       "imax": 0.02
+      },
+      "name": "LED",
+      "at": 0
+     }
+    ],
+    "symbols": false
+   },
+   "en": [
+    "Want to blink your own LED?",
+    "Connect it to pin 13",
+    "through a 220 ohm RESISTOR,",
+    "long leg on the pin side,",
+    "short leg to GND.",
+    "The resistor limits the current."
+   ],
+   "ml": [
+    "സ്വന്തമായി ഒരു LED blink ചെയ്യിക്കണോ?",
+    "അതിനെ pin 13-ലേക്ക് connect ചെയ്യുക,",
+    "ഒരു 220 ohm RESISTOR വഴി.",
+    "നീളമുള്ള leg pin-ന്റെ ഭാഗത്ത്,",
+    "ചെറിയ leg GND-ലേക്ക്.",
+    "Resistor current-നെ limit ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Make it **faster**",
+   "facts": [
+    "f9"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}",
+     "hl": [
+      6,
+      8
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Want a faster blink?",
+    "Make the number smaller.",
+    "Change 1000 to 500,",
+    "and it blinks twice as fast."
+   ],
+   "ml": [
+    "Blink കൂടുതൽ fast ആക്കണോ?",
+    "Number ചെറുതാക്കുക.",
+    "1000 മാറ്റി 500 ആക്കുക,",
+    "അപ്പോൾ ഇരട്ടി speed-ൽ blink ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f3",
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "**HIGH**, wait, **LOW**, wait, repeat"
+   },
+   "en": [
+    "So remember: HIGH, wait,",
+    "LOW, wait, and loop repeats it."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: HIGH, wait,",
+    "LOW, wait, loop അത് ആവർത്തിക്കും."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f10"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "Digital **input** and output",
+    "cta_at": 2
+   },
+   "en": [
+    "Pins can switch things on. But can they LISTEN?",
+    "Find out in the next episode.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "Pins-ന് കാര്യങ്ങൾ on ആക്കാം. പക്ഷേ അവയ്ക്ക് LISTEN ചെയ്യാൻ പറ്റുമോ?",
+    "അടുത്ത episode-ൽ കാണാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "Make your LED",
+  "title": "Blink!",
+  "subtitle": "Your first Arduino project",
+  "hero": [
+   {
+    "kind": "arduino_uno",
+    "id": "a1",
+    "l_on": true
+   },
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "Your Arduino's LED is on. Can you make it blink? 💡\n\nThe secret is delay(), which pauses the program for a number of milliseconds (1000 ms = 1 second). In loop, write pin 13 HIGH (5 V, LED on), wait 1000 ms, write it LOW (0 V, LED off), wait again, and loop repeats it. Upload, and the L LED on pin 13 blinks. Want your own LED? Connect it to pin 13 through a 220 ohm resistor, long leg on the pin side, short leg to GND. Change 1000 to 500 and it blinks twice as fast ⚡\n\nChapter 35 of learning electronics from zero. Next up: digital input and output ✨",
+  "ml": "നിങ്ങളുടെ Arduino-യിലെ LED on ആണ്. അതിനെ blink ചെയ്യിക്കാമോ? 💡\n\nSecret ആണ് delay(): അത് program-നെ കുറച്ച് milliseconds നിർത്തി വെക്കും (1000 ms = 1 second). loop-ൽ pin 13 HIGH ആക്കുക (5 V, LED on), 1000 ms wait, പിന്നെ LOW (0 V, LED off), വീണ്ടും wait, loop അത് ആവർത്തിക്കും. Upload ചെയ്താൽ pin 13-ലെ L LED blink ചെയ്യും. സ്വന്തം LED വേണോ? ഒരു 220 ohm resistor വഴി pin 13-ലേക്ക് connect ചെയ്യുക, നീളമുള്ള leg pin-ന്റെ ഭാഗത്ത്, ചെറിയ leg GND-ലേക്ക്. 1000 മാറ്റി 500 ആക്കിയാൽ ഇരട്ടി speed-ൽ blink ചെയ്യും ⚡\n\nElectronics zero-യിൽ നിന്ന്: Chapter 35. അടുത്തത്: digital input and output ✨"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#ledblink",
+   "#arduinoproject",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#ledblink",
+   "#electropy"
+  ]
+ }
+}

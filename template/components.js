@@ -848,7 +848,7 @@
         const ci = l.indexOf('//');
         const code = ci >= 0 ? l.slice(0, ci) : l, cm = ci >= 0 ? l.slice(ci) : '';
         let t = esc(code).replace(KW, '<tspan fill="#7fb6e0">$1</tspan>').replace(CONST, '<tspan fill="#f2a65a">$1</tspan>')
-          .replace(/\b(setup|loop|pinMode|digitalWrite)\b/g, '<tspan fill="#FFD400">$1</tspan>');
+          .replace(/\b(setup|loop|pinMode|digitalWrite|delay)\b/g, '<tspan fill="#FFD400">$1</tspan>');
         return t + (cm ? `<tspan fill="#6b7686">${esc(cm)}</tspan>` : '');
       };
       let s = `<rect x="0" y="0" width="${w}" height="${h}" rx="26" fill="#121821" stroke="#2c3646" stroke-width="4"/>

@@ -1,0 +1,22 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "checked_sources": [
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+  "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+  "https://courses.ideate.cmu.edu/16-223/f2016/text/lib/Blink.html",
+  "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/",
+  "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/23%3A_Bits_and_Pieces__delay()/23.1%3A_delay()",
+  "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst",
+  "https://learn.adafruit.com/adafruit-arduino-lesson-2-leds.md?view=all",
+  "https://www.hackster.io/glowascii/led-blinkies-arduino-basics-9a1bbb",
+  "https://learn.illuminations.mit.edu/chapter/blink",
+  "https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/raw/",
+  "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/21:_Bits_and_Pieces__pinMode()/21.1:_pinMode()",
+  "https://docs.arduino.cc:443/learn/microcontrollers/digital-pins (fetched, page content empty; f10 backed by the two pinMode sources)",
+  "https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE (fetch blocked; listed in web search for uploading a sketch; f6 is a recap of chapter 34)",
+  "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/arduino_start/04_basic_upload.html (fetch blocked)",
+  "glossary.json (USB, LED, GND expansions)"
+ ]
+}
