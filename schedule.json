@@ -269,7 +269,7 @@
    "date": "2026-12-18",
    "topic": "Installing Arduino IDE and Writing Your First Code",
    "post_time": "17:00",
-   "status": "Failed: ml voice failed:     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head",
+   "status": "Uploaded",
    "chapter": 34
   },
   {
@@ -277,7 +277,7 @@
    "date": "2026-12-19",
    "topic": "Your First Project – Blinking an LED",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 35
   },
   {
@@ -801,5 +801,5 @@
    "chapter": 100
   }
  ],
- "synced_at": "2026-12-18T01:52:32+00:00"
+ "synced_at": "2026-12-19T01:48:34+00:00"
 }
