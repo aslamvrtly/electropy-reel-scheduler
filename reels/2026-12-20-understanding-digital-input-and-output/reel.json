@@ -284,13 +284,13 @@
     "symbol_at": 2
    },
    "en": [
-    "Now wire a button from pin 2 to GND.",
+    "Now wire a button from pin 2 to ground.",
     "Released, the pin reads HIGH.",
     "Pressed, it reads LOW.",
     "No more random readings!"
    ],
    "ml": [
-    "ഇനി pin 2-ൽ നിന്ന് GND-ലേക്ക് ഒരു button connect ചെയ്യുക.",
+    "ഇനി pin 2-ൽ നിന്ന് ground-ലേക്ക് ഒരു button connect ചെയ്യുക.",
     "Button വിട്ടാൽ pin HIGH read ചെയ്യും.",
     "Press ചെയ്താൽ LOW read ചെയ്യും.",
     "ഇനി random readings ഇല്ല!"

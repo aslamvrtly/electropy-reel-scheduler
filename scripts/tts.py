@@ -121,7 +121,7 @@ def main():
                     got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"], short=short)
                     secs = len(got) / 2 / RATE
                     print(f"TTS model {m}, take {take + 1}{' (short style prompt)' if short else ''}: {secs:.1f}s (script suggests about {expect:.0f}s)")
-                    if 0.6 * expect <= secs <= 1.5 * expect:  # current Gemini voices read ~1.3-1.4x the estimate
+                    if 0.6 * expect <= secs <= 1.35 * expect:
                         pcm = got; break
                     last = f"take {take + 1} was {secs:.0f}s for a script of about {expect:.0f}s"
                     if secs > 1.8 * expect:
