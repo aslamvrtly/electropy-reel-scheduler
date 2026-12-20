@@ -1,7 +1,20 @@
 {
- "verdict": "pass",
- "issues": [],
- "ok": true,
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "00:00 - 00:06",
+   "problem": "The prompt instruction ('Read aloud word for word as a warm, friendly electronics teacher with a clear Indian English accent.') was spoken aloud before the script began.",
+   "fix": "Remove the spoken prompt instructions at the beginning."
+  },
+  {
+   "severity": "error",
+   "where": "00:35",
+   "problem": "The stage direction tag '<short pause>' was read aloud as words ('Short pause').",
+   "fix": "Omit saying 'short pause' aloud and replace it with an actual brief pause."
+  }
+ ],
+ "ok": false,
  "model": [
   "gemini-flash-latest",
   "gemini-pro-latest",
