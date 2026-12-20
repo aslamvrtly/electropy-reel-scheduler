@@ -1,7 +1,14 @@
 {
- "verdict": "pass",
- "issues": [],
- "ok": true,
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "line 1.2",
+   "problem": "The spoken word 'read ചെയ്യും' does not match the script 'read ചെയ്യാം'.",
+   "fix": "Pronounce 'read ചെയ്യാം' as written in the script."
+  }
+ ],
+ "ok": false,
  "model": [
   "gemini-flash-latest",
   "gemini-pro-latest",

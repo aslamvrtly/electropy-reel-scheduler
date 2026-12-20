@@ -1,15 +1,76 @@
 {
- "at": "2026-12-20T01:13:00+00:00",
+ "at": "2026-12-20T01:27:00+00:00",
  "layers": {
   "code_checks_and_independent_review": true,
   "gemini_review": true,
   "audio_check_en": false,
-  "audio_check_ml": true
+  "audio_check_ml": false
  },
- "posts": {},
- "status": "held",
+ "posts": {
+  "en": {
+   "status": "uploaded",
+   "duplicate": false,
+   "posts": [
+    {
+     "id": "e7f5b35262",
+     "platform": "Instagram",
+     "username": "electropy_",
+     "status": "scheduled",
+     "at_iso": "2026-12-20T13:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "c5d0ae4acf",
+     "platform": "Facebook",
+     "username": "Electropy",
+     "status": "scheduled",
+     "at_iso": "2026-12-20T13:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "7b3db145c4",
+     "platform": "YouTube",
+     "username": "Electropy",
+     "status": "scheduled",
+     "at_iso": "2026-12-20T13:30:00Z",
+     "error": ""
+    }
+   ]
+  },
+  "ml": {
+   "status": "uploaded",
+   "duplicate": false,
+   "posts": [
+    {
+     "id": "54ed21630f",
+     "platform": "Instagram",
+     "username": "electropy.malayalam",
+     "status": "scheduled",
+     "at_iso": "2026-12-20T13:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "de173258f5",
+     "platform": "Facebook",
+     "username": "Electropy Malayalam",
+     "status": "scheduled",
+     "at_iso": "2026-12-20T13:30:00Z",
+     "error": ""
+    },
+    {
+     "id": "c300b08a96",
+     "platform": "YouTube",
+     "username": "Electropy Malayalam",
+     "status": "scheduled",
+     "at_iso": "2026-12-20T13:30:00Z",
+     "error": ""
+    }
+   ]
+  }
+ },
+ "status": "uploaded",
  "reasons": [
-  "en audio: 00:00 - 00:06: The prompt instruction ('Read aloud word for word as a warm, friendly electronics teacher with a clear Indian English accent.') was spoken aloud before the script began.",
-  "en audio: 00:35: The stage direction tag '<short pause>' was read aloud as words ('Short pause')."
+  "en audio: 01:08: The speaker says 'Electropair' instead of 'Electropy'.",
+  "ml audio: line 1.2: The spoken word 'read ചെയ്യും' does not match the script 'read ചെയ്യാം'."
  ]
 }
