@@ -1,0 +1,36 @@
+{
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "9.4",
+   "problem": "\"Electropy\" was mispronounced/misread as \"Electropidi\" (ഇലക്ട്രോപിഡി).",
+   "fix": "Pronounce \"Electropy\" correctly (e.g., ഇലക്ട്രോപ്പി / ഇലക്ട്രോപൈ) without the 'd' sound."
+  }
+ ],
+ "ok": false,
+ "model": [
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-4-helium",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-omni-flash-preview",
+  "gemini-helium",
+  "gemini-transcribe-1"
+ ]
+}
