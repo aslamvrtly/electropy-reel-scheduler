@@ -1,0 +1,389 @@
+{
+ "date": "2026-12-20",
+ "sheet_row": 37,
+ "chapter": 36,
+ "topic": "Understanding Digital Input and Output",
+ "publish_at": "2026-12-20T19:00:00+05:30",
+ "title": {
+  "en": "Digital Input and Output: Why a Pin Reads Random Values | Electronics Chapter 36",
+  "ml": "Digital Input and Output: Pin എന്തിന് random ആയി read ചെയ്യുന്നു? | Electronics Chapter 36"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A digital pin has only two states, HIGH and LOW. On 5 V boards such as the Arduino Uno, a pin set as OUTPUT and written HIGH is at 5 volts; written LOW it is at 0 volts (ground, GND).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/",
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "pinMode() configures a pin as INPUT or OUTPUT; digitalWrite() writes HIGH or LOW to an output pin; digitalRead() reads an input pin and returns HIGH or LOW. Pin 13 drives the built-in LED in the Blink example from the previous chapter.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html",
+    "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides_sp17/arduino-io.pdf",
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/raw/",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "For a pin set as INPUT on 5 V boards, digitalRead reports HIGH when a voltage greater than 3.0 V (3 volts) is present at the pin and LOW when a voltage less than 1.5 V is present; between 1.5 V and 3 V is undefined.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/",
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "A pin set as INPUT with nothing connected is 'floating': it picks up electrical noise/interference from its surroundings and can read HIGH or LOW at random (unpredictable results).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/variables/constants/inputOutputPullup/raw/",
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html",
+    "https://www.baldengineer.com/arduino-internal-pull-up-resistor-tutorial.html",
+    "https://dev.to/_0c004e5fde78250aee362/why-your-arduino-input-feels-wrong-when-it-should-work-koi",
+    "https://roboticsbackend.com/?p=2756"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The INPUT_PULLUP mode turns on a pull-up resistor built into the ATmega microcontroller, which pulls the input pin to a HIGH reading unless external circuitry pulls it LOW.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/variables/constants/inputOutputPullup/raw/",
+    "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/",
+    "https://wiki-content.arduino.cc/en/Tutorial/DigitalInputPullup",
+    "https://www.baldengineer.com/arduino-internal-pull-up-resistor-tutorial.html"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "With pinMode(2, INPUT_PULLUP) and a pushbutton between pin 2 and ground (GND), digitalRead(2) gives HIGH when the button is open (released) and LOW when it is pressed, because pressing connects the pin to ground.",
+   "sources": [
+    "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/InputPullupSerial/InputPullupSerial.md",
+    "https://wiki-content.arduino.cc/en/Tutorial/DigitalInputPullup",
+    "https://docs.sunfounder.com/projects/vincent-kit/en/latest/arduino/1.9_digital_input_pull-up.html",
+    "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides_sp17/arduino-io.pdf"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "Next chapter: analog input. analogRead reads a voltage on the analog pins as a range of values, not just HIGH or LOW.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "The **mystery** pin",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "Nothing connected",
+      "side": "right",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "This Arduino pin has nothing connected.",
+    "Yet it can read HIGH, then LOW,",
+    "at random. <short pause> Why?"
+   ],
+   "ml": [
+    "ഈ Arduino pin-ൽ ഒന്നും connect ചെയ്തിട്ടില്ല.",
+    "എന്നിട്ടും അത് HIGH-ഉം LOW-ഉം മാറി മാറി read ചെയ്യാം,",
+    "random ആയി. <short pause> എന്തുകൊണ്ട്?"
+   ]
+  },
+  {
+   "heading": "Only **two** states",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "HIGH",
+     "points": [
+      "5 V on the Uno"
+     ],
+     "at": 1
+    },
+    "right": {
+     "title": "LOW",
+     "points": [
+      "0 V, like GND"
+     ],
+     "at": 2
+    }
+   },
+   "en": [
+    "Digital pins know only two states.",
+    "HIGH is 5 volts on the Uno,",
+    "and LOW is 0 volts."
+   ],
+   "ml": [
+    "Digital pins-ന് രണ്ട് states മാത്രമേ അറിയൂ.",
+    "HIGH എന്നാൽ Uno-യിൽ 5 volt,",
+    "LOW എന്നാൽ 0 volt."
+   ]
+  },
+  {
+   "heading": "Output **speaks**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n}",
+     "hl": [
+      1,
+      5
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Set a pin as OUTPUT,",
+    "and it SPEAKS.",
+    "digitalWrite puts 5 volts or 0 volts",
+    "on the pin."
+   ],
+   "ml": [
+    "ഒരു pin-നെ OUTPUT ആക്കിയാൽ,",
+    "അത് SPEAK ചെയ്യും.",
+    "digitalWrite 5 volt അല്ലെങ്കിൽ 0 volt",
+    "pin-ന് കൊടുക്കും."
+   ]
+  },
+  {
+   "heading": "Input **listens**",
+   "facts": [
+    "f2",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(2, INPUT);\n}\n\nvoid loop() {\n  int state = digitalRead(2);\n}",
+     "hl": [
+      1,
+      5
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Set a pin as INPUT,",
+    "and it LISTENS.",
+    "digitalRead checks its voltage.",
+    "Above 3 volts, it reads HIGH.",
+    "Below 1.5 volts, it reads LOW."
+   ],
+   "ml": [
+    "ഒരു pin-നെ INPUT ആക്കിയാൽ,",
+    "അത് LISTEN ചെയ്യും.",
+    "digitalRead അതിലെ voltage check ചെയ്യും.",
+    "3 volt-ന് മുകളിൽ ആണെങ്കിൽ HIGH.",
+    "1.5 volt-ന് താഴെ ആണെങ്കിൽ LOW."
+   ]
+  },
+  {
+   "heading": "The **twist**",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "Floating input",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "<short pause> But here's the twist.",
+    "An input with nothing connected",
+    "is FLOATING.",
+    "It picks up electrical noise,",
+    "so its reading jumps at random."
+   ],
+   "ml": [
+    "<short pause> പക്ഷേ ഇവിടെയാണ് twist.",
+    "ഒന്നും connect ചെയ്യാത്ത ഒരു input",
+    "FLOATING ആണ്.",
+    "അത് electrical noise പിടിച്ചെടുക്കും,",
+    "അതുകൊണ്ട് reading random ആയി മാറിക്കൊണ്ടിരിക്കും."
+   ]
+  },
+  {
+   "heading": "The **fix**: pull-up",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int state = digitalRead(2);\n}",
+     "hl": [
+      1
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "The fix is a PULL-UP resistor.",
+    "Choose input pullup mode,",
+    "and a resistor inside the chip",
+    "pulls the pin up to HIGH."
+   ],
+   "ml": [
+    "ഇതിന്റെ fix ആണ് PULL-UP resistor.",
+    "input pullup mode select ചെയ്യുക,",
+    "അപ്പോൾ chip-ന്റെ ഉള്ളിലെ ഒരു resistor",
+    "pin-നെ HIGH-ലേക്ക് pull up ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "button",
+     "id": "s1",
+     "pressed": true
+    },
+    "symbol_at": 2
+   },
+   "en": [
+    "Now wire a button from pin 2 to GND.",
+    "Released, the pin reads HIGH.",
+    "Pressed, it reads LOW.",
+    "No more random readings!"
+   ],
+   "ml": [
+    "ഇനി pin 2-ൽ നിന്ന് GND-ലേക്ക് ഒരു button connect ചെയ്യുക.",
+    "Button വിട്ടാൽ pin HIGH read ചെയ്യും.",
+    "Press ചെയ്താൽ LOW read ചെയ്യും.",
+    "ഇനി random readings ഇല്ല!"
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f2",
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Output **speaks**, input **listens**"
+   },
+   "en": [
+    "So remember: output speaks, input listens,",
+    "and a lonely input needs a pull-up."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: output speak ചെയ്യും, input listen ചെയ്യും,",
+    "ഒന്നും connect ചെയ്യാത്ത input-ന് ഒരു pull-up വേണം."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f7"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "Understanding **analog** input",
+    "cta_at": 3
+   },
+   "en": [
+    "But what about signals in between,",
+    "not just HIGH or LOW?",
+    "Find out in the next episode.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "പക്ഷേ HIGH-ഉം LOW-ഉം അല്ലാത്ത,",
+    "ഇടയിലുള്ള signals ആയാലോ?",
+    "അടുത്ത episode-ൽ കാണാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "Why does this pin",
+  "title": "Go Random?",
+  "subtitle": "Digital input and output explained",
+  "hero": [
+   {
+    "kind": "arduino_uno",
+    "id": "a1"
+   },
+   {
+    "kind": "button",
+    "id": "s1"
+   }
+  ]
+ },
+ "caption": {
+  "en": "This Arduino pin has nothing connected, yet it can read HIGH, then LOW, at random. Why? 🤔\n\nDigital pins know only two states: HIGH (5 V on the Uno) and LOW (0 V). As an OUTPUT, a pin speaks: digitalWrite puts 5 V or 0 V on it. As an INPUT, it listens: digitalRead gives HIGH above 3 V and LOW below 1.5 V. But an input with nothing connected is floating, picks up electrical noise and jumps at random. The fix is a pull-up resistor: INPUT_PULLUP turns on one inside the chip. Wire a button from pin 2 to GND, and it reads HIGH when released, LOW when pressed ✅\n\nChapter 36 of learning electronics from zero. Next up: analog input ✨",
+  "ml": "ഈ Arduino pin-ൽ ഒന്നും connect ചെയ്തിട്ടില്ല, എന്നിട്ടും അത് HIGH-ഉം LOW-ഉം random ആയി read ചെയ്യാം. എന്തുകൊണ്ട്? 🤔\n\nDigital pins-ന് രണ്ട് states മാത്രം: HIGH (Uno-യിൽ 5 V), LOW (0 V). OUTPUT ആയാൽ pin speak ചെയ്യും: digitalWrite 5 V അല്ലെങ്കിൽ 0 V കൊടുക്കും. INPUT ആയാൽ listen ചെയ്യും: 3 V-ന് മുകളിൽ HIGH, 1.5 V-ന് താഴെ LOW. പക്ഷേ ഒന്നും connect ചെയ്യാത്ത input floating ആണ്, electrical noise പിടിച്ചെടുത്ത് random ആയി മാറും. Fix: pull-up resistor. INPUT_PULLUP chip-ന്റെ ഉള്ളിലെ resistor on ആക്കും. Pin 2-ൽ നിന്ന് GND-ലേക്ക് ഒരു button വെച്ചാൽ, വിട്ടാൽ HIGH, press ചെയ്താൽ LOW ✅\n\nElectronics zero-യിൽ നിന്ന്: Chapter 36. അടുത്തത്: analog input ✨"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#learnelectronics",
+   "#electronicsforbeginners",
+   "#arduino",
+   "#digitalinput",
+   "#pullupresistor",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#learnelectronics",
+   "#kerala",
+   "#arduino",
+   "#digitalinput",
+   "#electropy"
+  ]
+ }
+}

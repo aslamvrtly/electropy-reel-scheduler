@@ -1,0 +1,28 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Non-blocking: f7's second source (makeabilitylab buttons page) does not mention analogRead. The claim is backed by the Arduino analogRead reference (raw variant fetched: returns 0-1023 on the Uno, proportional to 0-5 V) and wiki-content ReadAnalogVoltage. Consider swapping that URL for the ReadAnalogVoltage page.",
+  "Non-blocking: scene 6/8 present the pull-up as 'the fix'. The Arduino reference says a pull-up OR pull-down works. On the Uno only an internal pull-up exists, so this is an acceptable simplification and not false.",
+  "Non-blocking: scene 7 draws the button pressed for the whole scene while line 1 talks about the released state. Not wrong, just a small visual/voice timing mismatch.",
+  "Not fetched (permission prompt timed out): docs.arduino.cc pinMode raw, docs.arduino.cc analogRead (non-raw; raw variant fetched instead). dev.to and roboticsbackend f4 sources not opened; f4 is fully backed by Arduino INPUT_PULLUP reference, makeabilitylab and baldengineer.",
+  "verify.py --no-review: OK, no errors (only the missing review.json warning)."
+ ],
+ "checked_sources": [
+  "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/ (HIGH >3.0 V, LOW <1.5 V on 5 V boards; OUTPUT HIGH 5 V, LOW 0 V; INPUT_PULLUP reads HIGH unless pulled LOW)",
+  "https://docs.arduino.cc/language-reference/en/variables/constants/inputOutputPullup/raw/ (floating input gives unpredictable results; internal pull-ups via INPUT_PULLUP)",
+  "https://makeabilitylab.github.io/physcomp/arduino/buttons.html (floating pin acts like an antenna, randomly oscillates HIGH/LOW; 3 V / 1.5 V thresholds, 1.5-3 V undefined; pinMode/digitalRead/digitalWrite definitions)",
+  "https://www.baldengineer.com/arduino-internal-pull-up-resistor-tutorial.html (floating pin, environmental noise, random HIGH/LOW; pull-ups built into the ATmega)",
+  "https://wiki-content.arduino.cc/en/Tutorial/DigitalInputPullup (button between pin 2 and ground; HIGH when open, LOW when closed; internal 20K pulled to 5 V)",
+  "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/InputPullupSerial/InputPullupSerial.md (pin 2 to button to ground; HIGH open, LOW pressed because ground connection completed)",
+  "https://docs.sunfounder.com/projects/vincent-kit/en/latest/arduino/1.9_digital_input_pull-up.html (INPUT_PULLUP on pin 2; not pressed HIGH, pressed LOW)",
+  "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides_sp17/arduino-io.pdf (pinMode/digitalWrite/digitalRead; INPUT_PULLUP; closed switch to ground reads LOW)",
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink (built-in LED on D13 for UNO; HIGH supplies 5 V, LOW back to 0 V)",
+  "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/ (OUTPUT: 5 V for HIGH, 0 V (ground) for LOW)",
+  "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/ (0-1023 on Uno for 0-5 V)",
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/ReadAnalogVoltage (analogRead returns 0-1023 proportional to voltage)",
+  "glossary.json (GND = Ground; no other abbreviations used)",
+  "config.json (CTA lines match exactly in both languages)"
+ ]
+}

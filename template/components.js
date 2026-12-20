@@ -843,12 +843,12 @@
       const maxLen = Math.max(24, ...lines.map(l => l.length));
       const gut = 84, padX = 26, top = 168, w = Math.max(760, gut + padX * 2 + maxLen * cw), h = top + lines.length * lh + 40;
       const hl = new Set(c.hl || []);
-      const KW = /\b(void|int|if|else|for|while|return)\b/g, CONST = /\b(HIGH|LOW|OUTPUT|INPUT|LED_BUILTIN)\b/g;
+      const KW = /\b(void|int|if|else|for|while|return)\b/g, CONST = /\b(HIGH|LOW|OUTPUT|INPUT_PULLUP|INPUT|LED_BUILTIN)\b/g;
       const colour = l => {
         const ci = l.indexOf('//');
         const code = ci >= 0 ? l.slice(0, ci) : l, cm = ci >= 0 ? l.slice(ci) : '';
         let t = esc(code).replace(KW, '<tspan fill="#7fb6e0">$1</tspan>').replace(CONST, '<tspan fill="#f2a65a">$1</tspan>')
-          .replace(/\b(setup|loop|pinMode|digitalWrite|delay)\b/g, '<tspan fill="#FFD400">$1</tspan>');
+          .replace(/\b(setup|loop|pinMode|digitalWrite|digitalRead|delay)\b/g, '<tspan fill="#FFD400">$1</tspan>');
         return t + (cm ? `<tspan fill="#6b7686">${esc(cm)}</tspan>` : '');
       };
       let s = `<rect x="0" y="0" width="${w}" height="${h}" rx="26" fill="#121821" stroke="#2c3646" stroke-width="4"/>
