@@ -65,6 +65,8 @@ def main():
         browser, page = open_page(p, data)
         if stills:
             (out / "stills").mkdir(exist_ok=True)
+            page.evaluate("renderAt(0)")   # the very first frame: what a scrolling stranger sees
+            page.screenshot(path=str(out / "stills" / "frame0.png"))
             for i, sc in enumerate(tim["scenes"]):
                 t = sc["end"] - 0.4 if i < len(tim["scenes"]) - 1 else total - 0.2
                 page.evaluate(f"renderAt({t:.3f})")

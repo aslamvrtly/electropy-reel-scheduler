@@ -456,8 +456,35 @@ class Checker:
         if rv.get("verdict") != "pass":
             self.err(f"independent reviewer did not pass this reel: {rv.get('issues')}")
 
+    # ------------------------------------------------------------ reach rules (owner, from 2026-12-21)
+    def reach(self):
+        """Hook-first rules from the page analysis: a stranger must get the opening with zero earlier chapters."""
+        r = self.reel
+        if str(r.get("date", "")) < "2026-12-21":
+            return
+        sc = r.get("scenes", [])
+        for lang in ("en", "ml"):
+            tags = r.get("hashtags", {}).get(lang, [])
+            if len(tags) != 5:
+                self.err(f"{lang}: {len(tags)} hashtags (use exactly 5)")
+        if sc:
+            v0 = sc[0].get("visual") or {}
+            kinds = [c.get("kind") for c in ([v0.get("component")] if v0.get("component") else [])
+                     + [p.get("component", {}) for p in v0.get("parts", [])]]
+            if v0.get("type") in ("equation", "takeaway", "outro") or "code_editor" in kinds:
+                self.err("scene 1 must show a recognisable object or result, not code, an equation or a text card")
+            words = len(TAG_RE.sub("", " ".join(sc[0].get("en", []))).split())
+            if words > 14:
+                self.err(f"hook (scene 1) is {words} English words; keep it to 12 or fewer so the big first-frame caption fits")
+            elif words > 12:
+                self.warn(f"hook (scene 1) is {words} English words; 12 or fewer reads best on the first frame")
+        code = sum(1 for s in sc if ((s.get("visual") or {}).get("component") or {}).get("kind") == "code_editor")
+        if code > 2:
+            self.err(f"{code} code scenes; code may be at most 2 scenes (about 20% of the reel)")
+
     def run(self):
         self.structure()
+        self.reach()
         if self.errors and any("missing" in e for e in self.errors):
             return self
         self.visuals()

@@ -14,24 +14,27 @@ from this repo. **Accuracy beats everything: if unsure about a fact, leave it ou
    Target = the row whose `date` is **today** (IST) with `status` empty or "Pending" and no folder in `reels/`
    for that date. It posts this evening at the row's post time, so work steadily but without delay. If none, stop and report "nothing to build". If `schedule.json` is missing, stop and report it.
    `chapter` = the row's `chapter`. Next episode = the next row's topic.
-2. **Research first (Layer 1).** Search the web for the topic. Build the `fact_sheet`: one entry per claim,
+2. **Pick the angle.** Read `style/reframes.md` (the reach plan): take the chapter's everyday angle or visible project
+   and check it passes the stranger test. The chapter's lesson stays the same; only the way in changes.
+3. **Research first (Layer 1).** Search the web for the topic. Build the `fact_sheet`: one entry per claim,
    number, abbreviation, formula and safety point you will use, each with source links. Prefer manufacturer
    datasheets, textbooks, university pages, standards bodies, Wikipedia for definitions; two independent
    sources for every number or non-obvious claim. Never state a fact that is not in the fact sheet.
-3. Write `reel.json` (format below) following `style/voice.md` (both languages) and `style/video.md`.
+4. Write `reel.json` (format below) following `style/voice.md` (both languages) and `style/video.md`.
    Use `{language}` = English / Malayalam, `{tags}` = `<short pause>, <medium pause>, <long pause>`,
    `{cta}` = `config.json` accounts.<lang>.cta.
-4. Run `python3 scripts/verify.py reels/<dir> --no-review` (Layer 3, code checks). Fix every ERROR.
+5. Run `python3 scripts/verify.py reels/<dir> --no-review` (Layer 3, code checks). Fix every ERROR.
    Treat warnings seriously too.
-5. Look at it: `python3 scripts/tts.py reels/<dir> en --dry && python3 scripts/render.py reels/<dir> en --stills`,
-   then Read each PNG in `reels/<dir>/out/en/stills/`. Fix overlaps, text running into the subtitle zone
+6. Look at it: `python3 scripts/tts.py reels/<dir> en --dry && python3 scripts/render.py reels/<dir> en --stills`
+   (and the same with `ml`), then Read each PNG in `reels/<dir>/out/<lang>/stills/`, starting with `frame0.png`
+   (the first frame a stranger sees: object + big hook caption, nothing cut off, nothing in the bottom 300 px). Fix overlaps, text running into the subtitle zone
    (below y=1400), cut-off labels, or anything that looks wrong. Delete `out/` afterwards (it is git-ignored anyway).
-6. **Independent review (Layer 2).** Start a fresh agent (Agent tool, general-purpose) that has NOT seen your
+7. **Independent review (Layer 2).** Start a fresh agent (Agent tool, general-purpose) that has NOT seen your
    drafting, with the prompt in "Reviewer prompt" below. It writes `reels/<dir>/review.json`.
    If it fails, fix every issue and run a new reviewer. Keep going until it passes: when a claim cannot be
    backed, cut or rewrite that line or scene (simpler and shorter is fine) rather than pushing a failing reel.
-7. Run `python3 scripts/verify.py reels/<dir>` (now including the review). Commit `Add reel: <topic>` and push to `main`.
-8. **Make sure it is scheduled (every day, no holds or skips).** Wait for the "Check, build and post reels" Action
+8. Run `python3 scripts/verify.py reels/<dir>` (now including the review). Commit `Add reel: <topic>` and push to `main`.
+9. **Make sure it is scheduled (every day, no holds or skips).** Wait for the "Check, build and post reels" Action
    run for your commit (`gh api "repos/aslamvrtly/electropy-reel-scheduler/actions/runs?per_page=3"`; poll in
    loops shorter than 9 minutes), then `git pull` and read `reels/<dir>/status.json`.
    - `uploaded` with posts `scheduled`: done.
@@ -43,13 +46,26 @@ from this repo. **Accuracy beats everything: if unsure about a fact, leave it ou
      `gh api -X POST repos/aslamvrtly/electropy-reel-scheduler/actions/workflows/build-reels.yml/dispatches -f ref=main -f "inputs[reel]=reels/<dir>" -f "inputs[approve]=true"`,
      then confirm `status.json` says `uploaded`.
    - Any other failure (post error, Action failed): fix it if you can and re-run; otherwise report exactly what failed.
-9. Report in one short message: chapter, topic, publish time, check results, and whether it is scheduled
+10. Report in one short message: chapter, topic, publish time, check results, and whether it is scheduled
    (with any fixes or override used).
 
 Layers 4 (Gemini script review) and 5 (Gemini listens to each voiceover and compares it to the script)
 run automatically in the Action.
 
 ## Content rules
+- **Reach rules (owner, from 21 Dec 2026; most views come from strangers):**
+  - Stranger test: the reel must make sense and be interesting with zero earlier chapters. Open with an everyday object
+    or a visible result and a question about it (see `style/reframes.md`); never open on a board diagram, code or a definition.
+  - Scene 1 shows that object or result (never `code_editor`, an equation or a text card). Its voice lines are the hook,
+    12 English words or fewer: the video shows them big on the first frame in each page's language, with no logo or
+    chapter tag (the template does this automatically).
+  - Code is at most 2 scenes; show the result before the code. A code-only topic becomes a small project with a visible result.
+  - Don't say "chapter", "last episode" or "as we learned" in the voice; the chapter number lives on the tags after scene 1
+    and at the end of the caption.
+  - Caption (each language): line 1 = the hook question; then 2-3 short sentences with ONE memorable number or fact;
+    then a specific save line ("Save this before you buy a dimmer" / "ഈ circuit save ചെയ്തു വെക്കൂ"); last line
+    "Chapter <n> of learning electronics from zero". Exactly 5 hashtags per language.
+  - `verify.py` enforces the hashtag count, scene 1, the hook length and the code-scene limit.
 - One concept per reel, 35-60 s of English speech (about 6-9 scenes), told as a STORY (see `style/voice.md`):
   hook -> stakes -> turn/reveal -> how it works -> payoff that answers the hook -> takeaway -> cliffhanger outro.
   Hook first (scroll-stopping, true, never a definition or "today we learn"), outro last.
@@ -90,8 +106,8 @@ run automatically in the Action.
                 "hero": [{...main part...}, {...optional smaller part...}]},       // first = big sharp hero (set "on": true to light an LED/bulb),
                                                                                    // second = smaller supporting part; bench props are added automatically
                                                                                    // optional "image": "cover.jpg" (photo in the reel folder) instead of hero
-  "caption": {"en": "...", "ml": "..."},                 // simple paragraph, a few emoji, no hashtags
-  "hashtags": {"en": ["#electronics", "..."], "ml": ["#electronicsmalayalam", "..."]}
+  "caption": {"en": "...", "ml": "..."},                 // hook question first, one number, a save line, chapter last; no hashtags
+  "hashtags": {"en": ["#electronics", "..."], "ml": ["#electronicsmalayalam", "..."]}   // exactly 5 each
 }
 ```
 `at` everywhere = index of the line (0-based) at which that element appears, so the picture lands with the words.

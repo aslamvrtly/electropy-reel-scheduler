@@ -77,6 +77,10 @@ body{font-family:Nunito,"Noto Sans Malayalam",sans-serif;color:var(--w);position
 #sub p{font-weight:800;font-size:50px;line-height:1.28;color:var(--w)}
 #sub p .k{color:var(--y)}
 body.ml #sub p{font-family:"Noto Sans Malayalam",Nunito;font-weight:700;font-size:46px;line-height:1.4}
+/* scene 1 = hook: the whole opening line, big, in the page's language, visible from the first frame */
+#sub.hook{top:1290px;height:330px}
+#sub.hook p{font-size:66px;font-weight:900;line-height:1.18}
+body.ml #sub.hook p{font-size:56px;font-weight:800;line-height:1.36}
 /* thumbnail */
 #thumb{position:absolute;inset:0;display:none}
 .thumb #thumb{display:block}
@@ -347,13 +351,16 @@ const stage = document.getElementById('stage');
 const scenes = R.scenes.map((s, i) => {
   const el = document.createElement('div'); el.className = 'scene';
   const sc = { s, el, T: s.timing };
-  el.innerHTML = `<div class="tag">${esc(s.tag || '')}</div><div class="heading a" data-k="up" data-d="0"><span>${rich(s.heading || '')}</span></div>
+  el.innerHTML = `<div class="tag">${i === 0 ? '' : esc(s.tag || '')}</div><div class="heading a" data-k="up" data-d="0"><span>${rich(s.heading || '')}</span></div>
     <div class="vis">${s.visual ? BUILD[s.visual.type](s.visual, sc) : ''}</div>`;
   stage.appendChild(el);
   sc.anims = [...el.querySelectorAll('.a')].map(a => {
     const line = a.dataset.line != null ? +a.dataset.line : null;
     const lt = line != null && sc.T.lines[line] ? sc.T.lines[line].start - sc.T.start : 0;
-    return { a, k: a.dataset.k, t0: lt + (+a.dataset.d || 0), dur: +(a.dataset.dur || 0.55), pulse: a.classList.contains('pulse') };
+    const dur = +(a.dataset.dur || 0.55);
+    let t0 = lt + (+a.dataset.d || 0);
+    if (i === 0 && t0 < 0.8) t0 = -dur;   // hook scene: what opens the reel is already on screen in the first frame
+    return { a, k: a.dataset.k, t0, dur, pulse: a.classList.contains('pulse') };
   });
   sc.dots = el.querySelector('.dots');
   sc.partsEls = [...el.querySelectorAll('.part')];
@@ -430,19 +437,26 @@ function setSub(text) {
   subP.innerHTML = esc(clean).replace(/\b([A-Z][A-Z'’]{1,}[A-Z]?)\b/g, m => /[A-Z]{2,}/.test(m) ? `<span class="k">${m}</span>` : m);
 }
 
+const hookText = (scenes[0] ? scenes[0].s.lines : []).join(' ');
+const brandEl = document.getElementById('brand'), subEl = document.getElementById('sub');
 window.renderAt = function (t) {
   let spoken = '';
+  const hookEnd = scenes[0] ? scenes[0].T.end : 0;
   scenes.forEach((sc, i) => {
     const { start, end } = sc.T, last = i === scenes.length - 1;
-    const fin = clamp((t - start) / 0.35), fout = last ? 0 : clamp((t - end) / 0.35);
+    const fin = i === 0 ? 1 : clamp((t - start) / 0.35), fout = last ? 0 : clamp((t - end) / 0.35);
     const vis = t >= start && (last || t < end + 0.35);
     sc.el.style.opacity = vis ? (fin * (1 - fout)) : 0;
     if (!vis) return;
     renderScene(sc, t);
     sc.T.lines.forEach((ln, k) => { if (t >= ln.start && t < ln.end + 0.15) spoken = sc.s.lines[k]; });
   });
+  const hook = t < hookEnd + 0.15;
+  if (hook) spoken = hookText;
+  subEl.classList.toggle('hook', hook);
+  brandEl.style.opacity = clamp((t - hookEnd) / 0.35);   // no logo on the first frame; it fades in after the hook
   setSub(spoken);
-  document.getElementById('sub').style.opacity = spoken ? 1 : 0;
+  subEl.style.opacity = spoken ? 1 : 0;
 };
 
 window.renderThumb = function () {

@@ -8,7 +8,9 @@ LANGUAGE
 
 STORY FIRST, LESSON INSIDE
 * Every reel is a short STORY with the lesson inside it, never a lecture. In every scene the viewer should want to know what happens next.
-* HOOK (first line, 0-3 s): stop the scroll. Never open with a definition, "Today we learn...", "This is a..." or a greeting. Pick the strongest hook type for the topic, and do not reuse the type of the last 3 reels:
+* HOOK (first line, 0-3 s): stop the scroll. Never open with a definition, "Today we learn...", "This is a..." or a greeting. Pick the strongest hook type for the topic (the everyday-object question may repeat; vary its wording):
+  - an everyday object and a question about it (strongest for this page's strangers; use it most days):
+    "Why does a dimmer make an LED glow half-bright?", "How does a parking sensor know how close the wall is?"
   - a problem the viewer has felt: "Your new LED lit up for one second. Then never again."
   - danger or stakes: "Connect this one pin wrong, and the chip is gone."
   - a mystery: "Every Arduino has a tiny light nobody told you about."
