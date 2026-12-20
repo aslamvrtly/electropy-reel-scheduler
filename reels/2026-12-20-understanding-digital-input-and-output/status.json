@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-20T00:57:29+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": true,
+  "audio_check_ml": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "ml audio: 9.4: \"Electropy\" is misread with a 'd' sound as \"Electropedi\" / \"Electropedia\"."
+ ]
+}
