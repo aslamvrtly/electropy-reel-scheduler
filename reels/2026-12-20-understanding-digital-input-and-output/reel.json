@@ -102,12 +102,12 @@
    "en": [
     "This Arduino pin has nothing connected.",
     "Yet it can read HIGH, then LOW,",
-    "at random. <short pause> Why?"
+    "at random. Why?"
    ],
    "ml": [
     "ഈ Arduino pin-ൽ ഒന്നും connect ചെയ്തിട്ടില്ല.",
     "എന്നിട്ടും അത് HIGH-ഉം LOW-ഉം മാറി മാറി read ചെയ്യാം,",
-    "random ആയി. <short pause> എന്തുകൊണ്ട്?"
+    "random ആയി. എന്തുകൊണ്ട്?"
    ]
   },
   {
@@ -163,14 +163,12 @@
     "symbol": false
    },
    "en": [
-    "Set a pin as OUTPUT,",
-    "and it SPEAKS.",
+    "Set a pin as OUTPUT, and it speaks.",
     "digitalWrite puts 5 volts or 0 volts",
     "on the pin."
    ],
    "ml": [
-    "ഒരു pin-നെ OUTPUT ആക്കിയാൽ,",
-    "അത് SPEAK ചെയ്യും.",
+    "ഒരു pin-നെ OUTPUT ആക്കിയാൽ, അത് speak ചെയ്യും.",
     "digitalWrite 5 volt അല്ലെങ്കിൽ 0 volt",
     "pin-ന് കൊടുക്കും."
    ]
@@ -195,15 +193,13 @@
     "symbol": false
    },
    "en": [
-    "Set a pin as INPUT,",
-    "and it LISTENS.",
+    "Set a pin as INPUT, and it listens.",
     "digitalRead checks its voltage.",
     "Above 3 volts, it reads HIGH.",
     "Below 1.5 volts, it reads LOW."
    ],
    "ml": [
-    "ഒരു pin-നെ INPUT ആക്കിയാൽ,",
-    "അത് LISTEN ചെയ്യും.",
+    "ഒരു pin-നെ INPUT ആക്കിയാൽ, അത് listen ചെയ്യും.",
     "digitalRead അതിലെ voltage check ചെയ്യും.",
     "3 volt-ന് മുകളിൽ ആണെങ്കിൽ HIGH.",
     "1.5 volt-ന് താഴെ ആണെങ്കിൽ LOW."
@@ -232,15 +228,13 @@
    },
    "en": [
     "<short pause> But here's the twist.",
-    "An input with nothing connected",
-    "is FLOATING.",
+    "An unconnected input is FLOATING.",
     "It picks up electrical noise,",
     "so its reading jumps at random."
    ],
    "ml": [
     "<short pause> പക്ഷേ ഇവിടെയാണ് twist.",
-    "ഒന്നും connect ചെയ്യാത്ത ഒരു input",
-    "FLOATING ആണ്.",
+    "ഒന്നും connect ചെയ്യാത്ത input FLOATING ആണ്.",
     "അത് electrical noise പിടിച്ചെടുക്കും,",
     "അതുകൊണ്ട് reading random ആയി മാറിക്കൊണ്ടിരിക്കും."
    ]
@@ -314,12 +308,10 @@
     "text": "Output **speaks**, input **listens**"
    },
    "en": [
-    "So remember: output speaks, input listens,",
-    "and a lonely input needs a pull-up."
+    "So remember: output speaks, input listens."
    ],
    "ml": [
-    "അപ്പോൾ ഓർക്കുക: output speak ചെയ്യും, input listen ചെയ്യും,",
-    "ഒന്നും connect ചെയ്യാത്ത input-ന് ഒരു pull-up വേണം."
+    "അപ്പോൾ ഓർക്കുക: output speak ചെയ്യും, input listen ചെയ്യും."
    ]
   },
   {
