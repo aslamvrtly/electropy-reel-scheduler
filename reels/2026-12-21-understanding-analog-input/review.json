@@ -1,0 +1,35 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {
+   "where": "fact_sheet f1",
+   "problem": "Minor (not an error): Wikipedia and RS Online pages could not be fetched in this review; the claim is confirmed by eepower search listing and by sound-au.com ('The most common use of a pot in audio is for a volume control').",
+   "fix": "Optionally add https://sound-au.com/pots.htm as a source for f1."
+  },
+  {
+   "where": "fact_sheet f6 / f7",
+   "problem": "Minor (not an error): the CMU analog-read-serial page describes a light sensor and does not show the potentiometer wiring; the Debian source link returns a bot-check page. Both claims are still backed by two working sources (Arduino AnalogInput tutorial + Dummies AnalogInput article).",
+   "fix": "Optionally replace the CMU (f6) and Debian (f7) links with working potentiometer/AnalogInput sources."
+  },
+  {
+   "where": "scene 6",
+   "problem": "Style note only: at the very end of the knob's travel analogRead is near 0, so delay(v) is near 0 ms and the blinking is too fast to see (LED looks steadily on). 'Fast blinks' remains true over most of the range.",
+   "fix": "None required."
+  }
+ ],
+ "checked_sources": [
+  "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/",
+  "https://arduino.cc/reference/en/language/variables/constants/highlow",
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/AnalogInput",
+  "https://www.dummies.com/article/technology/computers/hardware/arduino/the-analoginput-sketch-for-the-arduino-164757",
+  "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+  "https://ccrma.stanford.edu/%7Efgeorg/250a/lab2/arduino-0019/reference/AnalogRead.html",
+  "https://courses.ideate.cmu.edu/16-223/f2015/guide/ex/Arduino/analog-read-serial/analog-read-serial.html",
+  "https://ecampusontario.pressbooks.pub/rwsnotes/chapter/analog-input/",
+  "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/",
+  "https://docs.arduino.cc/language-reference/en/variables/constants/ledbuiltin/raw/",
+  "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+  "https://sound-au.com/pots.htm"
+ ]
+}

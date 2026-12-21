@@ -1,0 +1,481 @@
+{
+ "date": "2026-12-21",
+ "sheet_row": 38,
+ "chapter": 37,
+ "topic": "Understanding Analog Input",
+ "publish_at": "2026-12-21T19:00:00+05:30",
+ "title": {
+  "en": "Turn a Knob Halfway: How Does Arduino Know? Analog Input | Electronics Chapter 37",
+  "ml": "Knob പകുതി തിരിച്ചാൽ Arduino എങ്ങനെ അറിയും? Analog Input | Electronics Chapter 37"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Potentiometers (knobs) are commonly used as volume controls on audio equipment such as radios.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Potentiometer",
+    "https://uk.rs-online.com/web/content/product-knowledge/electrical-electronics/electronic-components/potentiometers-guide",
+    "https://eepower.com/resistor-guide/resistor-types/potentiometer/",
+    "https://sound-au.com/pots.htm"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "A digital pin has only two states, HIGH and LOW: digitalRead returns HIGH or LOW, and digitalWrite sets a pin HIGH or LOW. On 5 V boards like the Uno, an input reads HIGH above about 3 V and LOW below about 1.5 V; it cannot report a value in between.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/",
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html",
+    "https://web.stanford.edu/class/archive/engr/engr40m.1178/slides_sp17/arduino-io.pdf"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The Arduino Uno has 6 analog input pins, named A0 to A5 (A0 = analog input 0, A5 = analog input 5).",
+   "sources": [
+    "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+    "https://en.wikichip.org/wiki/Arduino_Uno",
+    "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/02.analog-input/analog-input.md",
+    "https://ccrma.stanford.edu/%7Efgeorg/250a/lab2/arduino-0019/reference/AnalogRead.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The Uno has a 10-bit analog to digital converter (ADC): analogRead maps input voltages between 0 and 5 volts into integer values between 0 and 1023, so 1024 possible values (about 4.9 mV per step).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/",
+    "https://ccrma.stanford.edu/%7Efgeorg/250a/lab2/arduino-0019/reference/AnalogRead.html",
+    "https://courses.ideate.cmu.edu/16-223/f2015/guide/ex/Arduino/analog-read-serial/analog-read-serial.html",
+    "https://ecampusontario.pressbooks.pub/rwsnotes/chapter/analog-input/"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "ADC stands for Analog to Digital Converter: it converts an analog voltage into a digital number.",
+   "sources": [
+    "glossary.json",
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/",
+    "https://ccrma.stanford.edu/%7Efgeorg/250a/lab2/arduino-0019/reference/AnalogRead.html"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "To read a potentiometer, connect one outer pin to ground (GND), the other outer pin to 5 volts, and the middle pin (wiper) to analog input A0. Turning the shaft changes the voltage on the middle pin from 0 V (analogRead returns 0) to 5 V (analogRead returns 1023).",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/AnalogInput",
+    "https://www.dummies.com/article/technology/computers/hardware/arduino/the-analoginput-sketch-for-the-arduino-164757",
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "In the Arduino AnalogInput example, the value from analogRead of the potentiometer is used as the delay() for blinking the LED on pin 13: the higher the value, the longer the on/off cycle (slower blinking); turning the knob the other way gives a shorter delay (faster blinking).",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/AnalogInput",
+    "https://www.dummies.com/article/technology/computers/hardware/arduino/the-analoginput-sketch-for-the-arduino-164757"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "The Arduino Uno has a built-in LED (marked L) connected to digital pin 13; pinMode(13, OUTPUT) sets the pin as an output.",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://courses.ideate.cmu.edu/16-223/f2016/text/lib/Blink.html",
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "delay() pauses the program for the number of milliseconds given; there are 1000 milliseconds in 1 second, so delay(1023) is about 1 second.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/",
+    "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/Delay.html"
+   ]
+  }
+ ],
+ "terms": {
+  "A0": "Analog input 0",
+  "A5": "Analog input 5"
+ },
+ "scenes": [
+  {
+   "heading": "How **far**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "potentiometer",
+       "id": "p1",
+       "ohms": 10000,
+       "pos": 0.5
+      },
+      "name": "Knob",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Turn this knob halfway.",
+    "How does a chip know how far?"
+   ],
+   "ml": [
+    "ഈ knob പകുതി വരെ തിരിക്കൂ.",
+    "എത്ര തിരിച്ചു എന്ന് ഒരു chip എങ്ങനെ അറിയും?"
+   ]
+  },
+  {
+   "heading": "Only **two** answers",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "Only HIGH or LOW",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "An Arduino's digital pin knows two answers:",
+    "HIGH or LOW.",
+    "Halfway cannot be read."
+   ],
+   "ml": [
+    "ഒരു Arduino digital pin-ന് രണ്ട് answers മാത്രമേ അറിയൂ:",
+    "HIGH അല്ലെങ്കിൽ LOW.",
+    "പകുതി എന്നത് read ചെയ്യാൻ പറ്റില്ല."
+   ]
+  },
+  {
+   "heading": "The **analog** pins",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "analog_pins",
+      "text": "A0 to A5",
+      "side": "left",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "<short pause> But the Uno has 6 analog pins,",
+    "named A0 to A5.",
+    "They measure a VOLTAGE,",
+    "not just on or off."
+   ],
+   "ml": [
+    "<short pause> പക്ഷേ Uno-യിൽ 6 analog pins ഉണ്ട്,",
+    "A0 മുതൽ A5 വരെ.",
+    "അവ ഒരു VOLTAGE അളക്കും,",
+    "on അല്ലെങ്കിൽ off മാത്രമല്ല."
+   ]
+  },
+  {
+   "heading": "Voltage to **number**",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "0 volts",
+     "points": [
+      "Reads 0"
+     ],
+     "at": 2
+    },
+    "right": {
+     "title": "5 volts",
+     "points": [
+      "Reads 1023"
+     ],
+     "at": 3
+    }
+   },
+   "en": [
+    "Inside sits an ADC,",
+    "an analog to digital converter.",
+    "It turns 0 to 5 volts",
+    "into a number from 0 to 1023."
+   ],
+   "ml": [
+    "ഉള്ളിൽ ഒരു ADC ഉണ്ട്,",
+    "അതായത് analog to digital converter.",
+    "അത് 0 മുതൽ 5 volt വരെയുള്ള voltage-നെ",
+    "0 മുതൽ 1023 വരെയുള്ള ഒരു number ആക്കും."
+   ]
+  },
+  {
+   "heading": "Wire the **knob**",
+   "facts": [
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "potentiometer",
+     "id": "p1",
+     "ohms": 10000,
+     "pos": 0.5
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "pin1",
+      "text": "GND",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "pin3",
+      "text": "5 V",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "pin2",
+      "text": "A0",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Wire the knob's outer pins",
+    "to 5 volts and ground,",
+    "and the middle pin to A0.",
+    "Turn it, and A0 sees 0 to 5 volts."
+   ],
+   "ml": [
+    "Knob-ന്റെ രണ്ട് വശത്തെ pins",
+    "5 volt-ലേക്കും ground-ലേക്കും,",
+    "നടുവിലെ pin A0-ലേക്കും connect ചെയ്യുക.",
+    "തിരിക്കുമ്പോൾ A0-ന് 0 മുതൽ 5 volt വരെ കിട്ടും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f4",
+    "f6"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "potentiometer",
+       "id": "p1",
+       "ohms": 10000,
+       "pos": 0.0
+      },
+      "name": "Reads 0",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "potentiometer",
+       "id": "p2",
+       "ohms": 10000,
+       "pos": 1.0
+      },
+      "name": "Reads 1023",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "So analogRead tells the chip how far:",
+    "0 at one end,",
+    "1023 at the other,",
+    "and every step in between."
+   ],
+   "ml": [
+    "അപ്പോൾ analogRead chip-നോട് എത്ര തിരിച്ചു എന്ന് പറയും:",
+    "ഒരറ്റത്ത് 0,",
+    "മറ്റേ അറ്റത്ത് 1023,",
+    "ഇടയിലുള്ള എല്ലാ steps-ഉം."
+   ]
+  },
+  {
+   "heading": "Knob sets the **blink**",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "potentiometer",
+       "id": "p1",
+       "ohms": 10000,
+       "pos": 0.3
+      },
+      "name": "Knob on A0",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1",
+       "l_on": true
+      },
+      "name": "LED on pin 13",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Now a project: let the knob",
+    "set how fast the built-in LED blinks.",
+    "Turn it one way: fast blinks.",
+    "Turn it back: slow blinks."
+   ],
+   "ml": [
+    "ഇനി ഒരു project: knob കൊണ്ട്",
+    "built-in LED എത്ര വേഗം blink ചെയ്യണം എന്ന് set ചെയ്യാം.",
+    "ഒരു വശത്തേക്ക് തിരിച്ചാൽ വേഗത്തിൽ blink.",
+    "തിരികെ തിരിച്ചാൽ പതുക്കെ blink."
+   ]
+  },
+  {
+   "heading": "The knob is the **delay**",
+   "facts": [
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void setup() {\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  int v = analogRead(A0);\n  digitalWrite(13, HIGH);\n  delay(v);\n  digitalWrite(13, LOW);\n  delay(v);\n}",
+     "hl": [
+      4,
+      6,
+      8
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Read the knob into a number,",
+    "then use it as the delay.",
+    "0 to 1023 milliseconds,",
+    "so up to about 1 second."
+   ],
+   "ml": [
+    "Knob-നെ ഒരു number ആയി read ചെയ്യുക,",
+    "എന്നിട്ട് അത് delay ആയി ഉപയോഗിക്കുക.",
+    "0 മുതൽ 1023 milliseconds വരെ,",
+    "അതായത് ഏകദേശം 1 second വരെ."
+   ]
+  },
+  {
+   "heading": "Remember",
+   "facts": [
+    "f2",
+    "f4"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Digital asks **yes or no**. Analog asks **how much**."
+   },
+   "en": [
+    "So remember: digital asks yes or no.",
+    "Analog asks how much."
+   ],
+   "ml": [
+    "അപ്പോൾ ഓർക്കുക: digital ചോദിക്കുന്നത് yes or no.",
+    "Analog ചോദിക്കുന്നത് എത്ര എന്ന്."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "outro",
+    "next": "How does an LED glow **half-bright**?",
+    "cta_at": 3
+   },
+   "en": [
+    "But a digital pin only switches on or off.",
+    "So how can an LED glow half-bright?",
+    "Find out in the next episode.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "പക്ഷേ ഒരു digital pin on അല്ലെങ്കിൽ off മാത്രമേ ആകൂ.",
+    "അപ്പോൾ ഒരു LED എങ്ങനെ പകുതി brightness-ൽ glow ചെയ്യും?",
+    "അടുത്ത episode-ൽ കാണാം.",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "Can a pin read",
+  "title": "Halfway?",
+  "subtitle": "Analog input explained",
+  "hero": [
+   {
+    "kind": "potentiometer",
+    "id": "p1",
+    "ohms": 10000,
+    "pos": 0.5
+   },
+   {
+    "kind": "arduino_uno",
+    "id": "a1"
+   }
+  ]
+ },
+ "caption": {
+  "en": "Turn a knob halfway. How does a chip know how far? 🤔\n\nA digital pin only knows HIGH or LOW. But the Arduino Uno's analog pins A0 to A5 measure a voltage: its ADC turns 0 to 5 V into a number from 0 to 1023. That's 1024 steps, so a knob can set how fast an LED blinks.\n\nSave this for your first knob project.\nChapter 37 of learning electronics from zero",
+  "ml": "Knob പകുതി തിരിച്ചാൽ എത്ര തിരിച്ചു എന്ന് chip എങ്ങനെ അറിയും? 🤔\n\nDigital pin-ന് HIGH, LOW മാത്രമേ അറിയൂ. പക്ഷേ Arduino Uno-യിലെ A0 മുതൽ A5 വരെയുള്ള analog pins voltage അളക്കും: ADC 0 മുതൽ 5 V വരെയുള്ളതിനെ 0 മുതൽ 1023 വരെയുള്ള number ആക്കും. 1024 steps, അതുകൊണ്ട് ഒരു knob കൊണ്ട് LED blink speed set ചെയ്യാം.\n\nആദ്യ knob project-ന് വേണ്ടി ഇത് save ചെയ്തു വെക്കൂ.\nChapter 37 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#analogread",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#learnelectronics",
+   "#electropy"
+  ]
+ }
+}
