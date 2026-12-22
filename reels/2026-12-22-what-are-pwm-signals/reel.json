@@ -1,0 +1,493 @@
+{
+ "date": "2026-12-22",
+ "sheet_row": 39,
+ "chapter": 38,
+ "topic": "What are PWM Signals?",
+ "publish_at": "2026-12-22T19:00:00+05:30",
+ "title": {
+  "en": "How Does an LED Glow Half-Bright When a Pin Is Only ON or OFF? PWM | Electronics Chapter 38",
+  "ml": "Pin ON അല്ലെങ്കിൽ OFF മാത്രം, പിന്നെ LED എങ്ങനെ പകുതി brightness-ൽ? PWM | Electronics Chapter 38"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A digital output pin has only two states, HIGH and LOW. On 5 V boards like the Arduino Uno, an OUTPUT pin set HIGH is at 5 V and set LOW is at 0 V (ground); there is no state in between.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/",
+    "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/",
+    "https://makeabilitylab.github.io/physcomp/arduino/buttons.html",
+    "https://itp.nyu.edu/physcomp/lessons/analog-output/"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "PWM dims an LED by rapidly switching it between fully on and fully off. Typically the human eye cannot perceive the flickering; the eye averages the pulses and sees a steady, dimmer light (the PWM frequency should be above about 80 Hz to avoid visible flicker).",
+   "sources": [
+    "https://www.rs-online.com/designspark/led-dimming-with-pulse-width-modulation-pwm",
+    "https://community.element14.com/products/manufacturers/intelligent-led-solutions/b/blog/posts/led-dimming-with-pulse-width-modulation-pwm"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "On most Arduino Uno PWM pins, the PWM signal from analogWrite() has a frequency of about 490 Hz, i.e. about 490 on-off cycles every second.",
+   "sources": [
+    "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/27%3A_Bits_and_Pieces__analogWrite()/27.1%3A_analogWrite()",
+    "https://lab.arts.ac.uk/books/physical-computing/page/making-breathing-light-with-leds"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "PWM stands for Pulse Width Modulation.",
+   "sources": [
+    "glossary.json",
+    "https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The duty cycle is the percentage of each period that the signal (the light) is on. The percentage of each cycle the LED spends switched on sets its average light output: the greater the duty cycle, the higher the average voltage. A 50% duty cycle gives an effective voltage of half the maximum, so on a 5 V pin about 2.5 V.",
+   "sources": [
+    "https://www.rs-online.com/designspark/led-dimming-with-pulse-width-modulation-pwm",
+    "https://community.element14.com/products/manufacturers/intelligent-led-solutions/b/blog/posts/led-dimming-with-pulse-width-modulation-pwm",
+    "https://itp.nyu.edu/physcomp/lessons/analog-output/",
+    "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/27%3A_Bits_and_Pieces__analogWrite()/27.1%3A_analogWrite()"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "analogWrite() sets the PWM duty cycle with a value between 0 (always off) and 255 (always on); analogWrite(127) gives a signal of about 50% duty cycle.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/raw/",
+    "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/27%3A_Bits_and_Pieces__analogWrite()/27.1%3A_analogWrite()",
+    "https://lab.arts.ac.uk/books/physical-computing/page/making-breathing-light-with-leds"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "On the Arduino Uno, PWM works on pins 3, 5, 6, 9, 10 and 11, which are marked with a tilde (~) next to the pin number.",
+   "sources": [
+    "https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino",
+    "https://itp.nyu.edu/physcomp/lessons/analog-output/",
+    "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/27%3A_Bits_and_Pieces__analogWrite()/27.1%3A_analogWrite()"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "A breathing (fading) LED: connect the LED's long leg (+) to a PWM pin through a 220 ohm resistor. The Arduino Fade example uses pin 9: each time through loop() it calls analogWrite(led, brightness), adds fadeAmount = 5 to brightness, reverses the direction when brightness reaches 0 or 255 (fadeAmount = -fadeAmount), and waits delay(30), i.e. 30 milliseconds, so the LED smoothly brightens and dims over and over.",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Fade",
+    "https://courses.ideate.cmu.edu/16-223/f2022/text/code/Fade.html",
+    "https://lab.arts.ac.uk/books/physical-computing/page/making-breathing-light-with-leds",
+    "https://docs.arduino.cc/built-in-examples/basics/Fade/"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "Half **bright**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "on": true,
+       "level": 0.45
+      },
+      "name": "Half-bright LED",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "This LED glows half-bright.",
+    "But its pin is only ON or OFF."
+   ],
+   "ml": [
+    "ഈ LED പകുതി brightness-ൽ glow ചെയ്യുന്നു.",
+    "പക്ഷേ അതിന്റെ pin ON അല്ലെങ്കിൽ OFF മാത്രം."
+   ]
+  },
+  {
+   "heading": "Only **two** choices",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "5 V or 0 V",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "An Arduino Uno digital pin",
+    "gives 5 volts or 0 volts.",
+    "So where does half-bright come from?"
+   ],
+   "ml": [
+    "ഒരു Arduino Uno digital pin",
+    "5 volt അല്ലെങ്കിൽ 0 volt മാത്രമേ തരൂ.",
+    "അപ്പോൾ ഈ പകുതി brightness എവിടെ നിന്ന് വരുന്നു?"
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": [
+    "f2",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "pwm_wave",
+     "id": "w1",
+     "duty": 50
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "high",
+      "text": "ON",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "low",
+      "text": "OFF",
+      "side": "bottom",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "<short pause> The secret: it blinks, very fast.",
+    "On most pins, about 490 times a second.",
+    "Your eyes cannot see the flicker."
+   ],
+   "ml": [
+    "<short pause> രഹസ്യം ഇതാണ്: അത് വളരെ വേഗത്തിൽ blink ചെയ്യുന്നു.",
+    "മിക്ക pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ.",
+    "ആ flicker നമ്മുടെ കണ്ണിന് കാണാൻ പറ്റില്ല."
+   ]
+  },
+  {
+   "heading": "Pulse Width **Modulation**",
+   "facts": [
+    "f2",
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "pwm_wave",
+     "id": "w1",
+     "duty": 50,
+     "avg": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "avg",
+      "text": "Average 2.5 V",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "This trick is called PWM,",
+    "Pulse Width Modulation.",
+    "Your eyes see the AVERAGE light.",
+    "Half the time on: about 2.5 volts."
+   ],
+   "ml": [
+    "ഈ trick-ന്റെ പേര് PWM,",
+    "അതായത് Pulse Width Modulation.",
+    "നമ്മുടെ കണ്ണ് കാണുന്നത് AVERAGE light ആണ്.",
+    "പകുതി സമയം on: ഏകദേശം 2.5 volt."
+   ]
+  },
+  {
+   "heading": "The **duty cycle**",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Short ON time",
+     "component": {
+      "kind": "pwm_wave",
+      "id": "w2",
+      "duty": 25,
+      "periods": 3
+     },
+     "points": [
+      "Dim LED"
+     ],
+     "at": 2
+    },
+    "right": {
+     "title": "Long ON time",
+     "component": {
+      "kind": "pwm_wave",
+      "id": "w3",
+      "duty": 75,
+      "periods": 3
+     },
+     "points": [
+      "Bright LED"
+     ],
+     "at": 3
+    }
+   },
+   "en": [
+    "The share of time it stays ON",
+    "is called the duty cycle.",
+    "Short ON time: a dim LED.",
+    "Long ON time: a bright LED."
+   ],
+   "ml": [
+    "ON ആയി നിൽക്കുന്ന സമയത്തിന്റെ ഭാഗത്തെ",
+    "duty cycle എന്ന് പറയും.",
+    "ON സമയം കുറവ്: LED മങ്ങും.",
+    "ON സമയം കൂടുതൽ: LED നല്ല bright."
+   ]
+  },
+  {
+   "heading": "Set it with **analogWrite**",
+   "facts": [
+    "f6"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "led",
+       "id": "d2",
+       "color": "red",
+       "on": false
+      },
+      "name": "0: always off",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d3",
+       "color": "red",
+       "on": true,
+       "level": 0.45
+      },
+      "name": "127: about half",
+      "at": 3
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d4",
+       "color": "red",
+       "on": true,
+       "level": 1
+      },
+      "name": "255: always on",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "On Arduino, analogWrite sets it.",
+    "0 means always off,",
+    "255 means always on,",
+    "and 127 is about half."
+   ],
+   "ml": [
+    "Arduino-യിൽ analogWrite ആണ് ഇത് set ചെയ്യുന്നത്.",
+    "0 എന്നാൽ എപ്പോഴും off,",
+    "255 എന്നാൽ എപ്പോഴും on,",
+    "127 ഏകദേശം പകുതി."
+   ]
+  },
+  {
+   "heading": "Build a **breathing** LED",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Pin 9 (~)",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 220,
+       "tolerance": 5,
+       "standard": "E12"
+      },
+      "name": "220 Ω",
+      "at": 2
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d5",
+       "color": "red",
+       "on": true,
+       "level": 0.6
+      },
+      "name": "LED",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Now a project: a breathing LED.",
+    "Use pin 9, marked with a tilde,",
+    "and a 220 ohm resistor.",
+    "It glows up, then fades down."
+   ],
+   "ml": [
+    "ഇനി ഒരു project: ഒരു breathing LED.",
+    "Tilde mark ഉള്ള pin 9 ഉപയോഗിക്കുക,",
+    "കൂടെ ഒരു 220 ohm resistor.",
+    "അത് പതുക്കെ തെളിയും, പിന്നെ മങ്ങും."
+   ]
+  },
+  {
+   "heading": "Up by **5**, back down",
+   "facts": [
+    "f6",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "int b = 0;\nint step = 5;\nvoid setup() { pinMode(9, OUTPUT); }\nvoid loop() {\n  analogWrite(9, b);\n  b = b + step;\n  if (b == 0 || b == 255) step = -step;\n  delay(30);\n}",
+     "hl": [
+      4,
+      5,
+      6
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Each loop, the value goes up by 5,",
+    "and at 255 it turns around,",
+    "every 30 milliseconds."
+   ],
+   "ml": [
+    "ഓരോ loop-ലും value 5 വീതം കൂടും,",
+    "255-ൽ എത്തുമ്പോൾ തിരിച്ച് കുറയും,",
+    "ഓരോ 30 milliseconds-ലും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f2",
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Never half on. Just **fully on, fully off**, very fast."
+   },
+   "en": [
+    "So that half-bright LED?",
+    "It was never half on.",
+    "Fully ON, fully OFF, very fast."
+   ],
+   "ml": [
+    "അപ്പോൾ ആ പകുതി bright LED?",
+    "അത് ഒരിക്കലും പകുതി on ആയിരുന്നില്ല.",
+    "Fully ON, fully OFF, വളരെ വേഗത്തിൽ."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Can **one button** run a traffic signal?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: can one button",
+    "run a mini traffic signal?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒരു button കൊണ്ട്",
+    "ഒരു mini traffic signal ഓടിക്കാമോ?",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "How is this LED",
+  "title": "Half-bright?",
+  "subtitle": "PWM signals explained",
+  "hero": [
+   {
+    "kind": "led",
+    "id": "d1",
+    "color": "red",
+    "on": true
+   },
+   {
+    "kind": "pwm_wave",
+    "id": "w1",
+    "duty": 50
+   }
+  ]
+ },
+ "caption": {
+  "en": "How does an LED glow half-bright when its pin is only ON or OFF? 🤔\n\nThe trick is PWM: the pin switches fully on and fully off very fast, about 490 times a second on most Arduino Uno pins. Your eyes only see the average light, so a 50% duty cycle looks dimmer.\n\nSave this before you build your first dimmer.\nChapter 38 of learning electronics from zero",
+  "ml": "Pin ON അല്ലെങ്കിൽ OFF മാത്രം ആകുമ്പോൾ LED എങ്ങനെ പകുതി brightness-ൽ glow ചെയ്യും? 🤔\n\nഅതാണ് PWM: pin വളരെ വേഗത്തിൽ fully on, fully off ആകുന്നു, മിക്ക Arduino Uno pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ. നമ്മുടെ കണ്ണ് average light മാത്രം കാണും, അതുകൊണ്ട് 50% duty cycle മങ്ങിയതായി തോന്നും.\n\nആദ്യ dimmer ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 38 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#pwm",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#learnelectronics",
+   "#electropy"
+  ]
+ }
+}

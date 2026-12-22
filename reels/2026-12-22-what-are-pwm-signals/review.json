@@ -1,0 +1,38 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {
+   "where": "fact_sheet f1",
+   "problem": "Non-blocking. Two of the three f1 URLs could not be loaded for review (docs.arduino.cc highLow/raw was blocked, makeabilitylab buttons page was blocked). The NYU page only lists '0V or 5V (older microcontrollers)'. The claim itself is confirmed by the Arduino digitalWrite reference and LibreTexts 22.1 digitalWrite(): '5V (or 3.3V on 3.3V boards) for HIGH and 0V (ground) for LOW'.",
+   "fix": "Optional: add https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/ and the LibreTexts digitalWrite() page to f1."
+  },
+  {
+   "where": "fact_sheet f8",
+   "problem": "Non-blocking. https://docs.arduino.cc/built-in-examples/basics/Fade/ returns an empty page to bots. The lab.arts page uses pin D3 and delay(50), so delay(30) and pin 9 rest on the CMU copy of the Fade sketch in the fact sheet. Both are confirmed elsewhere: the Arduino tutorial at wiki-content.arduino.cc ('Connect the anode (the longer, positive leg) of your LED to digital output pin 9 on your board through a 220 ohm resistor'; it reverses at 0 or 255) and the DigiKey Fade example (delay(30)).",
+   "fix": "Optional: replace the docs.arduino.cc Fade URL with https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Fade."
+  },
+  {
+   "where": "scene 2 (en/ml line 2)",
+   "problem": "Non-blocking wording note. 'An Arduino digital pin gives 5 volts or 0 volts' is true for the Uno shown on screen, but 3.3 V Arduino boards output 3.3 V. Scene 3 and the caption already make clear the reel is about the Uno.",
+   "fix": "Optional: 'An Arduino Uno pin' / 'ഒരു Arduino Uno pin'."
+  }
+ ],
+ "checked_sources": [
+  "https://www.rs-online.com/designspark/led-dimming-with-pulse-width-modulation-pwm",
+  "https://community.element14.com/products/manufacturers/intelligent-led-solutions/b/blog/posts/led-dimming-with-pulse-width-modulation-pwm",
+  "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/27%3A_Bits_and_Pieces__analogWrite()/27.1%3A_analogWrite()",
+  "https://itp.nyu.edu/physcomp/lessons/analog-output/",
+  "https://lab.arts.ac.uk/books/physical-computing/page/making-breathing-light-with-leds",
+  "https://support.arduino.cc/hc/en-us/articles/9350537961500-Use-PWM-output-with-Arduino",
+  "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/raw/",
+  "https://courses.ideate.cmu.edu/16-223/f2022/text/code/Fade.html",
+  "https://docs.arduino.cc/built-in-examples/basics/Fade/ (empty page for bots)",
+  "https://docs.arduino.cc/language-reference/en/variables/constants/highLow/raw/ (blocked, not loaded)",
+  "https://makeabilitylab.github.io/physcomp/arduino/buttons.html (blocked, not loaded)",
+  "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/ (second source for f1)",
+  "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Embedded_Controllers_Using_C_and_Arduino_(Fiore)/22%3A_Bits_and_Pieces__digitalWrite()/22.1%3A_digitalWrite() (second source for f1)",
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Fade (second source for f8: pin 9, 220 ohm, reversal at 0/255)",
+  "https://forum.digikey.com/t/arduino-uno-example-sketch-fade/3194 (second source for delay(30))"
+ ]
+}

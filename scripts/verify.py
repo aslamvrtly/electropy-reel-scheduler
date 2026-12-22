@@ -292,6 +292,14 @@ class Checker:
                 if not 0 <= p <= 1:
                     self.err(f"{where}: potentiometer {c.get('id')} pos must be 0..1")
                 self.add_num(float(c["ohms"]) * p)
+        if k == "pwm_wave":
+            duty = float(c.get("duty", 50))
+            if not 0 <= duty <= 100:
+                self.err(f"{where}: pwm_wave duty must be 0..100")
+            self.add_num(duty)
+            self.add_num(float(c.get("vmax", 5)))
+        if k == "led" and c.get("level") is not None and not 0 <= float(c["level"]) <= 1:
+            self.err(f"{where}: led {c.get('id')} level must be 0..1")
         if k == "buzzer":
             for f in ("volts", "ma", "vmin", "vmax", "hz"):
                 if f in c:

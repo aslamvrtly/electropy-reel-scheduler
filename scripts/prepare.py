@@ -34,6 +34,8 @@ def resolve_component(c):
         c["test"]["_bands"] = E.resistor_bands(float(c["test"]["ohms"]), c["test"].get("tolerance", 5))
     if c["kind"] in ("led", "bulb", "buzzer") and "on" in c:
         c["_on"] = bool(c["on"])
+    if c["kind"] == "led" and c.get("level") is not None:
+        c["_level"] = float(c["level"])  # set brightness by hand (e.g. a PWM duty cycle), 0..1
     if c["kind"] == "breadboard" and c.get("parts"):
         for it in c["parts"]:
             if it["kind"] == "resistor":

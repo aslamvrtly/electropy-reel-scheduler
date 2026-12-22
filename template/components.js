@@ -848,7 +848,7 @@
         const ci = l.indexOf('//');
         const code = ci >= 0 ? l.slice(0, ci) : l, cm = ci >= 0 ? l.slice(ci) : '';
         let t = esc(code).replace(KW, '<tspan fill="#7fb6e0">$1</tspan>').replace(CONST, '<tspan fill="#f2a65a">$1</tspan>')
-          .replace(/\b(setup|loop|pinMode|digitalWrite|digitalRead|delay)\b/g, '<tspan fill="#FFD400">$1</tspan>');
+          .replace(/\b(setup|loop|pinMode|digitalWrite|digitalRead|analogWrite|analogRead|delay)\b/g, '<tspan fill="#FFD400">$1</tspan>');
         return t + (cm ? `<tspan fill="#6b7686">${esc(cm)}</tspan>` : '');
       };
       let s = `<rect x="0" y="0" width="${w}" height="${h}" rx="26" fill="#121821" stroke="#2c3646" stroke-width="4"/>
@@ -873,6 +873,41 @@
         body: [w / 2, h / 2], verify: [54, 102], upload: [120, 102],
         setup: [gut + 200, ly(find(/setup\s*\(/))], loop: [gut + 200, ly(find(/loop\s*\(/))],
         line0: [w - 40, ly(0)], line1: [w - 40, ly(1)], line2: [w - 40, ly(2)], line3: [w - 40, ly(3)], line4: [w - 40, ly(4)] } };
+    }
+  };
+
+  // ------------------------------------------------------------------ PWM waveform (generic oscilloscope-style screen, no brand)
+  // c.duty: percent of each period the pin is HIGH (0..100). c.periods: cycles shown (default 4).
+  // c.vmax: the HIGH voltage (default 5). Draws an ideal rectangular wave between 0 V and vmax, the HIGH part in yellow,
+  // a dashed line at the average level (duty x vmax) when c.avg is true, and "<duty>% ON" at the top.
+  P.pwm_wave = {
+    name: 'PWM signal', fitW: 900, fitH: 560,
+    big(c) {
+      const w = 900, h = 560, x0 = 120, x1 = 860, yHi = 150, yLo = 450;
+      const duty = Math.max(0, Math.min(100, Number(c.duty ?? 50))), n = c.periods || 4, vmax = c.vmax ?? 5;
+      const per = (x1 - x0) / n, on = per * duty / 100;
+      let s = `<rect x="0" y="0" width="${w}" height="${h}" rx="30" fill="#0f1520" stroke="#2c3646" stroke-width="4"/>`;
+      for (let i = 0; i <= n * 2; i++) { const x = x0 + i * per / 2; s += `<line x1="${x}" y1="110" x2="${x}" y2="490" stroke="#9fb3c8" stroke-opacity=".08" stroke-width="2"/>`; }
+      for (let y = 150; y <= 450; y += 75) s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#9fb3c8" stroke-opacity=".08" stroke-width="2"/>`;
+      s += `<line x1="${x0}" y1="${yLo}" x2="${x1}" y2="${yLo}" stroke="#4a5568" stroke-width="3"/>
+        <line x1="${x0}" y1="110" x2="${x0}" y2="${yLo}" stroke="#4a5568" stroke-width="3"/>
+        <text x="${x0 - 18}" y="${yHi + 12}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="34" fill="#e8edf3">${vmax} V</text>
+        <text x="${x0 - 18}" y="${yLo + 12}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="34" fill="#e8edf3">0 V</text>`;
+      // the wave: HIGH segments filled softly, outline in yellow
+      let d = `M${x0},${duty >= 100 ? yHi : yLo}`;
+      for (let i = 0; i < n; i++) {
+        const a = x0 + i * per;
+        if (duty > 0 && duty < 100) { d += ` L${a},${yLo} L${a},${yHi} L${a + on},${yHi} L${a + on},${yLo}`;
+          s += `<rect x="${a}" y="${yHi}" width="${on}" height="${yLo - yHi}" fill="#FFD400" fill-opacity=".10"/>`; }
+      }
+      d += ` L${x1},${duty >= 100 ? yHi : yLo}`;
+      if (duty >= 100) s += `<rect x="${x0}" y="${yHi}" width="${x1 - x0}" height="${yLo - yHi}" fill="#FFD400" fill-opacity=".10"/>`;
+      s += `<path d="${d}" fill="none" stroke="#FFD400" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (c.avg) { const ya = yLo - (yLo - yHi) * duty / 100;
+        s += `<line x1="${x0}" y1="${ya}" x2="${x1}" y2="${ya}" stroke="#ffffff" stroke-width="4" stroke-dasharray="18 14" opacity=".8"/>`; }
+      s += `<text x="${(x0 + x1) / 2}" y="78" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="44" fill="#FFD400">${duty}% ON</text>`;
+      return { w, h, svg: s, anchors: { body: [w / 2, h / 2], high: [x0 + on / 2, yHi], low: [x0 + on + (per - on) / 2, yLo],
+        period: [x0 + per, yLo], avg: [x1 - 60, yLo - (yLo - yHi) * duty / 100], top: [w / 2, 40] } };
     }
   };
 
