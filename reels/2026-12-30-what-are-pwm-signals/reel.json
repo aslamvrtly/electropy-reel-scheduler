@@ -369,7 +369,7 @@
    },
    "en": [
     "Now a project: a breathing LED.",
-    "Use pin 9, marked with a tilde,",
+    "Use pin 9, with the wavy mark,",
     "and a 220 ohm resistor.",
     "It glows up, then fades down."
    ],
