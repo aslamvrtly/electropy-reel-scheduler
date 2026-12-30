@@ -3,9 +3,9 @@
  "issues": [
   {
    "severity": "error",
-   "where": "00:00-00:07 (before 1.1)",
-   "problem": "TTS prompt instructions ('Read aloud, word for word as a warm, friendly electronics teacher with a clear Indian English accent.') are spoken aloud at the beginning.",
-   "fix": "Remove the spoken prompt instructions so the audio begins directly with line 1.1."
+   "where": "7.2",
+   "problem": "\"tilde\" is mispronounced as \"tild\" (/tɡld/) rather than /ˈtɡldə/.",
+   "fix": "Pronounce \"tilde\" as /ˈtɡldə/ (til-duh)."
   }
  ],
  "ok": false,
