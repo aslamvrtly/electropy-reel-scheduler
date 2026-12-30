@@ -1,14 +1,12 @@
 {
- "at": "2026-12-30T10:23:58+00:00",
+ "at": "2026-12-30T11:13:52+00:00",
  "layers": {
   "code_checks_and_independent_review": true,
-  "gemini_review": true,
-  "audio_check_en": false,
-  "audio_check_ml": true
+  "gemini_review": false
  },
  "posts": {},
  "status": "held",
  "reasons": [
-  "en audio: 00:00-00:07 (before 1.1): TTS prompt instructions ('Read aloud, word for word as a warm, friendly electronics teacher with a clear Indian English accent.') are spoken aloud at the beginning."
+  "Scene 3 English voice and Malayalam voice: Says 'On most pins, about 490 times a second' ('മിക്ക pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ'). Fact [f3] specifies 'On most Arduino Uno PWM pins', not most pins in general. On the Arduino Uno, only 6 pins (3, 5, 6, 9, 10, 11) support PWM at all, and 4 of those 6 run at ~490 Hz."
  ]
 }
