@@ -29,10 +29,8 @@ class NoAudio(RuntimeError):
 
 
 def short_style(text):
-    """One-line direction, used when a take with the full notes came out far too long (notes read aloud)."""
-    if re.search(r"[\u0d00-\u0d7f]", text):
-        return ""   # Malayalam: even a one-line English direction got read aloud, so send the bare transcript
-    return "Read aloud, word for word, as a warm, friendly electronics teacher with a clear Indian English accent:"
+    """No direction at all: current Gemini voices read even a one-line English direction aloud (30 Dec 2026)."""
+    return ""
 
 
 def gemini_tts(text, voice, model, key, short=False):
@@ -114,14 +112,14 @@ def main():
         # or far shorter (lines skipped) is re-recorded
         n = sum(weight(l) for ls in scenes for l in ls)
         expect = n * (0.062 if lang == "en" else 0.07)
-        pcm, last, short = None, None, False
+        pcm, last, short = None, None, True   # bare transcript from the start: the full notes get read aloud and waste quota
         for m in candidates("tts", c["voice"].get("tts_model")):
             try:
                 for take in range(3):
                     got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"], short=short)
                     secs = len(got) / 2 / RATE
-                    print(f"TTS model {m}, take {take + 1}{' (short style prompt)' if short else ''}: {secs:.1f}s (script suggests about {expect:.0f}s)")
-                    # without the style notes in the prompt nothing extra can be read aloud, so allow a slower take
+                    print(f"TTS model {m}, take {take + 1}{' (transcript only)' if short else ''}: {secs:.1f}s (script suggests about {expect:.0f}s)")
+                    # with only the transcript in the prompt nothing extra can be read aloud, so allow a slower take
                     # (the Gemini audio check still compares every word); otherwise retries burn the free daily quota
                     if 0.6 * expect <= secs <= (1.55 if short else 1.35) * expect:
                         pcm = got; break
