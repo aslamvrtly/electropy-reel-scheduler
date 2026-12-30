@@ -177,12 +177,12 @@
    },
    "en": [
     "<short pause> The secret: it blinks, very fast.",
-    "On most pins, about 490 times a second.",
+    "On most PWM pins, about 490 times a second.",
     "Your eyes cannot see the flicker."
    ],
    "ml": [
     "<short pause> രഹസ്യം ഇതാണ്: അത് വളരെ വേഗത്തിൽ blink ചെയ്യുന്നു.",
-    "മിക്ക pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ.",
+    "മിക്ക PWM pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ.",
     "ആ flicker നമ്മുടെ കണ്ണിന് കാണാൻ പറ്റില്ല."
    ]
   },
@@ -446,7 +446,7 @@
    ],
    "ml": [
     "അടുത്തത്: ഒരു button കൊണ്ട്",
-    "ഒരു mini traffic signal ഓടിക്കാമോ?",
+    "ഒരു mini traffic signal control ചെയ്യാമോ?",
     "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
    ]
   }
@@ -471,8 +471,8 @@
   ]
  },
  "caption": {
-  "en": "How does an LED glow half-bright when its pin is only ON or OFF? 🤔\n\nThe trick is PWM: the pin switches fully on and fully off very fast, about 490 times a second on most Arduino Uno pins. Your eyes only see the average light, so a 50% duty cycle looks dimmer.\n\nSave this before you build your first dimmer.\nChapter 38 of learning electronics from zero",
-  "ml": "Pin ON അല്ലെങ്കിൽ OFF മാത്രം ആകുമ്പോൾ LED എങ്ങനെ പകുതി brightness-ൽ glow ചെയ്യും? 🤔\n\nഅതാണ് PWM: pin വളരെ വേഗത്തിൽ fully on, fully off ആകുന്നു, മിക്ക Arduino Uno pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ. നമ്മുടെ കണ്ണ് average light മാത്രം കാണും, അതുകൊണ്ട് 50% duty cycle മങ്ങിയതായി തോന്നും.\n\nആദ്യ dimmer ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 38 of learning electronics from zero"
+  "en": "How does an LED glow half-bright when its pin is only ON or OFF? 🤔\n\nThe trick is PWM: the pin switches fully on and fully off very fast, about 490 times a second on most Arduino Uno PWM pins. Your eyes only see the average light, so a 50% duty cycle looks dimmer.\n\nSave this before you build your first dimmer.\nChapter 38 of learning electronics from zero",
+  "ml": "Pin ON അല്ലെങ്കിൽ OFF മാത്രം ആകുമ്പോൾ LED എങ്ങനെ പകുതി brightness-ൽ glow ചെയ്യും? 🤔\n\nഅതാണ് PWM: pin വളരെ വേഗത്തിൽ fully on, fully off ആകുന്നു, മിക്ക Arduino Uno PWM pins-ലും ഒരു second-ൽ ഏകദേശം 490 തവണ. നമ്മുടെ കണ്ണ് average light മാത്രം കാണും, അതുകൊണ്ട് 50% duty cycle മങ്ങിയതായി തോന്നും.\n\nആദ്യ dimmer ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 38 of learning electronics from zero"
  },
  "hashtags": {
   "en": [
