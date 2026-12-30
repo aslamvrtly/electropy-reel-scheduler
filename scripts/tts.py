@@ -121,7 +121,9 @@ def main():
                     got = gemini_tts(text, c["voice"]["speaker"], m, os.environ["GEMINI_API_KEY"], short=short)
                     secs = len(got) / 2 / RATE
                     print(f"TTS model {m}, take {take + 1}{' (short style prompt)' if short else ''}: {secs:.1f}s (script suggests about {expect:.0f}s)")
-                    if 0.6 * expect <= secs <= 1.35 * expect:
+                    # without the style notes in the prompt nothing extra can be read aloud, so allow a slower take
+                    # (the Gemini audio check still compares every word); otherwise retries burn the free daily quota
+                    if 0.6 * expect <= secs <= (1.55 if short else 1.35) * expect:
                         pcm = got; break
                     last = f"take {take + 1} was {secs:.0f}s for a script of about {expect:.0f}s"
                     if secs > 1.8 * expect:
