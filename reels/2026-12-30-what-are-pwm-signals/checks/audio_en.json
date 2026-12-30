@@ -1,14 +1,7 @@
 {
- "verdict": "fail",
- "issues": [
-  {
-   "severity": "error",
-   "where": "7.2",
-   "problem": "\"tilde\" is mispronounced as \"tild\" (/tɡld/) rather than /ˈtɡldə/.",
-   "fix": "Pronounce \"tilde\" as /ˈtɡldə/ (til-duh)."
-  }
- ],
- "ok": false,
+ "verdict": "pass",
+ "issues": [],
+ "ok": true,
  "model": [
   "gemini-flash-latest",
   "gemini-pro-latest",

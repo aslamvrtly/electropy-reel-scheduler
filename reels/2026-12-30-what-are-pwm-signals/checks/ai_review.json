@@ -3,9 +3,15 @@
  "issues": [
   {
    "severity": "warning",
-   "where": "Scene 10, English and Malayalam voice",
-   "problem": "English voice says 'Follow Electropy' whereas Malayalam voice says 'Electropy Malayalam follow ചെയ്യൂ'.",
-   "fix": "Use the same channel name in both languages, e.g., 'Electropy Malayalam' or 'Electropy'."
+   "where": "Scene 7, English voice vs Malayalam voice",
+   "problem": "English says \"with the wavy mark\" while Malayalam says \"Tilde mark ഉള്ള\" (using the term \"Tilde\" rather than \"wavy mark\").",
+   "fix": "Use consistent terminology across both languages, for example \"with the tilde (~) mark\" in English or \"wavy tilde mark\" in both."
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 8, English and Malayalam voice",
+   "problem": "Both voices say \"Each loop, the value goes up by 5, and at 255 it turns around\", which omits that after turning around it decreases by 5 each loop until reaching 0 again (as shown in the code).",
+   "fix": "Clarify slightly, e.g., \"Each loop, the value steps by 5—going up to 255, then back down to 0—every 30 milliseconds.\""
   }
  ],
  "ok": true,
