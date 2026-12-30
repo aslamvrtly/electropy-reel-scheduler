@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-30T10:23:58+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": true,
+  "audio_check_en": false,
+  "audio_check_ml": true
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "en audio: 00:00-00:07 (before 1.1): TTS prompt instructions ('Read aloud, word for word as a warm, friendly electronics teacher with a clear Indian English accent.') are spoken aloud at the beginning."
+ ]
+}
