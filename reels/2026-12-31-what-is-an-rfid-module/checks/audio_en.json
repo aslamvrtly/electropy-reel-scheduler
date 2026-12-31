@@ -1,13 +1,6 @@
 {
  "verdict": "pass",
- "issues": [
-  {
-   "severity": "warning",
-   "where": "10.3 (01:11)",
-   "problem": "Brief loud click/glitch noise right after the final word 'zero'.",
-   "fix": "Trim the trailing audio artifact."
-  }
- ],
+ "issues": [],
  "ok": true,
  "model": [
   "gemini-flash-latest",
