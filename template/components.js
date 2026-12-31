@@ -911,6 +911,96 @@
     }
   };
 
+  // ------------------------------------------------------------------ RFID card (13.56 MHz passive card, ISO ID-1 size, no brand or text)
+  // ISO/IEC 7810 ID-1 outline 85.6 x 53.98 mm, corner radius 3.18 mm, drawn at 6 px/mm (514 x 324).
+  // A passive card has no battery: inside are only a small chip (IC) and its antenna, a flat coil of a few turns
+  // running around the edge of the card. c.xray: the white plastic is drawn see-through so the coil and chip show.
+  // c.powered: the chip has power from a reader's field (warm glow on the chip, coil drawn in yellow).
+  // No schematic symbol (an RFID card has no standard symbol).
+  function rfidCard(c, x0, y0) {
+    const k = 6, w = 85.6 * k, h = 53.98 * k, r = 3.18 * k, xr = !!c.xray, pw = !!c.powered;
+    let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="${r}" fill="${xr ? '#e9eef5' : '#f4f6f9'}" fill-opacity="${xr ? .16 : 1}"
+        stroke="${xr ? '#9fb3c8' : '#c9d2dd'}" stroke-width="4"/>`;
+    if (!xr) s += `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="${r}" fill="url(#gShine)" opacity=".5"/>
+        <rect x="${x0 + 30}" y="${y0 + 32}" width="${w - 60}" height="16" rx="8" fill="#d9e0e8"/>`;
+    // antenna: 4 rectangular turns near the edge, plus the bridge over the turns back to the chip
+    const col = pw ? '#FFD400' : '#c98a3a', op = xr ? 1 : 0;
+    if (xr) {
+      for (let i = 0; i < 4; i++) { const m = 22 + i * 11;
+        s += `<rect x="${x0 + m}" y="${y0 + m}" width="${w - 2 * m}" height="${h - 2 * m}" rx="${Math.max(6, r - i * 3)}" fill="none" stroke="${col}" stroke-width="5" opacity="${op}"/>`; }
+      const cx = x0 + w - 120, cy = y0 + h / 2;
+      s += `<path d="M${x0 + w - 22},${cy - 18} L${cx + 22},${cy - 18} M${x0 + w - 55},${cy + 18} L${cx + 22},${cy + 18}" stroke="${col}" stroke-width="5" fill="none"/>`;
+      if (pw) s += `<circle cx="${cx}" cy="${cy}" r="90" fill="url(#gGlow)"/>`;
+      s += `<rect x="${cx - 24}" y="${cy - 24}" width="48" height="48" rx="5" fill="#1b1e23" stroke="${pw ? '#ffb347' : '#4a515c'}" stroke-width="3"/>
+        <rect x="${cx - 24}" y="${cy - 24}" width="48" height="48" rx="5" fill="url(#gShine)" opacity=".35"/>`;
+    }
+    return { svg: s, w, h, chip: [x0 + w - 120, y0 + h / 2], coil: [x0 + 22, y0 + h / 2], edge: [x0 + w / 2, y0 + 22] };
+  }
+  P.rfid_card = {
+    name: 'RFID card', fitW: 820, fitH: 560,
+    big(c) {
+      const pad = 20, k = rfidCard(c, pad, pad);
+      return { w: k.w + 2 * pad, h: k.h + 2 * pad, svg: k.svg, anchors: { body: [pad + k.w / 2, pad + k.h / 2], chip: k.chip,
+        antenna: k.coil, coil: k.coil, top: k.edge } };
+    }
+  };
+
+  // ------------------------------------------------------------------ RFID reader module (RC522-style board, top view, no text or brand)
+  // Common hobby board for the MFRC522 13.56 MHz reader IC, about 40 x 60 mm: most of the board is the PCB antenna
+  // (a rectangular copper loop of a few turns), with the 32-pin reader chip, its crystal and a few small parts below it
+  // and a row of 8 header pins along the bottom edge. Drawn at 9 px/mm.
+  // c.field: yellow arcs above the antenna (the reader's radio field). c.card: an RFID card held in that field above
+  // the board (c.card_powered: its chip has power). No schematic symbol.
+  P.rfid_reader = {
+    name: 'RFID reader', fitW: 620, fitH: 760,
+    big(c) {
+      const k = 9, bw = 40 * k, bh = 60 * k, W2 = 600;
+      const top = c.card ? 470 : (c.field ? 220 : 20), bx = (W2 - bw) / 2, by = top;
+      let s = '';
+      // board
+      s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="14" fill="#1f5fb8" stroke="#163f7a" stroke-width="5"/>
+        <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="14" fill="url(#gShine)" opacity=".22"/>`;
+      // mounting holes
+      [[bx + 30, by + 30], [bx + bw - 30, by + 30], [bx + 30, by + bh - 120], [bx + bw - 30, by + bh - 120]].forEach(([x, y]) =>
+        s += `<circle cx="${x}" cy="${y}" r="16" fill="#c9ced6" stroke="#8a9099" stroke-width="2"/><circle cx="${x}" cy="${y}" r="10" fill="#0A0E14"/>`);
+      // PCB antenna: 3 copper turns
+      const ax = bx + 60, ay = by + 26, aw = bw - 120, ah = 262;
+      for (let i = 0; i < 3; i++) { const m = i * 14;
+        s += `<rect x="${ax + m}" y="${ay + m}" width="${aw - 2 * m}" height="${ah - 2 * m}" rx="10" fill="none" stroke="${c.field ? '#FFD400' : '#d9b45a'}" stroke-opacity="${c.field ? .9 : .85}" stroke-width="6"/>`; }
+      // traces from the antenna down to the matching parts
+      s += `<path d="M${ax + aw / 2 - 20},${ay + ah} L${ax + aw / 2 - 20},${ay + ah + 40} M${ax + aw / 2 + 20},${ay + ah} L${ax + aw / 2 + 20},${ay + ah + 40}" stroke="#d9b45a" stroke-opacity=".7" stroke-width="5"/>`;
+      // small SMD parts (capacitors, inductors) below the antenna
+      [[-110, 0], [-70, 0], [70, 0], [110, 0], [-110, 40], [110, 40]].forEach(([dx, dy]) =>
+        s += `<rect x="${bx + bw / 2 + dx - 12}" y="${ay + ah + 26 + dy}" width="24" height="14" rx="2" fill="${dy ? '#3a3020' : '#b89a6a'}" stroke="#2a2e35" stroke-width="1.5"/>`);
+      // 32-pin square reader chip (QFN-like, pins on all four sides) and a crystal
+      const chx = bx + bw / 2 - 20, chy = by + 380, cs = 62;
+      for (let i = 0; i < 8; i++) { const o = -cs / 2 + 6 + i * ((cs - 12) / 7);
+        s += `<rect x="${chx + o - 2}" y="${chy - cs / 2 - 6}" width="4" height="6" fill="#c9ced6"/><rect x="${chx + o - 2}" y="${chy + cs / 2}" width="4" height="6" fill="#c9ced6"/>
+          <rect x="${chx - cs / 2 - 6}" y="${chy + o - 2}" width="6" height="4" fill="#c9ced6"/><rect x="${chx + cs / 2}" y="${chy + o - 2}" width="6" height="4" fill="#c9ced6"/>`; }
+      s += `<rect x="${chx - cs / 2}" y="${chy - cs / 2}" width="${cs}" height="${cs}" rx="4" fill="#1b1e23" stroke="#4a515c" stroke-width="2"/>
+        <circle cx="${chx - cs / 2 + 10}" cy="${chy - cs / 2 + 10}" r="4" fill="#3a414c"/>
+        <rect x="${chx + 70}" y="${chy - 16}" width="58" height="32" rx="14" fill="url(#gSilver)" stroke="#5d636b" stroke-width="2"/>`;
+      // 8 header pins along the bottom edge (2.54 mm pitch)
+      const p = 2.54 * k, px0 = bx + bw / 2 - 3.5 * p, py = by + bh - 34;
+      s += `<rect x="${px0 - p / 2}" y="${py - p / 2}" width="${8 * p}" height="${p}" rx="3" fill="#16191e"/>`;
+      for (let i = 0; i < 8; i++) s += `<rect x="${px0 + i * p - 5}" y="${py - 5}" width="10" height="${34 + 40}" rx="2" fill="url(#gLeadV)" stroke="#6d737a" stroke-width="1"/>
+        <circle cx="${px0 + i * p}" cy="${py}" r="9" fill="#e8c96a" stroke="#9c8030" stroke-width="2"/>`;
+      // the reader's field: arcs rising from the antenna
+      const fcx = W2 / 2, fy = by + 10;
+      if (c.field) [70, 130, 190].forEach((rr, i) => s += `<path d="M${fcx - rr * 1.25},${fy - 6} A${rr * 1.25},${rr * .85} 0 0 1 ${fcx + rr * 1.25},${fy - 6}"
+          fill="none" stroke="#FFD400" stroke-width="7" stroke-linecap="round" opacity="${.85 - i * .22}"/>`);
+      let cardA = null;
+      if (c.card) {
+        const cd = rfidCard({ xray: true, powered: !!c.card_powered }, 0, 0), sc = 0.9, cx0 = (W2 - cd.w * sc) / 2, cy0 = 10;
+        s += `<g transform="translate(${cx0},${cy0}) scale(${sc})">${cd.svg}</g>`;
+        cardA = [cx0 + cd.chip[0] * sc, cy0 + cd.chip[1] * sc];
+      }
+      const h = by + bh + 50;
+      return { w: W2, h, svg: s, anchors: { body: [W2 / 2, by + bh / 2], antenna: [ax + aw, ay + ah / 2], chip: [chx, chy],
+        pins: [bx + bw / 2, by + bh + 30], field: [fcx + 160, fy - 120], card: cardA || [W2 / 2, 20], card_chip: cardA || [W2 / 2, 20] } };
+    }
+  };
+
   window.EPY_PARTS = P;
   window.EPY_DEFS = DEFS;
   window.EPY_esc = esc;

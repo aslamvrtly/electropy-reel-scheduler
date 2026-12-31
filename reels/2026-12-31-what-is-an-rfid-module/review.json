@@ -1,0 +1,23 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {"where": "scene 8, line 2 (en)", "problem": "Minor style only (not a factual issue): 'This module reads only up to about 5 centimetres.' is 9 words, one over the 3-8 word subtitle-chunk guideline. verify.py does not flag it.", "fix": "Optional: shorten, e.g. 'It reads only up to about 5 centimetres.' (Malayalam can stay as it is)."},
+  {"where": "fact_sheet f7", "problem": "Minor, non-blocking: the 'operating range 2.5 V to 3.3 V' wording matches components101, SunFounder and the MFRC522 features list, but the MFRC522 quick-reference table gives 2.5 V to 3.6 V for VDDA/VDDD. The reel only says '3.3 volts', which every source supports, so nothing on screen or in the voice is wrong.", "fix": "None needed for this reel. Optionally write the range as 'module sold for 3.3 V (IC supply 2.5 V to 3.6 V)' in future fact sheets."}
+ ],
+ "checked_sources": [
+  "https://technav.ieee.org/topic/passive-rfid-tags/ (passive tags have no internal battery and take all operating power from the reader's RF field; antenna + integrated circuit; electromagnetic induction at LF/HF) - supports f1, f2, f4",
+  "https://electronics.howstuffworks.com/rfid4.htm ('RFID stands for Radio Frequency Identification'; passive tags rely entirely on the reader as their power source; microchip + antenna) - supports f1, f2, f6",
+  "https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf (carrier field 'used for the power supply of the card'; 'In the anticollision loop the identifier of a card is read'; 'Manufacturer programmed 7-byte UID or 4-byte NUID'; 13.56 MHz) - supports f1, f4, f5",
+  "https://www.digikey.co.uk/htmldatasheets/production/993456/0/0/1/mfrc522.html (reader/writer IC for contactless communication at 13.56 MHz; typical operating distance up to 50 mm depending on antenna size and tuning; 2.5 V to 3.3 V supply in features, 2.5-3.6 V in table; SPI) - supports f3, f7, f9",
+  "https://components101.com/wireless/rc522-rfid-module (based on NXP MFRC522; 13.56 MHz; operating voltage 2.5 V to 3.3 V; read range 5 cm; SPI) - supports f3, f7, f9",
+  "https://docs.sunfounder.com/projects/inventor-lab-kit/en/latest/lessons/33_rfid_module.html (MFRC522 module at 13.56 MHz; 2.5 to 3.3 V; 4-pin SPI) - supports f3, f7",
+  "https://docs.sunfounder.com/projects/inventor-lab-kit/en/latest/lessons/34_access_control_system.html (compares scanned UID with authorized UIDs; grant opens door, otherwise 'Access Denied') - supports f8",
+  "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/components/component_mfrc522.html (tags contain an IC and an antenna; passive tags have no independent energy source) - supports f1, f2",
+  "https://randomnerdtutorials.com/security-access-using-mfrc522-rfid-reader-with-arduino/ ('RFID means radio-frequency identification'; 'You must power this device to 3.3V!'; 'Each tag has his own identification (UID)'; code prints Authorized access / Access denied; SPI) - supports f5, f6, f7, f8",
+  "https://www.hackster.io/rachnajain/rc522-rfid-module-with-arduino-uno-305ff0 (VCC 3.3 V only, 5 V can damage; SPI to Arduino UNO) - supports f7",
+  "https://lab.arts.ac.uk/books/physical-computing/page/using-an-mfrc522-rfid-reader ('RFID means radio-frequency identification') - supports f6",
+  "Repo checks: glossary.json (RFID/ID defined in terms, SPI not spoken), style/voice.md, style/video.md, schedule.json (next row = gas sensor, matches outro), config.json CTAs (match outro line 3 in both languages), template/components.js rfid_card (ISO ID-1 85.6 x 53.98 mm, coil around edge, chip inside, no battery) and rfid_reader (RC522-style board, PCB antenna loop, 32-pin reader IC, crystal, 8-pin header, field arcs, card held above). EN/ML line counts equal in all 10 scenes; Malayalam matches the English meaning line by line with no added or dropped claims and reads naturally.",
+  "python3 scripts/verify.py reels/2026-12-31-what-is-an-rfid-module --no-review: OK (only warning: review.json missing)"
+ ]
+}

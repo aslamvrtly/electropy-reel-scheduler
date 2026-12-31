@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-31",
+ "sheet_row": 48,
+ "chapter": 47,
+ "topic": "What is an RFID Module?",
+ "publish_at": "2026-12-31T19:00:00+05:30",
+ "title": {
+  "en": "This Card Has No Battery. So How Does It Open Doors? RFID | Electronics Chapter 47",
+  "ml": "ഈ card-ൽ battery ഇല്ല, പിന്നെ എങ്ങനെ door തുറക്കുന്നു? RFID | Electronics Chapter 47"
+ },
+ "fact_sheet": [
+  {"id": "f1", "claim": "Passive RFID tags and cards carry no internal battery; they draw their operating power from the reader's radio-frequency field (the reader is their power source).",
+   "sources": ["https://technav.ieee.org/topic/passive-rfid-tags/", "https://electronics.howstuffworks.com/rfid4.htm", "https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf"]},
+  {"id": "f2", "claim": "A passive RFID tag consists of an antenna and an integrated circuit (a microchip).",
+   "sources": ["https://technav.ieee.org/topic/passive-rfid-tags/", "https://docs.sunfounder.com/projects/elite-explorer-kit/en/latest/components/component_mfrc522.html", "https://electronics.howstuffworks.com/rfid4.htm"]},
+  {"id": "f3", "claim": "The RC522 module is based on the NXP MFRC522 reader/writer IC for contactless communication at 13.56 MHz.",
+   "sources": ["https://www.digikey.co.uk/htmldatasheets/production/993456/0/0/1/mfrc522.html", "https://components101.com/wireless/rc522-rfid-module", "https://docs.sunfounder.com/projects/inventor-lab-kit/en/latest/lessons/33_rfid_module.html"]},
+  {"id": "f4", "claim": "At low and high frequencies (such as 13.56 MHz) a passive tag's antenna picks up energy from the reader's field by electromagnetic induction, which powers its chip; the reader's carrier field is used for the power supply of the card.",
+   "sources": ["https://technav.ieee.org/topic/passive-rfid-tags/", "https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf"]},
+  {"id": "f5", "claim": "When powered, the card sends back its identifier: in the anticollision loop the reader reads the card's identifier (ID, called the UID), which the manufacturer programs into each card. Each tag has its own identification.",
+   "sources": ["https://www.nxp.com/docs/en/data-sheet/MF1S70YYX_V1.pdf", "https://randomnerdtutorials.com/security-access-using-mfrc522-rfid-reader-with-arduino/"]},
+  {"id": "f6", "claim": "RFID stands for Radio Frequency Identification.",
+   "sources": ["https://electronics.howstuffworks.com/rfid4.htm", "https://randomnerdtutorials.com/security-access-using-mfrc522-rfid-reader-with-arduino/", "https://lab.arts.ac.uk/books/physical-computing/page/using-an-mfrc522-rfid-reader"]},
+  {"id": "f7", "claim": "The RC522 module is powered with 3.3 V (operating range 2.5 V to 3.3 V) and talks to an Arduino over SPI.",
+   "sources": ["https://randomnerdtutorials.com/security-access-using-mfrc522-rfid-reader-with-arduino/", "https://docs.sunfounder.com/projects/inventor-lab-kit/en/latest/lessons/33_rfid_module.html", "https://www.hackster.io/rachnajain/rc522-rfid-module-with-arduino-uno-305ff0", "https://components101.com/wireless/rc522-rfid-module"]},
+  {"id": "f8", "claim": "Access control with an RC522 and an Arduino: the Arduino reads the card's ID (UID) and compares it with the stored, authorized ID; if it matches, access is granted, if not, access is denied.",
+   "sources": ["https://randomnerdtutorials.com/security-access-using-mfrc522-rfid-reader-with-arduino/", "https://docs.sunfounder.com/projects/inventor-lab-kit/en/latest/lessons/34_access_control_system.html"]},
+  {"id": "f9", "claim": "The RC522 module reads cards only at short range: read range about 5 cm; the MFRC522's typical operating distance is up to 50 mm depending on the antenna size and tuning.",
+   "sources": ["https://components101.com/wireless/rc522-rfid-module", "https://www.digikey.co.uk/htmldatasheets/production/993456/0/0/1/mfrc522.html"]}
+ ],
+ "terms": {"RFID": "Radio Frequency Identification", "ID": "Identification"},
+ "scenes": [
+  {
+   "heading": "No **battery**?",
+   "facts": ["f1"],
+   "visual": {"type": "parts", "parts": [{"component": {"kind": "rfid_card", "id": "k1"}, "name": "Door access card", "at": 0}]},
+   "en": ["This card has no battery.", "So how does it open doors?"],
+   "ml": ["ഈ card-ൽ battery ഇല്ല.", "പിന്നെ ഇത് എങ്ങനെ door തുറക്കുന്നു?"]
+  },
+  {
+   "heading": "Look **inside**",
+   "facts": ["f1", "f2"],
+   "visual": {"type": "component", "component": {"kind": "rfid_card", "id": "k1", "xray": true}, "symbol": false,
+     "labels": [{"anchor": "chip", "text": "Chip", "side": "bottom", "at": 1}, {"anchor": "top", "text": "Antenna", "side": "top", "at": 2}]},
+   "en": ["Let's look inside the card.", "A tiny chip,", "and an antenna around it.", "But with no battery,", "who powers the chip?"],
+   "ml": ["Card-ന്റെ ഉള്ളിലേക്ക് ഒന്ന് നോക്കാം.", "ഒരു ചെറിയ chip,", "അതിന് ചുറ്റും ഒരു antenna.", "പക്ഷേ battery ഇല്ലെങ്കിൽ,", "ഈ chip-ന് power ആര് കൊടുക്കും?"]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": ["f1", "f3", "f4"],
+   "visual": {"type": "component", "component": {"kind": "rfid_reader", "id": "rd", "field": true, "card": true, "card_powered": true}, "symbol": false,
+     "labels": [{"anchor": "field", "text": "13.56 MHz field", "side": "right", "at": 1}, {"anchor": "card_chip", "text": "Chip wakes up", "side": "right", "at": 4}]},
+   "en": ["<short pause> The secret is the reader.", "It sends out a radio field,", "at 13.56 megahertz.", "The card's antenna catches its energy,", "and the chip wakes up."],
+   "ml": ["<short pause> രഹസ്യം reader-ൽ ആണ്.", "അത് ഒരു radio field പുറത്തേക്ക് അയക്കുന്നു,", "13.56 megahertz-ൽ.", "Card-ന്റെ antenna ആ energy പിടിച്ചെടുക്കുന്നു,", "അപ്പോൾ chip ഉണരുന്നു."]
+  },
+  {
+   "heading": "It sends its **ID**",
+   "facts": ["f5"],
+   "visual": {"type": "component", "component": {"kind": "rfid_reader", "id": "rd", "field": true, "card": true, "card_powered": true}, "symbol": false,
+     "labels": [{"anchor": "card_chip", "text": "Card ID", "side": "right", "at": 1}]},
+   "en": ["Then the chip answers back", "with its own ID number,", "set inside it by the maker."],
+   "ml": ["അപ്പോൾ chip തിരിച്ച് മറുപടി അയക്കും,", "അതിന്റെ സ്വന്തം ID number,", "നിർമ്മിച്ചവർ തന്നെ അതിനുള്ളിൽ വെച്ചത്."]
+  },
+  {
+   "heading": "Meet **RFID**",
+   "facts": ["f3", "f6"],
+   "visual": {"type": "component", "component": {"kind": "rfid_reader", "id": "rd"}, "symbol": false,
+     "labels": [{"anchor": "antenna", "text": "Antenna loop", "side": "right", "at": 2}, {"anchor": "chip", "text": "Reader chip", "side": "left", "at": 2}]},
+   "en": ["This is called RFID,", "Radio Frequency Identification.", "And this little board is an RFID module."],
+   "ml": ["ഇതിനെ RFID എന്ന് പറയും,", "അതായത് Radio Frequency Identification.", "ഈ ചെറിയ board ആണ് RFID module."]
+  },
+  {
+   "heading": "Build a **card lock**",
+   "facts": ["f7", "f8"],
+   "visual": {"type": "parts", "parts": [
+     {"component": {"kind": "arduino_uno", "id": "a1"}, "name": "Arduino Uno", "at": 1},
+     {"component": {"kind": "rfid_reader", "id": "rd2"}, "name": "RFID module", "at": 1},
+     {"component": {"kind": "rfid_card", "id": "k2"}, "name": "Your card", "at": 3}]},
+   "en": ["Now a project: a card lock.", "Connect the module to an Arduino.", "It runs on 3.3 volts.", "Then tap your card."],
+   "ml": ["ഇനി ഒരു project: ഒരു card lock.", "Module ഒരു Arduino-യുമായി connect ചെയ്യുക.", "ഇത് 3.3 volt-ൽ ആണ് work ചെയ്യുന്നത്.", "എന്നിട്ട് നിങ്ങളുടെ card tap ചെയ്യുക."]
+  },
+  {
+   "heading": "Right card, **wrong** card",
+   "facts": ["f8"],
+   "visual": {"type": "compare",
+     "left": {"title": "Saved card", "component": {"kind": "rfid_card", "id": "k3"}, "points": ["ID matches", "Access granted"], "at": 2},
+     "right": {"title": "Other card", "component": {"kind": "rfid_card", "id": "k4"}, "points": [{"text": "No match", "cross": true}, {"text": "Access denied", "cross": true}], "at": 3}},
+   "en": ["The Arduino reads the card's ID,", "and checks it against the saved one.", "A match? Access granted.", "No match? Access denied."],
+   "ml": ["Arduino card-ന്റെ ID വായിക്കുന്നു,", "save ചെയ്ത ID-യുമായി ഒത്തുനോക്കുന്നു.", "Match ആണോ? Access granted.", "Match ഇല്ലേ? Access denied."]
+  },
+  {
+   "heading": "Why you **tap** it",
+   "facts": ["f9"],
+   "visual": {"type": "component", "component": {"kind": "rfid_reader", "id": "rd", "field": true}, "symbol": false,
+     "labels": [{"anchor": "field", "text": "About 5 cm", "side": "right", "at": 1}]},
+   "en": ["And why hold the card so close?", "This module reads only up to about 5 centimetres."],
+   "ml": ["Card ഇത്ര അടുത്ത് പിടിക്കുന്നത് എന്തിനാണ്?", "ഈ module ഏകദേശം 5 centimetre വരെ മാത്രമേ വായിക്കൂ."]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": ["f1", "f4", "f5"],
+   "visual": {"type": "takeaway", "text": "No battery needed: the **reader powers the card**."},
+   "en": ["So that card with no battery?", "The reader powers it,", "and the card answers with its ID."],
+   "ml": ["അപ്പോൾ battery ഇല്ലാത്ത ആ card?", "Reader ആണ് അതിന് power കൊടുക്കുന്നത്,", "card തന്റെ ID തിരിച്ച് അയക്കുന്നു."]
+  },
+  {
+   "heading": "Up next",
+   "visual": {"type": "outro", "next": "How does a gas alarm **smell** gas?", "cta_at": 2},
+   "en": ["Next: how does a gas alarm", "smell a gas leak?", "Follow Electropy and learn electronics from zero."],
+   "ml": ["അടുത്തത്: ഒരു gas alarm", "gas leak എങ്ങനെ മണത്തറിയുന്നു?", "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "No battery inside",
+  "title": "How does it work?",
+  "subtitle": "RFID explained",
+  "hero": [
+   {"kind": "rfid_card", "id": "k1", "xray": true, "powered": true},
+   {"kind": "rfid_reader", "id": "rd", "field": true}
+  ]
+ },
+ "caption": {
+  "en": "This card has no battery. So how does it open doors? 🤔\n\nThe RFID reader sends out a 13.56 MHz radio field. The card's antenna catches that energy, its chip wakes up and sends back its ID number. The Arduino checks the ID and opens, or says no.\n\nSave this before you build your first card lock.\nChapter 47 of learning electronics from zero",
+  "ml": "ഈ card-ൽ battery ഇല്ല. പിന്നെ ഇത് എങ്ങനെ door തുറക്കുന്നു? 🤔\n\nRFID reader ഒരു 13.56 MHz radio field അയക്കുന്നു. Card-ന്റെ antenna ആ energy പിടിച്ചെടുക്കും, chip ഉണർന്ന് അതിന്റെ ID number തിരിച്ച് അയക്കും. Arduino ആ ID check ചെയ്ത് door തുറക്കും, അല്ലെങ്കിൽ ഇല്ല എന്ന് പറയും.\n\nആദ്യ card lock ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 47 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": ["#electronics", "#arduino", "#learnelectronics", "#rfid", "#electropy"],
+  "ml": ["#electronicsmalayalam", "#malayalam", "#arduino", "#rfid", "#electropy"]
+ }
+}
