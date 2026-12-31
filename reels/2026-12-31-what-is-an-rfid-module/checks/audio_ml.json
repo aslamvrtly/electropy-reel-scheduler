@@ -1,13 +1,6 @@
 {
  "verdict": "pass",
- "issues": [
-  {
-   "severity": "warning",
-   "where": "10.3",
-   "problem": "The audio cuts off slightly abruptly at the very end of the final word (പഠിക്കാം).",
-   "fix": "Leave a brief trailing silence after the last word."
-  }
- ],
+ "issues": [],
  "ok": true,
  "model": [
   "gemini-flash-latest",
