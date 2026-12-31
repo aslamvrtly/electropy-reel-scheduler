@@ -301,7 +301,7 @@
    "date": "2026-12-22",
    "topic": "What are PWM Signals?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 38
   },
   {
@@ -373,7 +373,7 @@
    "date": "2026-12-31",
    "topic": "What is an RFID Module?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 47
   },
   {
@@ -801,5 +801,5 @@
    "chapter": 100
   }
  ],
- "synced_at": "2026-12-30T10:03:50+00:00"
+ "synced_at": "2026-12-31T03:16:28+00:00"
 }
