@@ -323,13 +323,13 @@
    "en": [
     "Now a project: a card lock.",
     "Connect the module to an Arduino.",
-    "It runs on 3.3 volts.",
+    "The module runs on 3.3 volts.",
     "Then tap your card."
    ],
    "ml": [
     "ഇനി ഒരു project: ഒരു card lock.",
     "Module ഒരു Arduino-യുമായി connect ചെയ്യുക.",
-    "ഇത് 3.3 volt-ൽ ആണ് work ചെയ്യുന്നത്.",
+    "ഈ module 3.3 volt-ൽ ആണ് work ചെയ്യുന്നത്.",
     "എന്നിട്ട് നിങ്ങളുടെ card tap ചെയ്യുക."
    ]
   },
