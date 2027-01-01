@@ -1,0 +1,12 @@
+{
+ "at": "2027-01-01T19:28:00+00:00",
+ "layers": {
+  "code_checks_and_independent_review": true,
+  "gemini_review": false
+ },
+ "posts": {},
+ "status": "held",
+ "reasons": [
+  "Scene 2 on-screen labels: The pins are labeled as [\"Power +\", \"Ground\", \"Output\"], which places Ground at the middle pin (pin 2) and Output at pin 3. According to fact f3 and the voiceover, the middle pin (pin 2) is VOUT (Output) and pin 3 is GND (Ground)."
+ ]
+}

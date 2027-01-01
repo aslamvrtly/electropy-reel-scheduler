@@ -1,0 +1,48 @@
+{
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "2.3",
+   "problem": "\"Fresnel\" is pronounced with an audible 's' (\"frez-nel\") rather than the standard silent 's' (\"fren-EL\").",
+   "fix": "Pronounce \"Fresnel\" as /freɪˈnɛl/ or /frɛˈnɛl/."
+  },
+  {
+   "severity": "error",
+   "where": "9.2",
+   "problem": "The word \"beep\" was read as \"beat\".",
+   "fix": "Read \"beep faster as you get closer?\""
+  },
+  {
+   "severity": "error",
+   "where": "9.3",
+   "problem": "The brand name \"Electropy\" was read as \"Electrify\".",
+   "fix": "Read \"Electropy\" instead of \"Electrify\"."
+  }
+ ],
+ "ok": false,
+ "model": [
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-4-helium",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-omni-flash-preview",
+  "gemini-helium",
+  "gemini-transcribe-1"
+ ]
+}
