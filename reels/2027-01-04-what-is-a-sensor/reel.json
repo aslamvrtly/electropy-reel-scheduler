@@ -1,0 +1,363 @@
+{
+ "date": "2027-01-04",
+ "sheet_row": 42,
+ "chapter": 41,
+ "topic": "What is a Sensor?",
+ "publish_at": "2027-01-04T19:00:00+05:30",
+ "title": {
+  "en": "How Does Your Phone Know You Turned It? What is a Sensor | Electronics Chapter 41",
+  "ml": "ഫോൺ തിരിച്ചത് അത് എങ്ങനെ അറിയുന്നു? What is a Sensor | Electronics Chapter 41"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A sensor is a device that detects a physical quantity (such as sound, light, temperature or motion) and converts it into a signal, typically electrical, that can be measured and used by an electronic circuit or system.",
+   "sources": [
+    "https://www.analog.com/en/resources/glossary/sensor.html",
+    "https://technav.ieee.org/topic/sensor/"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "Smartphones know when to rotate the screen thanks to a tiny sensor called an accelerometer: most phones use the accelerometer to detect when the device is held sideways and switch between portrait and landscape.",
+   "sources": [
+    "https://android-developers.googleblog.com/2010/09/one-screen-turn-deserves-another.html?hl=fi",
+    "https://www.analog.com/en/resources/technical-articles/accelerometer-and-gyroscopes-sensors-operation-sensing-and-applications.html",
+    "https://www.scienceabc.com/innovation/smartphones-change-orientation-horizontal-landscape-gravity-sensor-accelerometer.html"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "A phone's accelerometer measures acceleration including the force of gravity along 3 axes (x, y and z). At rest it reads about 9.81 m/s2, which is gravity, and this steady downward reading tells the phone which way is down.",
+   "sources": [
+    "https://stuff.mit.edu/afs/sipb.mit.edu/project/android/docs/guide/topics/sensors/sensors_motion.html",
+    "https://source.android.com/docs/core/interaction/sensors/sensor-types",
+    "https://www.scienceabc.com/innovation/smartphones-change-orientation-horizontal-landscape-gravity-sensor-accelerometer.html",
+    "https://android-developers.googleblog.com/2010/09/one-screen-turn-deserves-another.html?hl=fi"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "In a capacitive MEMS accelerometer, a tiny movable mass hangs on thin silicon springs; comb-like fingers on the mass sit between fixed fingers (electrodes). When the mass moves, the gaps between the fingers change, so the capacitance changes, and the circuit reads that change as the signal.",
+   "sources": [
+    "https://www.analog.com/en/resources/technical-articles/accelerometer-and-gyroscopes-sensors-operation-sensing-and-applications.html",
+    "https://www.scienceabc.com/innovation/smartphones-change-orientation-horizontal-landscape-gravity-sensor-accelerometer.html"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "When gravity is the main acceleration, an accelerometer measures static tilt: tilting the device changes how gravity acts along each axis, so the readings change with the angle.",
+   "sources": [
+    "https://analog.com/en/app-notes/an-1057.html",
+    "https://www.analog.com/en/resources/technical-articles/accelerometer-and-gyroscopes-sensors-operation-sensing-and-applications.html",
+    "https://stuff.mit.edu/afs/sipb.mit.edu/project/android/docs/guide/topics/sensors/sensors_motion.html"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "A phone's ambient light sensor, at the top of the phone, senses the surrounding light; with automatic brightness, the screen gets dimmer when the light is weak (in the dark) and brighter in strong light.",
+   "sources": [
+    "https://consumer.huawei.com/ie/support/content/en-gb00409000",
+    "https://www.mi.com/uk/support/article/KA-06794/",
+    "https://en.wikipedia.org/wiki/Ambient_light_sensor"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "A microphone is a sensor (transducer) that converts sound into electrical signals.",
+   "sources": [
+    "https://www.analog.com/en/resources/glossary/sensor.html",
+    "https://www.newworldencyclopedia.org/entry/Microphone"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "It **turned** by itself",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "phone_tilt_sensor",
+       "id": "p1",
+       "angle": -90,
+       "rotated": true,
+       "turn": true
+      },
+      "name": "Your phone",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "You turn your phone sideways.",
+    "How does the screen know?"
+   ],
+   "ml": [
+    "നിങ്ങൾ ഫോൺ വശത്തേക്ക് തിരിക്കുന്നു.",
+    "Screen അത് എങ്ങനെ അറിയുന്നു?"
+   ]
+  },
+  {
+   "heading": "A tiny **sensor**",
+   "facts": [
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "phone_tilt_sensor",
+     "id": "p2",
+     "xray": true,
+     "chip_glow": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "chip",
+      "text": "Accelerometer",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Nobody pressed a button.",
+    "Inside sits a tiny sensor:",
+    "an ACCELEROMETER."
+   ],
+   "ml": [
+    "ആരും ഒരു button-ഉം അമർത്തിയില്ല.",
+    "ഉള്ളിൽ ഒരു ചെറിയ sensor ഉണ്ട്:",
+    "ഒരു accelerometer."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "A sensor turns the world into **a signal**"
+   },
+   "en": [
+    "<short pause> Here's the secret.",
+    "A SENSOR notices something in the world",
+    "and turns it into an electrical signal."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് രഹസ്യം.",
+    "ഒരു sensor ചുറ്റുമുള്ള ഒരു മാറ്റം അറിയുന്നു,",
+    "അതിനെ ഒരു electrical signal ആക്കി മാറ്റുന്നു."
+   ]
+  },
+  {
+   "heading": "How it **feels** a tilt",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "phone_accel_mems",
+     "id": "m1",
+     "shift": 1,
+     "gravity": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "spring",
+      "text": "Mass on springs",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "fixed",
+      "text": "Fixed fingers",
+      "side": "top",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Inside it, a tiny mass hangs on springs.",
+    "Tilt the phone, and GRAVITY pulls it aside.",
+    "The gaps to the fixed fingers change,",
+    "so the capacitance changes."
+   ],
+   "ml": [
+    "അതിനുള്ളിൽ, ഒരു ചെറിയ mass springs-ൽ തൂങ്ങി നിൽക്കുന്നു.",
+    "ഫോൺ ചരിച്ചാൽ, gravity അതിനെ ഒരു വശത്തേക്ക് വലിക്കും.",
+    "Fixed fingers-ലേക്കുള്ള gap മാറും,",
+    "അപ്പോൾ capacitance മാറും."
+   ]
+  },
+  {
+   "heading": "Which way is **down**?",
+   "facts": [
+    "f3",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "phone_tilt_sensor",
+     "id": "p3",
+     "angle": -90,
+     "rotated": true,
+     "gravity": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "gravity",
+      "text": "Gravity",
+      "side": "right",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "The chip checks 3 directions: x, y, z.",
+    "At rest, it feels gravity pulling down.",
+    "So the phone knows which way is down,",
+    "and turns the screen upright."
+   ],
+   "ml": [
+    "ഈ chip 3 ദിശകൾ നോക്കുന്നു: x, y, z.",
+    "അനങ്ങാതിരിക്കുമ്പോൾ, gravity താഴേക്ക് വലിക്കുന്നത് അത് അറിയും.",
+    "അപ്പോൾ താഴെ ഏത് വശമാണെന്ന് ഫോൺ അറിയും,",
+    "screen നേരെ നിൽക്കാൻ അത് തിരിക്കും."
+   ]
+  },
+  {
+   "heading": "More **sensors**",
+   "facts": [
+    "f6",
+    "f7"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "phone_tilt_sensor",
+     "id": "p4",
+     "light_glow": true,
+     "mic_glow": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "light",
+      "text": "Light sensor",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "mic",
+      "text": "Microphone",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Your phone has more sensors.",
+    "A LIGHT sensor dims the screen in the dark.",
+    "The microphone turns your voice into a signal."
+   ],
+   "ml": [
+    "ഫോണിൽ ഇനിയുമുണ്ട് sensors.",
+    "Light sensor ഇരുട്ടത്ത് screen-ന്റെ brightness കുറയ്ക്കും.",
+    "Microphone നിങ്ങളുടെ ശബ്ദത്തെ ഒരു signal ആക്കും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Sensors turn the world into **signals**"
+   },
+   "en": [
+    "So how does the screen know?",
+    "A sensor feels gravity,",
+    "and turns it into a signal."
+   ],
+   "ml": [
+    "അപ്പോൾ screen എങ്ങനെ അറിയുന്നു?",
+    "ഒരു sensor gravity അറിയുന്നു,",
+    "അതിനെ ഒരു signal ആക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "A lamp that switches on **by itself** in the dark",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: a lamp that switches on",
+    "by itself when it gets dark.",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഇരുട്ടാകുമ്പോൾ",
+    "തനിയെ on ആകുന്ന ഒരു lamp.",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "No button pressed",
+  "title": "So how did it turn?",
+  "subtitle": "What is a sensor",
+  "hero": [
+   {
+    "kind": "phone_tilt_sensor",
+    "id": "p1",
+    "angle": -90,
+    "rotated": true
+   },
+   {
+    "kind": "phone_tilt_sensor",
+    "id": "p2",
+    "xray": true,
+    "chip_glow": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "How does your phone know you turned it sideways? 🤔\n\nNobody pressed a button. A tiny sensor called an accelerometer feels gravity along 3 directions, turns it into an electrical signal, and the phone turns the screen upright. That's what every sensor does: it turns the world into a signal.\n\nSave this for the next time your screen flips.\nChapter 41 of learning electronics from zero",
+  "ml": "നിങ്ങൾ ഫോൺ വശത്തേക്ക് തിരിച്ചത് അത് എങ്ങനെ അറിയുന്നു? 🤔\n\nആരും button അമർത്തിയില്ല. Accelerometer എന്ന ഒരു ചെറിയ sensor 3 ദിശകളിൽ gravity അറിയുന്നു, അതിനെ ഒരു electrical signal ആക്കുന്നു, ഫോൺ screen നേരെയാക്കുന്നു. ഓരോ sensor-ഉം ചെയ്യുന്നത് ഇതാണ്: ചുറ്റുമുള്ള ലോകത്തെ ഒരു signal ആക്കുന്നു.\n\nഅടുത്ത തവണ screen തിരിയുമ്പോൾ ഓർക്കാൻ ഇത് save ചെയ്തു വെക്കൂ.\nChapter 41 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#sensors",
+   "#learnelectronics",
+   "#accelerometer",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#sensors",
+   "#accelerometer",
+   "#electropy"
+  ]
+ }
+}

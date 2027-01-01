@@ -1,0 +1,22 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Staircase_timer",
+  "https://www.findernet.com/en/greece/news/electronic-staircase-timers-light-when-you-need-it",
+  "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+  "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst",
+  "https://docs.arduino.cc/language-reference/en/structure/sketch/loop/raw/",
+  "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/Setup.html",
+  "https://docs.arduino.cc/language-reference/en/structure/control-structure/if/raw/",
+  "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/If.html",
+  "https://eecs.wsu.edu/~schneidj/chipKIT-reference/VariableDeclaration.html",
+  "https://itp.nyu.edu/physcomp/lessons/variables/",
+  "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/",
+  "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/Delay.html",
+  "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/InputPullupSerial/InputPullupSerial.md",
+  "https://docs.sunfounder.com/projects/vincent-kit/en/latest/arduino/1.9_digital_input_pull-up.html",
+  "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/"
+ ]
+}

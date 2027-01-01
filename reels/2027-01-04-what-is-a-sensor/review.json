@@ -1,0 +1,20 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": "All 7 fact-sheet claims are backed by the cited sources (ADI glossary + IEEE TechNav: sensor definition; Android blog + ADI article + ScienceABC: accelerometer drives screen rotation; MIT Android docs + source.android.com + ScienceABC: 3 axes, ~9.81 m/s2 at rest including gravity; ADI article (movable mass, spring, fixed electrodes, C1/C2 change) + ScienceABC (thin silicon springs, interlocking comb fingers, gap/capacitance change); ADI AN-1057: static tilt via gravity, output = sine of angle; Huawei + Mi + Wikipedia: top-mounted ambient light sensor, auto-brightness dims in weak light; ADI glossary + New World Encyclopedia: microphone is a transducer/sensor converting sound to electrical signals). Voice lines EN/ML match in meaning and line count. Optional nit only: scene 3 ML line 2 says 'ചുറ്റുമുള്ള ഒരു മാറ്റം' (a change around it) where EN says 'something in the world'; close enough, not wrong. Visuals: scene 1 phone rotated -90 (anticlockwise, camera end to the left, side buttons on top) and the turn arrow runs anticlockwise, matching; auto-rotated picture upright; scene 4 mass shifted right with gravity arrow to the right, moving fingers interleaved with fixed fingers; scene 5 gravity arrow straight down; scene 6 rings on the top light-sensor window and bottom mic hole. No text below y=1400 except subtitles; leader lines do not cross parts. Outro teases row 43 (LDR) correctly. verify.py --no-review: OK (only warning: review.json missing, now written).",
+ "checked_sources": [
+  "https://www.analog.com/en/resources/glossary/sensor.html",
+  "https://technav.ieee.org/topic/sensor/",
+  "https://android-developers.googleblog.com/2010/09/one-screen-turn-deserves-another.html?hl=fi",
+  "https://www.analog.com/en/resources/technical-articles/accelerometer-and-gyroscopes-sensors-operation-sensing-and-applications.html",
+  "https://www.scienceabc.com/innovation/smartphones-change-orientation-horizontal-landscape-gravity-sensor-accelerometer.html",
+  "https://stuff.mit.edu/afs/sipb.mit.edu/project/android/docs/guide/topics/sensors/sensors_motion.html",
+  "https://source.android.com/docs/core/interaction/sensors/sensor-types",
+  "https://analog.com/en/app-notes/an-1057.html",
+  "https://consumer.huawei.com/ie/support/content/en-gb00409000",
+  "https://www.mi.com/uk/support/article/KA-06794/",
+  "https://en.wikipedia.org/wiki/Ambient_light_sensor",
+  "https://www.newworldencyclopedia.org/entry/Microphone"
+ ]
+}

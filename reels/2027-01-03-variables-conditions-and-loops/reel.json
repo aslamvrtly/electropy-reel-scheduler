@@ -1,0 +1,423 @@
+{
+ "date": "2027-01-03",
+ "sheet_row": 41,
+ "chapter": 40,
+ "topic": "Understanding Arduino Programming – Variables, Conditions and Loops",
+ "publish_at": "2027-01-03T19:00:00+05:30",
+ "title": {
+  "en": "Who Switches the Stair Light Off? Variables, If and Loops | Electronics Chapter 40",
+  "ml": "Stair light ആരാണ് off ചെയ്യുന്നത്? Variables, If, Loops | Electronics Chapter 40"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A staircase timer: pressing a push button on any floor turns the stair lights on; they stay on for a set time (long enough to climb the stairs; adjustable on electronic timers from about 30 seconds to 20 minutes) and then turn themselves off automatically, which saves energy compared with lights that people turn on and leave on.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Staircase_timer",
+    "https://www.findernet.com/en/greece/news/electronic-staircase-timers-light-when-you-need-it"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "To light an external LED from an Arduino Uno digital pin (pin 13 in the Arduino Blink example), connect it in series with a 220 ohm resistor: LED long leg (anode) to the resistor on the pin side, short leg (cathode) to GND.",
+   "sources": [
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://github.com/sunfounder/sunfounder-uno-and-mega-kit/blob/docs-en/docs/source/uno/blinking_led_uno.rst"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "In an Arduino sketch, setup() runs once after each power-up or reset; then the loop() function 'does precisely what its name suggests, and loops consecutively', running again and again so the program can respond to inputs.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/structure/sketch/loop/raw/",
+    "https://eecs.wsu.edu/~schneidj/chipKIT-reference/Loop.html",
+    "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/Setup.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The if statement checks a condition and runs the statements in its braces only if the condition is true; if it is not true, that code is skipped. == compares two values (is equal to).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/structure/control-structure/if/raw/",
+    "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/If.html"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "A variable is a way of naming and storing a value for later use by the program; declaring it means giving its data type and name, optionally with an initial value (e.g. int inputVariable2 = 0;).",
+   "sources": [
+    "https://eecs.wsu.edu/~schneidj/chipKIT-reference/VariableDeclaration.html",
+    "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/arduino_start/07_basic_variable.html",
+    "https://itp.nyu.edu/physcomp/lessons/variables/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "delay() pauses the program for the number of milliseconds given as its parameter (allowed data type: unsigned long); there are 1000 milliseconds in a second, so delay(30000) pauses for 30 seconds.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/time/delay/raw/",
+    "https://ccrma.stanford.edu/~fgeorg/250a/lab2/arduino-0019/reference/Delay.html"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "With pinMode(2, INPUT_PULLUP) and a pushbutton between pin 2 and ground (GND), digitalRead(2) gives HIGH when the button is released and LOW when it is pressed, because pressing connects the pin to ground.",
+   "sources": [
+    "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/InputPullupSerial/InputPullupSerial.md",
+    "https://docs.sunfounder.com/projects/vincent-kit/en/latest/arduino/1.9_digital_input_pull-up.html"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "pinMode(13, OUTPUT) sets pin 13 as an output; digitalWrite(13, HIGH) sets it HIGH (5 V on the Uno, LED on) and digitalWrite(13, LOW) sets it LOW (0 V, LED off).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink",
+    "https://bdavison.napier.ac.uk/iot/Tutorials/Arduino/blink"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "Who turns it **off**?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "button",
+       "id": "s1",
+       "pressed": true
+      },
+      "name": "Press once",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "bulb",
+       "id": "l1",
+       "on": true
+      },
+      "name": "Stair light",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Press once, the stair light stays on.",
+    "Then who switches it off?"
+   ],
+   "ml": [
+    "ഒറ്റ press-ൽ stair light on ആയി നിൽക്കും.",
+    "പിന്നെ ആരാണ് അത് off ചെയ്യുന്നത്?"
+   ]
+  },
+  {
+   "heading": "A **timer** switch",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Normal",
+     "component": {
+      "kind": "switch",
+      "id": "w1",
+      "closed": true
+     },
+     "points": [
+      "Stays on",
+      "Until you switch off"
+     ],
+     "at": 0
+    },
+    "right": {
+     "title": "Timer",
+     "component": {
+      "kind": "button",
+      "id": "s2"
+     },
+     "points": [
+      "One press",
+      "Turns itself off"
+     ],
+     "at": 1
+    }
+   },
+   "en": [
+    "Many buildings use a TIMER switch.",
+    "One press, light for a while,",
+    "then it turns itself off."
+   ],
+   "ml": [
+    "പല buildings-ലും ഒരു TIMER switch ആണ്.",
+    "ഒറ്റ press, കുറച്ചു നേരം light,",
+    "പിന്നെ അത് സ്വയം off ആകും."
+   ]
+  },
+  {
+   "heading": "Build **one**",
+   "facts": [
+    "f2",
+    "f7"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Arduino Uno",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "yellow",
+       "on": true
+      },
+      "name": "LED",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "resistor",
+       "id": "r1",
+       "ohms": 220,
+       "tolerance": 5,
+       "standard": "E12"
+      },
+      "name": "220 Ω resistor",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "<short pause> Let's build one with an Arduino.",
+    "Add an LED,",
+    "with a 220 ohm resistor."
+   ],
+   "ml": [
+    "<short pause> നമുക്ക് Arduino വെച്ച് ഒന്ന് ഉണ്ടാക്കാം.",
+    "ഒരു LED ചേർക്കാം,",
+    "കൂടെ ഒരു 220 ohm resistor."
+   ]
+  },
+  {
+   "heading": "First: the **loop**",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "loop() runs **again and again**"
+   },
+   "en": [
+    "First, the LOOP.",
+    "The Arduino runs it again and again,",
+    "checking the button."
+   ],
+   "ml": [
+    "ആദ്യം, LOOP.",
+    "Arduino അത് വീണ്ടും വീണ്ടും run ചെയ്യും,",
+    "button check ചെയ്തുകൊണ്ടേയിരിക്കും."
+   ]
+  },
+  {
+   "heading": "Then: the **if**",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Pressed",
+     "component": {
+      "kind": "led",
+      "id": "d2",
+      "color": "yellow",
+      "on": true
+     },
+     "points": [
+      "True",
+      "Light on"
+     ],
+     "at": 1
+    },
+    "right": {
+     "title": "Not pressed",
+     "component": {
+      "kind": "led",
+      "id": "d3",
+      "color": "yellow"
+     },
+     "points": [
+      "False",
+      "Skip it"
+     ],
+     "at": 2
+    }
+   },
+   "en": [
+    "Second, a CONDITION.",
+    "If the button is pressed,",
+    "the light goes on. If not, skip."
+   ],
+   "ml": [
+    "രണ്ടാമത്, ഒരു CONDITION.",
+    "Button press ചെയ്തിട്ടുണ്ടെങ്കിൽ,",
+    "light on ആകും. ഇല്ലെങ്കിൽ, skip."
+   ]
+  },
+  {
+   "heading": "Last: a **variable**",
+   "facts": [
+    "f5",
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "unsigned long onTime = 30000;\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(13, HIGH);\n    delay(onTime);\n    digitalWrite(13, LOW);\n  }\n}",
+     "hl": [
+      0
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Third, a VARIABLE:",
+    "a name that stores a value.",
+    "On time holds 30000 milliseconds,",
+    "that is, 30 seconds."
+   ],
+   "ml": [
+    "മൂന്നാമത്, ഒരു VARIABLE:",
+    "ഒരു value store ചെയ്തു വെക്കുന്ന പേര്.",
+    "On time-ൽ 30000 milliseconds ഉണ്ട്,",
+    "അതായത്, 30 seconds."
+   ]
+  },
+  {
+   "heading": "All **together**",
+   "facts": [
+    "f6",
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "unsigned long onTime = 30000;\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(13, HIGH);\n    delay(onTime);\n    digitalWrite(13, LOW);\n  }\n}",
+     "hl": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "Press it, and the pin reads LOW.",
+    "The light goes on, waits 30 seconds,",
+    "then switches off."
+   ],
+   "ml": [
+    "Press ചെയ്യുമ്പോൾ pin LOW read ചെയ്യും.",
+    "Light on ആകും, 30 seconds കാത്തിരിക്കും,",
+    "പിന്നെ off ആകും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f1",
+    "f3",
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "A **variable**, an **if** and a **loop**"
+   },
+   "en": [
+    "So who switches the light off?",
+    "A timer. In our build:",
+    "a variable, an if and a loop."
+   ],
+   "ml": [
+    "അപ്പോൾ ആരാണ് light off ചെയ്യുന്നത്?",
+    "ഒരു timer. നമ്മുടെ build-ൽ:",
+    "ഒരു variable, ഒരു if, പിന്നെ ഒരു loop."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How does your phone turn its **screen** by itself?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: how does your phone",
+    "turn its screen by itself?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: നമ്മുടെ phone",
+    "screen സ്വയം എങ്ങനെ turn ചെയ്യുന്നു?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "Press once.",
+  "title": "Who turns it off?",
+  "subtitle": "Variables, conditions and loops",
+  "hero": [
+   {
+    "kind": "bulb",
+    "id": "l1",
+    "on": true
+   },
+   {
+    "kind": "button",
+    "id": "s1"
+   }
+  ]
+ },
+ "caption": {
+  "en": "Press once, the stair light stays on. Who switches it off? 🤔\n\nA timer does. Build one with an Arduino: a loop keeps checking the button, an if turns the light on, and a variable holds the time: 30000 milliseconds, that is 30 seconds.\n\nSave this before you write your first Arduino program.\nChapter 40 of learning electronics from zero",
+  "ml": "ഒരു തവണ press ചെയ്താൽ stair light on ആയി നിൽക്കും. പിന്നെ ആരാണ് അത് off ചെയ്യുന്നത്? 🤔\n\nഒരു timer. Arduino വെച്ച് ഒന്ന് ഉണ്ടാക്കാം: loop button check ചെയ്തുകൊണ്ടേയിരിക്കും, if light on ആക്കും, ഒരു variable സമയം ഓർത്തു വെക്കും: 30000 milliseconds, അതായത് 30 seconds.\n\nആദ്യ Arduino program എഴുതുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 40 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#arduinoprojects",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#arduinoprojects",
+   "#electropy"
+  ]
+ }
+}

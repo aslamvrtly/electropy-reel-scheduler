@@ -1272,8 +1272,10 @@
       let s = `<g transform="translate(${cx},${cy}) rotate(${ang})">${p}</g>`;
       if (c.turn) {
         const r0 = Math.max(bw, bh) / 2 + 30;
+        // the arc runs clockwise; mirror it when the phone turns anticlockwise (negative angle)
+        s += `<g transform="${ang < 0 ? `translate(${2 * cx},0) scale(-1,1)` : ''}">`;
         s += `<path d="M${cx - r0 * .55},${cy - r0 * .95} A${r0 * 1.1},${r0 * 1.1} 0 0 1 ${cx + r0 * .55},${cy - r0 * .95}" fill="none" stroke="#FFD400" stroke-width="9" stroke-linecap="round"/>
-          <path d="M${cx + r0 * .55 - 30},${cy - r0 * .95 - 18} L${cx + r0 * .55 + 6},${cy - r0 * .95 + 2} L${cx + r0 * .55 - 30},${cy - r0 * .95 + 30} Z" fill="#FFD400" transform="rotate(${-58} ${cx + r0 * .55} ${cy - r0 * .95})"/>`;
+          <path d="M${cx + r0 * .55 - 30},${cy - r0 * .95 - 18} L${cx + r0 * .55 + 6},${cy - r0 * .95 + 2} L${cx + r0 * .55 - 30},${cy - r0 * .95 + 30} Z" fill="#FFD400" transform="rotate(${-58} ${cx + r0 * .55} ${cy - r0 * .95})"/></g>`;
       }
       let gA = [cx, cy + bh / 2 + 110];
       if (c.gravity) {
