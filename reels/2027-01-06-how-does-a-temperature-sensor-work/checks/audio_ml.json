@@ -1,0 +1,42 @@
+{
+ "verdict": "pass",
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "3.1",
+   "problem": "The <short pause> before 'ഇതാണ് രഹസ്യം' is very brief, almost like a standard sentence break.",
+   "fix": "Add a slightly more distinct pause before 'ഇതാണ് രഹസ്യം'."
+  },
+  {
+   "severity": "warning",
+   "where": "3.3",
+   "problem": "'30-ന്' is pronounced slightly like '30-നും' (muppathinum), though the numbers and meaning remain intact.",
+   "fix": "Pronounce '30-ന്' clearly without the extra '-ഉം' sound."
+  }
+ ],
+ "ok": true,
+ "model": [
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-4-helium",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-omni-flash-preview",
+  "gemini-helium",
+  "gemini-transcribe-1"
+ ]
+}
