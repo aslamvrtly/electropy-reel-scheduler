@@ -1,6 +1,19 @@
 {
  "verdict": "pass",
- "issues": [],
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "1.2, 7.3, 8.1",
+   "problem": "The word 'ചെയ്യുന്നത്' or 'ചെയ്യും' after 'beep' is slightly slurred, softening the initial 'ch' sound.",
+   "fix": "Articulate 'ചെയ്യുന്നത്' and 'ചെയ്യും' more clearly."
+  },
+  {
+   "severity": "warning",
+   "where": "9.3",
+   "problem": "There is a faint abrupt click right as the audio ends after 'പഠിക്കാം'.",
+   "fix": "Trim or fade out the trailing audio artifact."
+  }
+ ],
  "ok": true,
  "model": [
   "gemini-flash-latest",
