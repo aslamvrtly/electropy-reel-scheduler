@@ -356,12 +356,12 @@
    "en": [
     "So who switches the light off?",
     "A timer. In our build:",
-    "a variable, an if and a loop."
+    "a variable, an if statement, and a loop."
    ],
    "ml": [
     "അപ്പോൾ ആരാണ് light off ചെയ്യുന്നത്?",
     "ഒരു timer. നമ്മുടെ build-ൽ:",
-    "ഒരു variable, ഒരു if, പിന്നെ ഒരു loop."
+    "ഒരു variable, ഒരു if statement, പിന്നെ ഒരു loop."
    ]
   },
   {
