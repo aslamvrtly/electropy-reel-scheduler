@@ -1,6 +1,37 @@
 {
  "verdict": "pass",
- "issues": [],
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "Scene 2 (English and Malayalam voice, heading)",
+   "problem": "'It feels heat' is slightly imprecise because the PIR sensor detects changes in infrared radiation (which humans sense as heat), though the next line correctly names infrared.",
+   "fix": "Optionally clarify 'It detects heat radiation' or keep as a beginner simplification."
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 6 (English and Malayalam voice, on-screen labels)",
+   "problem": "The 3.3 V OUT level and 'up to about 7 metres' range are specific to the HC-SR501 module (facts f6 and f7), but the script says 'this module' without naming HC-SR501, which could lead learners to assume all PIR modules share these specs.",
+   "fix": "Label or mention 'HC-SR501' on screen (or say 'On this HC-SR501 module')."
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 7 (on-screen takeaway)",
+   "problem": "The takeaway 'No movement = no change = lights off' omits the time-delay step that the voice correctly mentions ('The timer ends, the light goes off').",
+   "fix": "Consider 'No movement = no change = timer ends, lights off'."
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 8 (English voice)",
+   "problem": "'Your warm body moves across its halves' is slightly imprecise physically since you pass in front of the sensor while the lens directs infrared across the two halves; the Malayalam line ('halves-ന് മുന്നിലൂടെ നീങ്ങുന്നു') is actually clearer.",
+   "fix": "Change English to 'Your warm body moves past the sensor, crossing its halves.'"
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 9 (English vs Malayalam voice)",
+   "problem": "English says 'Electropy' while Malayalam says 'Electropy Malayalam'; fine if intentional for regional channel branding, but slightly inconsistent.",
+   "fix": "Confirm whether the Malayalam channel name is intentionally 'Electropy Malayalam' or align both."
+  }
+ ],
  "ok": true,
  "model": [
   "gemini-flash-latest",

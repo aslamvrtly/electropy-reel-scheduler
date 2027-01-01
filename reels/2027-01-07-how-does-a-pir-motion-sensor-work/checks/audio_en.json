@@ -1,26 +1,14 @@
 {
- "verdict": "fail",
+ "verdict": "pass",
  "issues": [
   {
    "severity": "warning",
    "where": "2.3",
-   "problem": "\"Fresnel\" is pronounced with an audible 's' (\"frez-nel\") rather than the standard silent 's' (\"fren-EL\").",
-   "fix": "Pronounce \"Fresnel\" as /freɪˈnɛl/ or /frɛˈnɛl/."
-  },
-  {
-   "severity": "error",
-   "where": "9.2",
-   "problem": "The word \"beep\" was read as \"beat\".",
-   "fix": "Read \"beep faster as you get closer?\""
-  },
-  {
-   "severity": "error",
-   "where": "9.3",
-   "problem": "The brand name \"Electropy\" was read as \"Electrify\".",
-   "fix": "Read \"Electropy\" instead of \"Electrify\"."
+   "problem": "Fresnel is pronounced with the silent s (\"FREZ-nul\") instead of \"fruh-NEL\".",
+   "fix": "Respell phonetically as \"fruh-NEL\" for TTS."
   }
  ],
- "ok": false,
+ "ok": true,
  "model": [
   "gemini-flash-latest",
   "gemini-pro-latest",

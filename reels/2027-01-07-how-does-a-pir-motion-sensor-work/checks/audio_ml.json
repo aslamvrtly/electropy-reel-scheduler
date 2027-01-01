@@ -1,6 +1,31 @@
 {
  "verdict": "pass",
- "issues": [],
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "Line 6.1 (0:42)",
+   "problem": "\"module-ൽ\" is pronounced with a slight 'u' vowel shift, sounding like \"മുഡ്യൂളിൽ\" (mudyoolil) instead of \"മൊഡ്യൂളിൽ\" (modyoolil).",
+   "fix": "Pronounce it clearly as \"മൊഡ്യൂളിൽ\"."
+  },
+  {
+   "severity": "warning",
+   "where": "Line 7.1 (0:50)",
+   "problem": "\"ഇരുന്നപ്പോൾ\" sounds slightly slurred/shifted to \"ഇരുന്നുപോ\" (irunnupo).",
+   "fix": "Articulate the vowel clearly as \"ഇരുന്നപ്പോൾ\" (or casual \"ഇരുന്നപ്പോ\")."
+  },
+  {
+   "severity": "warning",
+   "where": "Transition from Line 8.2 to 9.1 (1:05)",
+   "problem": "The pause between \"നീങ്ങുന്നു.\" and \"അടുത്തത്:\" is too short, making the transition feel slightly rushed.",
+   "fix": "Add a brief natural pause after \"നീങ്ങുന്നു.\" before starting the outro question."
+  },
+  {
+   "severity": "warning",
+   "where": "Line 9.3 (1:13–1:14)",
+   "problem": "\"zero-യിൽ നിന്ന്\" is slurred into colloquial \"zero-യിന്ന്\", and there is a brief digital glitch/pop artifact right after \"പഠിക്കാം.\" at the very end of the audio.",
+   "fix": "Pronounce \"zero-യിൽ നിന്ന്\" slightly more clearly and trim or clean up the trailing audio glitch."
+  }
+ ],
  "ok": true,
  "model": [
   "gemini-flash-latest",
