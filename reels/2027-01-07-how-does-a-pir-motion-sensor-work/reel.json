@@ -91,11 +91,20 @@
  "scenes": [
   {
    "heading": "It **knows** you're here",
-   "facts": ["f1"],
+   "facts": [
+    "f1"
+   ],
    "visual": {
     "type": "parts",
     "parts": [
-     {"component": {"kind": "pir_module", "id": "p1"}, "name": "Motion sensor", "at": 0}
+     {
+      "component": {
+       "kind": "pir_module",
+       "id": "p1"
+      },
+      "name": "Motion sensor",
+      "at": 0
+     }
     ]
    },
    "en": [
@@ -109,14 +118,31 @@
   },
   {
    "heading": "It feels your **heat**",
-   "facts": ["f2", "f3"],
+   "facts": [
+    "f2",
+    "f3"
+   ],
    "visual": {
     "type": "component",
-    "component": {"kind": "pir_module", "id": "p2", "ir": true},
+    "component": {
+     "kind": "pir_module",
+     "id": "p2",
+     "ir": true
+    },
     "symbol": false,
     "labels": [
-     {"anchor": "ir", "text": "Infrared", "side": "top", "at": 1},
-     {"anchor": "dome", "text": "Fresnel lens", "side": "right", "at": 2}
+     {
+      "anchor": "ir",
+      "text": "Infrared",
+      "side": "top",
+      "at": 1
+     },
+     {
+      "anchor": "dome",
+      "text": "Fresnel lens",
+      "side": "right",
+      "at": 2
+     }
     ]
    },
    "en": [
@@ -132,7 +158,9 @@
   },
   {
    "heading": "**Passive** infrared",
-   "facts": ["f1"],
+   "facts": [
+    "f1"
+   ],
    "visual": {
     "type": "takeaway",
     "text": "PIR = **Passive Infrared**: it sends nothing out"
@@ -148,14 +176,29 @@
   },
   {
    "heading": "Look **inside**",
-   "facts": ["f4"],
+   "facts": [
+    "f4"
+   ],
    "visual": {
     "type": "component",
-    "component": {"kind": "pir_element", "id": "e1"},
+    "component": {
+     "kind": "pir_element",
+     "id": "e1"
+    },
     "symbol": false,
     "labels": [
-     {"anchor": "half_l", "text": "Half A", "side": "left", "at": 1},
-     {"anchor": "half_r", "text": "Half B", "side": "right", "at": 1}
+     {
+      "anchor": "half_l",
+      "text": "Half A",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "half_r",
+      "text": "Half B",
+      "side": "right",
+      "at": 1
+     }
     ]
    },
    "en": [
@@ -169,19 +212,37 @@
   },
   {
    "heading": "The **secret**",
-   "facts": ["f5"],
+   "facts": [
+    "f5"
+   ],
    "visual": {
     "type": "compare",
     "left": {
      "title": "Empty room",
-     "component": {"kind": "pir_element", "id": "e2"},
-     "points": ["Both halves equal", {"text": "No signal", "cross": true}],
+     "component": {
+      "kind": "pir_element",
+      "id": "e2"
+     },
+     "points": [
+      "Both halves equal",
+      {
+       "text": "No signal",
+       "cross": true
+      }
+     ],
      "at": 1
     },
     "right": {
      "title": "You walk in",
-     "component": {"kind": "pir_element", "id": "e3", "heat": "left"},
-     "points": ["One half first", "Change = signal"],
+     "component": {
+      "kind": "pir_element",
+      "id": "e3",
+      "heat": "left"
+     },
+     "points": [
+      "One half first",
+      "Change = signal"
+     ],
      "at": 2
     }
    },
@@ -200,14 +261,30 @@
   },
   {
    "heading": "Build with **it**",
-   "facts": ["f6", "f7"],
+   "facts": [
+    "f6",
+    "f7"
+   ],
    "visual": {
     "type": "component",
-    "component": {"kind": "pir_module", "id": "p3"},
+    "component": {
+     "kind": "pir_module",
+     "id": "p3"
+    },
     "symbol": false,
     "labels": [
-     {"anchor": "out", "text": "OUT pin", "side": "bottom", "at": 0},
-     {"anchor": "range", "text": "Range knob", "side": "left", "at": 2}
+     {
+      "anchor": "out",
+      "text": "OUT pin",
+      "side": "bottom",
+      "at": 0
+     },
+     {
+      "anchor": "range",
+      "text": "Range knob",
+      "side": "left",
+      "at": 2
+     }
     ]
    },
    "en": [
@@ -223,7 +300,10 @@
   },
   {
    "heading": "Sat too **still**?",
-   "facts": ["f5", "f8"],
+   "facts": [
+    "f5",
+    "f8"
+   ],
    "visual": {
     "type": "takeaway",
     "text": "No movement = **no change** = lights off"
@@ -241,7 +321,10 @@
   },
   {
    "heading": "Mystery **solved**",
-   "facts": ["f5", "f1"],
+   "facts": [
+    "f5",
+    "f1"
+   ],
    "visual": {
     "type": "takeaway",
     "text": "It feels your warm body **moving**"
@@ -259,17 +342,17 @@
    "heading": "Up next",
    "visual": {
     "type": "outro",
-    "next": "How does a parking sensor beep **faster** as you get closer?",
+    "next": "How does a parking sensor know how **close** the wall is?",
     "cta_at": 2
    },
    "en": [
     "Next: how does a parking sensor",
-    "beep faster as you get closer?",
+    "know how close the wall is?",
     "Follow Electropy and learn electronics from zero."
    ],
    "ml": [
     "അടുത്തത്: ഒരു parking sensor",
-    "അടുത്തെത്തുംതോറും എങ്ങനെ വേഗത്തിൽ beep ചെയ്യുന്നു?",
+    "wall എത്ര അടുത്താണെന്ന് എങ്ങനെ അറിയുന്നു?",
     "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
    ]
   }
@@ -280,8 +363,15 @@
   "title": "So how does it see you?",
   "subtitle": "PIR motion sensor explained",
   "hero": [
-   {"kind": "pir_module", "id": "p1"},
-   {"kind": "pir_element", "id": "e1", "heat": "left"}
+   {
+    "kind": "pir_module",
+    "id": "p1"
+   },
+   {
+    "kind": "pir_element",
+    "id": "e1",
+    "heat": "left"
+   }
   ]
  },
  "caption": {
@@ -289,7 +379,19 @@
   "ml": "Washroom-ൽ കയറുമ്പോൾ light എന്തുകൊണ്ട് തനിയെ on ആകുന്നു? 🤔\n\nഇതിൽ camera ഇല്ല. PIR sensor നമ്മുടെ ശരീരത്തിൽ നിന്നുള്ള infrared രണ്ട് ചെറിയ halves കൊണ്ട് അറിയുന്നു; ഒരു half മറ്റേതിനു മുമ്പ് ചൂടാകുമ്പോൾ അത് react ചെയ്യുന്നു. ഈ module ഏകദേശം 7 metre വരെ അനക്കം അറിയും.\n\nസ്വന്തം motion light ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 44 of learning electronics from zero"
  },
  "hashtags": {
-  "en": ["#electronics", "#arduino", "#learnelectronics", "#pirsensor", "#electropy"],
-  "ml": ["#electronicsmalayalam", "#malayalam", "#arduino", "#pirsensor", "#electropy"]
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#pirsensor",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#pirsensor",
+   "#electropy"
+  ]
  }
 }
