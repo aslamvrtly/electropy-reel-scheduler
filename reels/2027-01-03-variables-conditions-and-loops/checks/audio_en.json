@@ -1,6 +1,18 @@
 {
  "verdict": "pass",
- "issues": [],
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "3.2",
+   "problem": "LED is slightly drawn out."
+  },
+  {
+   "severity": "warning",
+   "where": "9.3",
+   "problem": "Abrupt audio pop/buzz artifact right after \"zero\".",
+   "fix": "Trim the trailing noise."
+  }
+ ],
  "ok": true,
  "model": [
   "gemini-flash-latest",

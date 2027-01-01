@@ -1,6 +1,31 @@
 {
  "verdict": "pass",
- "issues": [],
+ "issues": [
+  {
+   "severity": "warning",
+   "where": "Scene 2 (Malayalam voice)",
+   "problem": "'പല buildings-ലും ഒരു TIMER switch ആണ്.' drops the verb 'use' and sounds slightly clipped compared to 'Many buildings use a TIMER switch.'",
+   "fix": "Change to 'പല buildings-ലും ഉപയോഗിക്കുന്നത് ഒരു TIMER switch ആണ്.' or 'പല buildings-ലും ഒരു TIMER switch ആണ് ഉപയോഗിക്കുന്നത്.'"
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 3 (on screen and voice)",
+   "problem": "The scene references fact f7 (pushbutton with INPUT_PULLUP) and Scenes 4–7 rely on pressing a button connected between pin 2 and GND to read LOW, but the pushbutton is omitted from Scene 3's parts list and narration. Also, LED polarity (anode to resistor/pin 13 side, cathode to GND) is not mentioned.",
+   "fix": "Add a pushbutton part to Scene 3 (and mention adding a button between pin 2 and GND) and briefly explain that pressing it pulls pin 2 LOW, plus note LED leg orientation for beginners."
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 7 (voice and on-screen highlight)",
+   "problem": "'The light goes on, waits 30 seconds' / 'Light on ആകും, 30 seconds കാത്തിരിക്കും' mildly personifies the light rather than stating that the light stays on while the program delays. Also, code highlight [6, 7, 8, 9] omits the closing brace of the if block on line 10.",
+   "fix": "Prefer 'stays on for 30 seconds' / '30 seconds on ആയി നിൽക്കും' (or 'the program waits 30 seconds'), and consider including line 10 in hl."
+  },
+  {
+   "severity": "warning",
+   "where": "Scene 9 (English and Malayalam voice)",
+   "problem": "'turn its screen' / 'screen സ്വയം എങ്ങനെ turn ചെയ്യുന്നു?' is slightly unnatural in Malayalam and ambiguous (could be read as turning the screen on/off rather than rotating it). Also, Malayalam uses 'നമ്മുടെ' (our) instead of 'നിങ്ങളുടെ' (your) and adds 'Malayalam' to the brand name ('Electropy Malayalam' vs 'Electropy').",
+   "fix": "Use 'rotate' instead of 'turn' for clarity in both languages (e.g., 'rotate its screen' / 'screen സ്വയം എങ്ങനെ rotate ചെയ്യുന്നു?'). Keep 'നിങ്ങളുടെ' if a literal match to 'your' is desired; keep 'Electropy Malayalam' only if intended as localized channel branding."
+  }
+ ],
  "ok": true,
  "model": [
   "gemini-flash-latest",
