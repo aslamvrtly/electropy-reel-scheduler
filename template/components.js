@@ -1001,6 +1001,160 @@
     }
   };
 
+  // ------------------------------------------------------------------ MQ-2 gas sensor (bare sensor, side view, no text or brand)
+  // Winsen/Hanwei MQ-2: bakelite base, metal mesh cap about 19-20 mm across, total height about 24 mm with pins, 6 pins
+  // (2 & 5 heater, 1-3 / 4-6 sensing electrodes). Inside (datasheet structure drawing): a small ceramic tube coated with
+  // the tin dioxide (SnO2) sensing layer, electrodes on the tube, and a heater coil running through the tube.
+  // Drawn at 20 px/mm. c.xray: cap drawn see-through so the tube and heater show. c.hot: the heater is powered (warm glow).
+  // c.gas: soft grey gas puffs around the cap. No schematic symbol.
+  function gasPuffs(cx, cy, sp) {
+    const pts = [[-1.05, -0.55, 46], [-0.8, -0.95, 34], [1.0, -0.7, 42], [1.15, -0.25, 30], [-1.2, 0.05, 30], [0.75, -1.05, 28], [0.05, -1.25, 36]];
+    return pts.map(([dx, dy, r], i) => `<circle cx="${cx + dx * sp}" cy="${cy + dy * sp}" r="${r}" fill="#b8c4d2" fill-opacity="${.22 + (i % 3) * .06}"/>
+      <circle cx="${cx + dx * sp - r * .35}" cy="${cy + dy * sp - r * .3}" r="${r * .6}" fill="#d9e1ea" fill-opacity=".18"/>`).join('');
+  }
+  function mq2(c, x0, y0, k) {
+    // x0,y0 = top-left of the cap; returns svg and key points. k = px per mm.
+    const cw = 19.5 * k, ch = 12 * k, bh = 6 * k, ph = 6 * k, cx = x0 + cw / 2, rx = cw / 2, ry = cw * 0.16;
+    const xr = !!c.xray, hot = !!c.hot, mp = id('mq');
+    let s = '';
+    // pins (6, seen from the side: 3 in front, 3 slightly behind)
+    if (!c.nopins) [-0.32, 0, 0.32].forEach((f, i) => {
+      s += `<rect x="${cx + f * cw - 4 + 14}" y="${y0 + ch + bh - 4}" width="8" height="${ph + 4}" rx="3" fill="${LEAD_D}"/>
+        <rect x="${cx + f * cw - 5}" y="${y0 + ch + bh - 4}" width="10" height="${ph + 10}" rx="3" fill="url(#gLeadV)" stroke="#6d737a" stroke-width="1"/>`; });
+    // bakelite base
+    s += `<path d="M${x0 - 6},${y0 + ch} L${x0 + cw + 6},${y0 + ch} L${x0 + cw + 6},${y0 + ch + bh - ry * .6} A${rx + 6},${ry * .6} 0 0 1 ${x0 - 6},${y0 + ch + bh - ry * .6} Z"
+        fill="#3b2a1e" stroke="#1d140d" stroke-width="3"/>
+      <path d="M${x0 - 6},${y0 + ch} L${x0 + cw + 6},${y0 + ch} L${x0 + cw + 6},${y0 + ch + bh - ry * .6} A${rx + 6},${ry * .6} 0 0 1 ${x0 - 6},${y0 + ch + bh - ry * .6} Z" fill="url(#gCyl)"/>
+      <ellipse cx="${cx}" cy="${y0 + ch}" rx="${rx + 6}" ry="${ry * .6}" fill="#4a3626" stroke="#1d140d" stroke-width="2"/>`;
+    // metal cap: cylinder of fine mesh with a mesh top
+    s += `<defs><pattern id="${mp}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#9aa3ad"/>
+        <path d="M0,0 L9,9 M9,0 L0,9" stroke="#5d656f" stroke-width="1.6"/></pattern></defs>`;
+    const capBody = `M${x0},${y0 + ry} L${x0},${y0 + ch} A${rx},${ry * .6} 0 0 0 ${x0 + cw},${y0 + ch} L${x0 + cw},${y0 + ry}`;
+    if (hot) s += `<circle cx="${cx}" cy="${y0 + ch * .55}" r="${cw * .85}" fill="url(#gGlow)" opacity="${xr ? .9 : .55}"/>`;
+    if (xr) {
+      s += `<path d="${capBody} A${rx},${ry} 0 0 1 ${x0},${y0 + ry} Z" fill="#cfd6de" fill-opacity=".10" stroke="#aeb6bf" stroke-width="4" stroke-dasharray="10 7"/>
+        <ellipse cx="${cx}" cy="${y0 + ry}" rx="${rx}" ry="${ry}" fill="none" stroke="#aeb6bf" stroke-width="4" stroke-dasharray="10 7"/>`;
+      // ceramic tube with the SnO2 layer, electrodes and the heater coil through it
+      const tw = cw * .62, th = 2.6 * k, tx = cx - tw / 2, ty = y0 + ch * .5 - th / 2;
+      s += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="${th / 2}" fill="#8f8a80" stroke="#4e4a44" stroke-width="3"/>
+        <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="${th / 2}" fill="url(#gShine)" opacity=".5"/>
+        <rect x="${tx + 10}" y="${ty - 3}" width="12" height="${th + 6}" rx="3" fill="url(#gGold)"/>
+        <rect x="${tx + tw - 22}" y="${ty - 3}" width="12" height="${th + 6}" rx="3" fill="url(#gGold)"/>`;
+      let d = `M${tx - 40},${ty + th / 2}`; const n = 9;
+      for (let i = 0; i <= n; i++) d += ` L${tx + 20 + i * (tw - 40) / n},${ty + th / 2 + (i % 2 ? -th * .28 : th * .28)}`;
+      d += ` L${tx + tw + 40},${ty + th / 2}`;
+      s += `<path d="${d}" fill="none" stroke="${hot ? '#ffb347' : '#c9ced6'}" stroke-width="5" stroke-linejoin="round"/>`;
+      // wires from tube ends and electrodes down to the pins
+      [[tx - 40, cx - .32 * cw], [tx + 16, cx], [tx + tw - 16, cx], [tx + tw + 40, cx + .32 * cw]].forEach(([a, b]) =>
+        s += `<path d="M${a},${a < cx ? ty + th / 2 : ty + th / 2} L${a},${ty + th + 22} L${b},${y0 + ch - 6}" fill="none" stroke="#c9ced6" stroke-width="3" opacity=".85"/>`);
+      return { svg: s, w: cw, h: ch + bh + ph, tube: [tx + tw / 2, ty], heater: [tx + tw * .5, ty + th / 2], layer: [tx + tw * .8, ty],
+        cap: [cx, y0 + ry], mesh: [x0 + cw, y0 + ch * .4], base: [x0 + cw + 6, y0 + ch + bh / 2], pins: [cx, y0 + ch + bh + ph] };
+    }
+    s += `<path d="${capBody} A${rx},${ry} 0 0 1 ${x0},${y0 + ry} Z" fill="url(#${mp})" stroke="#4b525b" stroke-width="3"/>
+      <path d="${capBody} A${rx},${ry} 0 0 1 ${x0},${y0 + ry} Z" fill="url(#gCyl)"/>
+      <ellipse cx="${cx}" cy="${y0 + ry}" rx="${rx}" ry="${ry}" fill="url(#${mp})" stroke="#4b525b" stroke-width="3"/>
+      <ellipse cx="${cx}" cy="${y0 + ry}" rx="${rx}" ry="${ry}" fill="#fff" fill-opacity=".14"/>
+      <ellipse cx="${cx}" cy="${y0 + ry}" rx="${rx * .55}" ry="${ry * .55}" fill="none" stroke="#c9ced6" stroke-width="3" opacity=".6"/>`;
+    return { svg: s, w: cw, h: ch + bh + ph, cap: [cx, y0 + ry], mesh: [x0 + cw, y0 + ch * .4], base: [x0 + cw + 6, y0 + ch + bh / 2],
+      pins: [cx, y0 + ch + bh + ph], tube: [cx, y0 + ch * .5], heater: [cx, y0 + ch * .5], layer: [cx, y0 + ch * .5] };
+  }
+  P.gas_sensor = {
+    name: 'Gas sensor', fitW: 620, fitH: 700,
+    big(c) {
+      const k = 20, W2 = 600, x0 = (W2 - 19.5 * k) / 2, y0 = c.gas ? 230 : 40;
+      const m = mq2(c, x0, y0, k);
+      let s = '';
+      if (c.gas) s += gasPuffs(W2 / 2, y0 + 120, 250);
+      s += m.svg;
+      return { w: W2, h: y0 + m.h + 40, svg: s, anchors: { body: [W2 / 2, y0 + m.h / 2], cap: m.cap, mesh: m.mesh, base: m.base,
+        pins: m.pins, tube: m.tube, heater: m.heater, layer: m.layer, gas: [W2 / 2 + 250, y0 - 60], top: [W2 / 2, Math.max(10, y0 - 180)] } };
+    }
+  };
+
+  // ------------------------------------------------------------------ MQ-2 gas sensor module (common hobby board, no text or brand)
+  // About 32 x 22 mm board (drawn upright), the MQ-2 sensor standing on it, a blue trimmer potentiometer, an 8-pin
+  // comparator chip, a power LED and an output LED, and 4 header pins along the bottom (VCC, GND, DO, AO).
+  // c.on: power LED lit (red). c.gas: grey gas puffs around the sensor; c.hot: the heater glow under the mesh. Drawn at 14 px/mm.
+  P.gas_module = {
+    name: 'Gas sensor module', fitW: 620, fitH: 800,
+    big(c) {
+      const k = 14, W2 = 600, bw = 22 * k, bh = 32 * k, bx = (W2 - bw) / 2, top = c.gas ? 300 : 130, by = top + 80;
+      let s = '';
+      if (c.gas) s += gasPuffs(W2 / 2, top + 20, 240);
+      // board
+      s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12" fill="#1f5fb8" stroke="#163f7a" stroke-width="5"/>
+        <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12" fill="url(#gShine)" opacity=".22"/>`;
+      [[bx + 24, by + 24], [bx + bw - 24, by + 24]].forEach(([x, y]) =>
+        s += `<circle cx="${x}" cy="${y}" r="13" fill="#c9ced6" stroke="#8a9099" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8" fill="#0A0E14"/>`);
+      // the sensor standing on the board (cap seen from the front, slightly above)
+      const sk = 15, sx = W2 / 2 - 19.5 * sk / 2, sy = top;
+      const m = mq2({ hot: c.hot, nopins: true }, sx, sy, sk);
+      s += m.svg;
+      // comparator chip (8-pin SOIC) and trimmer potentiometer
+      const chx = bx + 70, chy = by + bh - 130;
+      for (let i = 0; i < 4; i++) s += `<rect x="${chx - 26}" y="${chy - 24 + i * 16}" width="10" height="6" fill="#c9ced6"/><rect x="${chx + 16}" y="${chy - 24 + i * 16}" width="10" height="6" fill="#c9ced6"/>`;
+      s += `<rect x="${chx - 18}" y="${chy - 32}" width="36" height="70" rx="3" fill="#1b1e23" stroke="#4a515c" stroke-width="2"/>
+        <circle cx="${chx - 8}" cy="${chy - 22}" r="3" fill="#3a414c"/>`;
+      const px = bx + bw - 80, py = by + bh - 140;
+      s += `<rect x="${px - 34}" y="${py - 34}" width="68" height="68" rx="6" fill="#2b60d8" stroke="#163f7a" stroke-width="3"/>
+        <circle cx="${px}" cy="${py}" r="22" fill="#f1f1f1" stroke="#9aa3ad" stroke-width="2"/>
+        <path d="M${px - 13},${py} L${px + 13},${py} M${px},${py - 13} L${px},${py + 13}" stroke="#6d737a" stroke-width="5" stroke-linecap="round"/>`;
+      // two small LEDs (power, output)
+      const lx = bx + bw / 2 + 4, ly1 = by + bh - 150, ly2 = by + bh - 105;
+      [[ly1, !!c.on], [ly2, false]].forEach(([y, lit]) => {
+        if (lit) s += `<circle cx="${lx}" cy="${y}" r="34" fill="#ff3b30" opacity=".35"/>`;
+        s += `<rect x="${lx - 14}" y="${y - 8}" width="28" height="16" rx="3" fill="${lit ? '#ff5a4f' : '#f0e6e6'}" stroke="#7d2a2a" stroke-width="2"/>`; });
+      // 4 header pins along the bottom edge (2.54 mm pitch)
+      const p = 2.54 * k, px0 = W2 / 2 - 1.5 * p, hy = by + bh - 28;
+      s += `<rect x="${px0 - p / 2}" y="${hy - p / 2}" width="${4 * p}" height="${p}" rx="3" fill="#16191e"/>`;
+      for (let i = 0; i < 4; i++) s += `<rect x="${px0 + i * p - 5}" y="${hy - 5}" width="10" height="${28 + 46}" rx="2" fill="url(#gLeadV)" stroke="#6d737a" stroke-width="1"/>
+        <circle cx="${px0 + i * p}" cy="${hy}" r="8" fill="#e8c96a" stroke="#9c8030" stroke-width="2"/>`;
+      const h = by + bh + 60;
+      return { w: W2, h, svg: s, anchors: { body: [W2 / 2, by + bh / 2], sensor: [sx + 19.5 * sk, sy + 60], cap: m.cap, mesh: m.mesh,
+        pot: [px + 34, py], chip: [chx - 18, chy], led: [lx + 14, ly1], pins: [W2 / 2, hy + 60],
+        vcc: [px0, hy + 60], gnd: [px0 + p, hy + 60], do: [px0 + 2 * p, hy + 60], ao: [px0 + 3 * p, hy + 60],
+        gas: [W2 / 2 + 240, top - 80], top: [W2 / 2, Math.max(10, top - 160)] } };
+    }
+  };
+
+  // ------------------------------------------------------------------ tin dioxide surface, zoomed in (a teaching diagram, not a photo)
+  // A strip of the hot SnO2 sensing layer with oxygen (red dots) sitting on its surface.
+  // c.state 'air': each oxygen holds an electron (yellow dot) at the surface, so few electrons are left to carry current
+  // (short, faint current arrow). c.state 'gas': gas molecules (grey) have reacted with most of the oxygen, the electrons
+  // are back inside the layer and the current arrow is long and bright. No symbol.
+  P.gas_surface = {
+    name: 'Sensor surface', fitW: 900, fitH: 620,
+    big(c) {
+      const w = 900, h = 620, gas = c.state === 'gas', sy = 300, sh = 190;
+      let s = `<rect x="40" y="${sy}" width="${w - 80}" height="${sh}" rx="26" fill="#6e6a62" stroke="#3e3b36" stroke-width="4"/>
+        <rect x="40" y="${sy}" width="${w - 80}" height="${sh}" rx="26" fill="url(#gShine)" opacity=".35"/>`;
+      // electrodes at both ends
+      s += `<rect x="40" y="${sy - 10}" width="46" height="${sh + 20}" rx="8" fill="url(#gGold)"/><rect x="${w - 86}" y="${sy - 10}" width="46" height="${sh + 20}" rx="8" fill="url(#gGold)"/>`;
+      const xs = [150, 250, 350, 450, 550, 650, 750];
+      const reacted = gas ? [0, 1, 2, 4, 5, 6] : [];
+      xs.forEach((x, i) => {
+        const r = reacted.includes(i);
+        if (!r) {
+          s += `<circle cx="${x}" cy="${sy - 30}" r="24" fill="#e0483e" stroke="#8c1f19" stroke-width="3"/>`;
+          s += `<circle cx="${x + 20}" cy="${sy - 4}" r="11" fill="#FFD400"/>`;
+        } else {
+          // a gas molecule that has taken the oxygen away, drifting off
+          s += `<circle cx="${x - 14}" cy="${sy - 120}" r="26" fill="#b8c4d2" fill-opacity=".8" stroke="#7d8896" stroke-width="3"/>
+            <circle cx="${x + 18}" cy="${sy - 132}" r="18" fill="#e0483e" fill-opacity=".85" stroke="#8c1f19" stroke-width="3"/>
+            <circle cx="${x + 10 - (i % 2) * 30}" cy="${sy + 60 + (i % 3) * 38}" r="11" fill="#FFD400"/>`;
+        }
+      });
+      if (!gas) [[200, 90], [520, 120], [660, 60]].forEach(([x, dy]) => s += `<circle cx="${x}" cy="${sy + dy}" r="11" fill="#FFD400" opacity=".9"/>`);
+      else [[200, 150], [300, 80], [400, 130], [600, 70], [700, 140]].forEach(([x, dy]) => s += `<circle cx="${x}" cy="${sy + dy}" r="11" fill="#FFD400"/>`);
+      // current arrow under the layer
+      const ay = sy + sh + 70, len = gas ? 640 : 200, ax0 = w / 2 - len / 2;
+      s += `<path d="M${ax0},${ay} L${ax0 + len},${ay}" stroke="#FFD400" stroke-width="${gas ? 12 : 6}" stroke-linecap="round" opacity="${gas ? 1 : .5}"/>
+        <path d="M${ax0 + len - 4},${ay - 22} L${ax0 + len + 26},${ay} L${ax0 + len - 4},${ay + 22} Z" fill="#FFD400" opacity="${gas ? 1 : .5}"/>`;
+      return { w, h, svg: s, anchors: { body: [w / 2, sy + sh / 2], layer: [w - 60, sy + sh / 2], oxygen: [gas ? 450 : 150, sy - 54],
+        electron: [gas ? 460 : 170, sy - 4], gas: [gas ? 736 : w / 2, sy - 146], current: [ax0 + len / 2, ay + 10], top: [w / 2, 40] } };
+    }
+  };
+
   window.EPY_PARTS = P;
   window.EPY_DEFS = DEFS;
   window.EPY_esc = esc;

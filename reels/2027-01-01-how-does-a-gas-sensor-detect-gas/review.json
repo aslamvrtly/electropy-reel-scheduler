@@ -1,0 +1,31 @@
+{
+  "reviewer": "independent-agent",
+  "verdict": "pass",
+  "issues": [],
+  "notes": [
+    "f1: LPG/propane/hydrogen/natural gas confirmed by Waveshare ('liquefied gas, propane, and hydrogen'; 'natural gas and other combustible vapors'), Random Nerd Tutorials (LPG, butane, propane, methane, alcohol, hydrogen) and SunFounder; Winsen datasheet confirms propane, smoke, natural gas.",
+    "f3: SnO2 and heater 5.0 V +/-0.1 V confirmed by Winsen and universal-solder datasheets; 'metal cap / mesh cover' and 'Bakelite base' (universal-solder), 'Bakelite, Metal cap' (Winsen); universal-solder: VH 'provides the operating temperature of the sensing element'.",
+    "f4/f5: Winsen, Waveshare, universal-solder confirm low conductivity in clean air, rising with gas; Figaro and instrumentationtools confirm oxygen adsorbed by capturing free electrons, reducing gas reacts with adsorbed oxygen, resistance decreases; PMC7450640 states the same general MOS mechanism (paper is ZnO-focused but applies it to SnO2 too).",
+    "f6: robu.in and Random Nerd Tutorials confirm VCC/GND/DO/AO, 5 V and higher output voltage with more gas; Waveshare lists 2.5-5.0 V supply and 'Output voltage boosts along with the concentration'.",
+    "f7: arduino.cc reference ('10-bit analog to digital converter', 'map input voltages between 0 and the operating voltage (5V or 3.3V) into integer values between 0 and 1023') plus Random Nerd Tutorials. docs.arduino.cc raw and the ccrma mirror could not be fetched in this session.",
+    "f9 (buzzer specs): the Mouser datasheet, RS and SunFounder pages could not be fetched in this session. These values are only used as component parameters (not shown on screen or said in the voice), so no reel text depends on them.",
+    "f10: gov.uk ('do not switch any lights or electrical equipment on or off, as this may cause a spark', 'open all doors and windows', 'go outside immediately'), EMSD HK (no naked flames, no switches, open windows, leave) and QLD (contact your gas supplier) confirm the safety scene.",
+    "Voice and on-screen text match the fact sheet; Malayalam matches English line by line with the same line counts and no added or dropped claims. The hook is true and answered in scene 7. Outro tease matches the next sheet row (How Does a Touch Sensor Work?).",
+    "Stills checked: frame0, scenes 2-5 render cleanly with no overlaps and nothing in the subtitle zone. Minor: in the scene 2 still the 'Tin dioxide' label was still fading in when captured (animation timing, not an error)."
+  ],
+  "checked_sources": [
+    "https://www.winsen-sensor.com/d/files/manual/mq-2.pdf",
+    "https://waveshare.com/wiki/MQ-2_Gas_Sensor",
+    "https://randomnerdtutorials.com/guide-for-mq-2-gas-smoke-sensor-with-arduino/",
+    "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/02-component_gas.html",
+    "https://www.universal-solder.ca/datasheets/26170_MQ-2_Smoke_and_Combustible_Gas_Sensor.pdf",
+    "https://figarosensor.com/technicalinfo/principle/mos-type.html",
+    "https://instrumentationtools.com/mos-type-gas-sensor-principle/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7450640",
+    "https://robu.in/mq2-sensor-interfacing-with-arduino-gas-and-smoke-detection/",
+    "https://arduino.cc/en/Reference/AnalogRead?setlang=en",
+    "https://www.gov.uk/chemical-risks-to-human-health/liquefied-petroleum-gas-lpg",
+    "https://emsd.gov.hk/en/gas_safety/gas_safety_tips_to_users/handling_of_gas_leakage/index.html",
+    "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety"
+  ]
+}

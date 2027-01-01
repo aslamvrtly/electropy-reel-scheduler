@@ -1,0 +1,430 @@
+{
+ "date": "2027-01-01",
+ "sheet_row": 49,
+ "chapter": 48,
+ "topic": "How Does a Gas Sensor Detect Gas?",
+ "publish_at": "2027-01-01T19:00:00+05:30",
+ "title": {
+  "en": "How Does a Gas Alarm Smell a Gas Leak? Gas Sensor | Electronics Chapter 48",
+  "ml": "Gas alarm എങ്ങനെ gas leak മണത്തറിയുന്നു? Gas Sensor | Electronics Chapter 48"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "The MQ-2 is a gas sensor for flammable gases and smoke: it is sensitive to LPG, propane and hydrogen and can also detect natural gas (methane) and other flammable vapours.",
+   "sources": [
+    "https://www.winsen-sensor.com/d/files/manual/mq-2.pdf",
+    "https://waveshare.com/wiki/MQ-2_Gas_Sensor",
+    "https://randomnerdtutorials.com/guide-for-mq-2-gas-smoke-sensor-with-arduino/",
+    "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/02-component_gas.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "LPG stands for Liquefied Petroleum Gas, a colourless, highly flammable gas mainly used as a fuel.",
+   "sources": [
+    "https://www.gov.uk/chemical-risks-to-human-health/liquefied-petroleum-gas-lpg",
+    "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The MQ-2 has a metal mesh cap on a bakelite base. Inside, its sensing material is tin dioxide (SnO2), and a built-in heater (heater voltage 5 V) keeps the sensing material at its working temperature: the sensor must be heated to operate.",
+   "sources": [
+    "https://www.winsen-sensor.com/d/files/manual/mq-2.pdf",
+    "https://www.universal-solder.ca/datasheets/26170_MQ-2_Smoke_and_Combustible_Gas_Sensor.pdf",
+    "https://waveshare.com/wiki/MQ-2_Gas_Sensor",
+    "https://figarosensor.com/technicalinfo/principle/mos-type.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "Tin dioxide has low conductivity (high resistance) in clean air; when flammable gas is present its conductivity rises (its resistance drops), more so as the gas concentration rises.",
+   "sources": [
+    "https://www.winsen-sensor.com/d/files/manual/mq-2.pdf",
+    "https://waveshare.com/wiki/MQ-2_Gas_Sensor",
+    "https://www.universal-solder.ca/datasheets/26170_MQ-2_Smoke_and_Combustible_Gas_Sensor.pdf",
+    "https://instrumentationtools.com/mos-type-gas-sensor-principle/"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Why: on the heated tin dioxide, oxygen from the air is adsorbed on the surface by capturing free electrons, which blocks current (high resistance). A reducing (flammable) gas reacts with that adsorbed oxygen, the electrons are released back into the tin dioxide, and the resistance decreases, so current flows more easily.",
+   "sources": [
+    "https://figarosensor.com/technicalinfo/principle/mos-type.html",
+    "https://instrumentationtools.com/mos-type-gas-sensor-principle/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7450640"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "An MQ-2 module has the pins VCC, GND, DO (digital out) and AO (analog out) and runs on 5 V; the analog output voltage gets higher as the gas concentration gets higher.",
+   "sources": [
+    "https://randomnerdtutorials.com/guide-for-mq-2-gas-smoke-sensor-with-arduino/",
+    "https://robu.in/mq2-sensor-interfacing-with-arduino-gas-and-smoke-detection/",
+    "https://waveshare.com/wiki/MQ-2_Gas_Sensor"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "The Uno has a 10-bit analog to digital converter (ADC): analogRead maps input voltages between 0 and 5 volts into integer values between 0 and 1023.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/",
+    "https://ccrma.stanford.edu/%7Efgeorg/250a/lab2/arduino-0019/reference/AnalogRead.html",
+    "https://randomnerdtutorials.com/guide-for-mq-2-gas-smoke-sensor-with-arduino/"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "A gas alarm project: the Arduino reads the MQ-2's analog output and, when the reading goes above a chosen threshold, sounds a buzzer (and can light an LED).",
+   "sources": [
+    "https://randomnerdtutorials.com/guide-for-mq-2-gas-smoke-sensor-with-arduino/",
+    "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/02-component_gas.html"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "A typical 12 mm 5 V active buzzer is rated 5 V, operates from about 4 V to 7 V, draws up to about 30 mA and sounds at about 2300 Hz.",
+   "sources": [
+    "https://www.mouser.com/datasheet/2/252/PB_12N23P_05Q-3220967.pdf",
+    "https://ph.rs-online.com/web/p/piezo-buzzers/2596196",
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "Official advice if you smell gas: do not switch lights or electrical equipment on or off (a spark can ignite it), no flames, open doors and windows, go outside, and call your gas supplier or gas emergency number.",
+   "sources": [
+    "https://www.gov.uk/chemical-risks-to-human-health/liquefied-petroleum-gas-lpg",
+    "https://emsd.gov.hk/en/gas_safety/gas_safety_tips_to_users/handling_of_gas_leakage/index.html",
+    "https://www.qld.gov.au/emergency/safety/home/gas/gas-safety"
+   ]
+  }
+ ],
+ "terms": {
+  "LPG": "Liquefied Petroleum Gas"
+ },
+ "scenes": [
+  {
+   "heading": "It **smells** gas?",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "gas_module",
+       "id": "g1",
+       "on": true
+      },
+      "name": "Gas sensor",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "How does a gas alarm",
+    "smell a gas leak?"
+   ],
+   "ml": [
+    "ഒരു gas alarm",
+    "gas leak എങ്ങനെ മണത്തറിയുന്നു?"
+   ]
+  },
+  {
+   "heading": "Look **inside**",
+   "facts": [
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "gas_sensor",
+     "id": "s1",
+     "xray": true,
+     "hot": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "cap",
+      "text": "Metal mesh",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "heater",
+      "text": "Heater",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "layer",
+      "text": "Tin dioxide",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "It has no nose. Under this metal mesh,",
+    "a tiny HEATER keeps a layer",
+    "of tin dioxide hot."
+   ],
+   "ml": [
+    "ഇതിന് മൂക്കില്ല. ഈ metal mesh-ന്റെ അടിയിൽ,",
+    "ഒരു ചെറിയ heater",
+    "tin dioxide-ന്റെ ഒരു layer ചൂടാക്കി വെക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": [
+    "f4"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Clean air",
+     "component": {
+      "kind": "gas_sensor",
+      "id": "s2"
+     },
+     "points": [
+      "High resistance",
+      "Little current"
+     ],
+     "at": 1
+    },
+    "right": {
+     "title": "Gas",
+     "component": {
+      "kind": "gas_sensor",
+      "id": "s3",
+      "gas": true
+     },
+     "points": [
+      "Resistance drops",
+      "More current"
+     ],
+     "at": 2
+    }
+   },
+   "en": [
+    "<short pause> Here's the secret.",
+    "In clean air, it has high RESISTANCE.",
+    "Gas arrives, and the resistance drops."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് രഹസ്യം.",
+    "Clean air-ൽ ഇതിന് resistance കൂടുതലാണ്.",
+    "Gas വന്നാൽ, resistance കുറയുന്നു."
+   ]
+  },
+  {
+   "heading": "Why it **drops**",
+   "facts": [
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "gas_surface",
+     "id": "m1",
+     "state": "gas"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "electron",
+      "text": "Trapped electron",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "gas",
+      "text": "Gas takes the oxygen",
+      "side": "top",
+      "at": 1
+     },
+     {
+      "anchor": "current",
+      "text": "More current",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Oxygen on the hot surface traps electrons.",
+    "Gas reacts with that oxygen,",
+    "so the electrons go free and carry current."
+   ],
+   "ml": [
+    "ചൂടുള്ള surface-ലെ oxygen electrons-നെ പിടിച്ചുവെക്കുന്നു.",
+    "Gas ആ oxygen-മായി react ചെയ്യുന്നു,",
+    "അപ്പോൾ electrons free ആയി current കൊണ്ടുപോകുന്നു."
+   ]
+  },
+  {
+   "heading": "Build a **gas alarm**",
+   "facts": [
+    "f6",
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "gas_module",
+       "id": "g2",
+       "on": true
+      },
+      "name": "Gas sensor",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Arduino Uno",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "buzzer",
+       "id": "z1",
+       "volts": 5,
+       "ma": 30,
+       "vmin": 4,
+       "vmax": 7,
+       "hz": 2300
+      },
+      "name": "Buzzer",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Build an alarm: more gas, higher voltage.",
+    "The Arduino reads it from 0 to 1023.",
+    "Past your limit? The buzzer sounds."
+   ],
+   "ml": [
+    "ഒരു alarm ഉണ്ടാക്കാം: gas കൂടിയാൽ voltage കൂടും.",
+    "Arduino അത് 0 മുതൽ 1023 വരെ വായിക്കും.",
+    "Limit കടന്നാലോ? Buzzer ശബ്ദിക്കും."
+   ]
+  },
+  {
+   "heading": "Stay **safe**",
+   "facts": [
+    "f2",
+    "f10"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "A demo only: **never test with real gas**"
+   },
+   "en": [
+    "LPG is highly flammable.",
+    "Never test this with real gas.",
+    "In a real leak, don't touch switches,",
+    "open the windows, get out,",
+    "and call your gas supplier."
+   ],
+   "ml": [
+    "LPG പെട്ടെന്ന് തീപിടിക്കുന്ന gas ആണ്.",
+    "Real gas വെച്ച് ഇത് ഒരിക്കലും test ചെയ്യരുത്.",
+    "ശരിക്കും leak ഉണ്ടായാൽ switch-ൽ തൊടരുത്,",
+    "ജനലുകൾ തുറക്കൂ, പുറത്തിറങ്ങൂ,",
+    "gas supplier-നെ വിളിക്കൂ."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f4",
+    "f8"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Gas **lowers the resistance**. That's how it smells."
+   },
+   "en": [
+    "So how does the alarm smell gas?",
+    "Gas lowers the sensor's resistance,",
+    "and the circuit sounds the alarm."
+   ],
+   "ml": [
+    "അപ്പോൾ alarm എങ്ങനെ gas മണത്തറിയുന്നു?",
+    "Gas sensor-ന്റെ resistance കുറയ്ക്കുന്നു,",
+    "അപ്പോൾ circuit alarm മുഴക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How does a touch lamp switch on with **one tap**?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: how does a touch lamp",
+    "switch on with one tap?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒരു touch lamp",
+    "ഒറ്റ tap-ൽ എങ്ങനെ on ആകുന്നു?",
+    "Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "It has no nose",
+  "title": "So how does it smell gas?",
+  "subtitle": "Gas sensor explained",
+  "hero": [
+   {
+    "kind": "gas_module",
+    "id": "g1",
+    "on": true,
+    "hot": true
+   },
+   {
+    "kind": "gas_sensor",
+    "id": "s1",
+    "xray": true,
+    "hot": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "How does a gas alarm smell a gas leak? 🤔\n\nIt has no nose. Inside the sensor, a heater keeps a layer of tin dioxide hot. In clean air it has high resistance; when gas touches it, the resistance drops, and an Arduino reading from 0 to 1023 sounds the buzzer.\n\nSave this before you build your first gas alarm.\nChapter 48 of learning electronics from zero",
+  "ml": "ഒരു gas alarm gas leak എങ്ങനെ മണത്തറിയുന്നു? 🤔\n\nഇതിന് മൂക്കില്ല. Sensor-ന്റെ ഉള്ളിൽ ഒരു heater tin dioxide layer ചൂടാക്കി വെക്കുന്നു. Clean air-ൽ resistance കൂടുതൽ; gas തൊടുമ്പോൾ resistance കുറയും, 0 മുതൽ 1023 വരെ വായിക്കുന്ന Arduino buzzer മുഴക്കും.\n\nആദ്യ gas alarm ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 48 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#gassensor",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#gassensor",
+   "#electropy"
+  ]
+ }
+}
