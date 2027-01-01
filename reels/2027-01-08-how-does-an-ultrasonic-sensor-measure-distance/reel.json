@@ -1,0 +1,443 @@
+{
+ "date": "2027-01-08",
+ "sheet_row": 46,
+ "chapter": 45,
+ "topic": "How Does an Ultrasonic Sensor Measure Distance?",
+ "publish_at": "2027-01-08T19:00:00+05:30",
+ "title": {
+  "en": "Why Do Parking Sensors Beep Faster? Ultrasonic Sensor | Electronics Chapter 45",
+  "ml": "Parking sensor എന്തിനാണ് വേഗത്തിൽ beep ചെയ്യുന്നത്? Ultrasonic Sensor | Electronics Chapter 45"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Many car parking sensors are ultrasonic: sensors in the bumper send out sound pulses, and a control unit measures the return interval of each reflected signal to calculate the distance to objects.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Parktronic",
+    "https://www.mazdausa.com/static/manuals/2022/cx-5/contents/05370105.html",
+    "https://www.howitworksdaily.com/how-do-parking-sensors-work/"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "As the car gets closer to an obstacle, a parking sensor beeps faster (shorter gaps between beeps), ending in a continuous tone when very close.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Parktronic",
+    "https://www.mazdausa.com/static/manuals/2022/cx-5/contents/05370105.html",
+    "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A3V02626IOM/enu/details/131237047-192151.html",
+    "https://www.howitworksdaily.com/how-do-parking-sensors-work/"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Ultrasound is sound with frequencies above 20 kHz, which is about the upper limit of human hearing, so people cannot hear it.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ultrasound",
+    "https://www.sfu.ca/sonic-studio-webdav/handbook/Ultrasonic.html",
+    "https://www.biosonar.bris.ac.uk/glossary/entries/ultrasound.htm"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The HC-SR04 ultrasonic module runs on 5 V, has 4 pins (Vcc, Trig, Echo, GND), measures from 2 cm to 400 cm and its board is 45 x 20 x 15 mm.",
+   "sources": [
+    "https://cse.unl.edu/~jfalkinburg/cse_courses/2019/236/HC-SR04.pdf",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/",
+    "https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "The HC-SR04 has two ultrasonic transducers: one sends an ultrasonic signal (a burst of 8 cycles at 40 kHz) and the other receives the echo that bounces back from an object.",
+   "sources": [
+    "https://courses.physics.illinois.edu/ece110/fa2021/content/labs/Experiments/Sensor_US_tutorial.pdf",
+    "https://docs.sunfounder.com/projects/ultimate-sensor-kit/en/latest/components_basic/01-component_ultrasonic_module.html",
+    "https://cse.unl.edu/~jfalkinburg/cse_courses/2019/236/HC-SR04.pdf",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "A 10 microsecond pulse on Trig starts a measurement; the Echo pin then stays HIGH for the time from sending the ping to receiving its echo, which is the sound's round trip to the object and back.",
+   "sources": [
+    "https://cse.unl.edu/~jfalkinburg/cse_courses/2019/236/HC-SR04.pdf",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/",
+    "https://itp.nyu.edu/physcomp/labs/lab-ultrasonic-distance-sensor/",
+    "https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "The speed of sound in air at 20 °C is about 343 m/s (the HC-SR04 datasheet rounds it to 340 m/s).",
+   "sources": [
+    "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound",
+    "https://en.wikipedia.org/wiki/Speed_of_sound",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "Distance = echo time x speed of sound / 2: the time is divided by 2 because the sound travels to the object and back.",
+   "sources": [
+    "https://cse.unl.edu/~jfalkinburg/cse_courses/2019/236/HC-SR04.pdf",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/",
+    "https://itp.nyu.edu/physcomp/labs/lab-ultrasonic-distance-sensor/",
+    "https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "Worked example: an echo time of 2 ms = 0.002 s; 0.002 s x 343 m/s = 0.686 m for the round trip; divided by 2 = 0.343 m = 34.3 cm to the wall.",
+   "sources": [
+    "code: 0.002 * 343 / 2 = 0.343 m (formula from f8, speed from f7)",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "An Arduino parking sensor project: an HC-SR04 ultrasonic sensor and a buzzer; the closer the object, the faster the buzzer beeps.",
+   "sources": [
+    "https://docs.sunfounder.com/projects/summary-of-fun-projects/en/latest/arduino/parking_sensor2.0.html",
+    "https://www.teachmemicro.com/arduino-parking-sensor-project/"
+   ]
+  },
+  {
+   "id": "f11",
+   "claim": "A typical 12 mm 5 V active buzzer is rated 5 V, operates from about 4 V to 7 V, draws up to about 30 mA and sounds at about 2300 Hz.",
+   "sources": [
+    "https://www.mouser.com/datasheet/2/252/PB_12N23P_05Q-3220967.pdf",
+    "https://ph.rs-online.com/web/p/piezo-buzzers/2596196",
+    "https://docs.sunfounder.com/projects/sf-components/en/latest/component_buzzer.html"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "Beep... beep... **BEEEP**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "hc_sr04",
+       "id": "u1",
+       "waves": true
+      },
+      "name": "Ultrasonic sensor",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Why does a parking sensor",
+    "beep faster as you get closer?"
+   ],
+   "ml": [
+    "അടുത്തേക്ക് പോകുംതോറും parking sensor",
+    "എന്തിനാണ് വേഗത്തിൽ beep ചെയ്യുന്നത്?"
+   ]
+  },
+  {
+   "heading": "Sound you **can't hear**",
+   "facts": [
+    "f1",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "echo_path",
+     "id": "e1",
+     "stage": "send"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "ping",
+      "text": "Ultrasound",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Many parking sensors are ULTRASONIC.",
+    "They send out sound above 20 kilohertz,",
+    "too high for human ears."
+   ],
+   "ml": [
+    "പല parking sensors-ഉം ultrasonic ആണ്.",
+    "അവ 20 kilohertz-ന് മുകളിലുള്ള sound അയക്കുന്നു,",
+    "നമ്മുടെ ചെവിക്ക് കേൾക്കാൻ പറ്റാത്തത്ര high."
+   ]
+  },
+  {
+   "heading": "Meet the **sensor**",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "hc_sr04",
+     "id": "u2"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "eye1_top",
+      "text": "Ultrasonic eye",
+      "side": "top",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "This little board works the same way.",
+    "One eye sends a 40 kilohertz chirp,",
+    "the other listens for the echo."
+   ],
+   "ml": [
+    "ഈ ചെറിയ board-ഉം അതുപോലെ തന്നെയാണ്.",
+    "ഒരു കണ്ണ് 40 kilohertz chirp അയക്കുന്നു,",
+    "മറ്റേ കണ്ണ് echo-ക്ക് വേണ്ടി കാതോർക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": [
+    "f6"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "echo_path",
+     "id": "e2"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "ping",
+      "text": "Sound out",
+      "side": "top",
+      "at": 1
+     },
+     {
+      "anchor": "echo",
+      "text": "Echo back",
+      "side": "bottom",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "<short pause> Here's the secret: a STOPWATCH.",
+    "It times the echo's trip there and back."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് രഹസ്യം: ഒരു stopwatch.",
+    "Echo പോയി തിരിച്ചുവരുന്ന സമയം ഇത് അളക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Time into **distance**",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Distance = time × **speed of sound** ÷ 2"
+   },
+   "en": [
+    "Sound travels about 343 metres a second.",
+    "Multiply by the time, then halve it,",
+    "because the sound goes there and back."
+   ],
+   "ml": [
+    "Sound ഒരു second-ൽ ഏകദേശം 343 metre സഞ്ചരിക്കും.",
+    "അതിനെ സമയം കൊണ്ട് ഗുണിക്കൂ, എന്നിട്ട് പകുതിയാക്കൂ,",
+    "കാരണം sound പോയി തിരിച്ചു വരുന്നുണ്ട്."
+   ]
+  },
+  {
+   "heading": "A quick **example**",
+   "facts": [
+    "f7",
+    "f8",
+    "f9"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "echo_path",
+     "id": "e3",
+     "near": true,
+     "dim": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "ping",
+      "text": "Echo in 2 ms",
+      "side": "top",
+      "at": 0
+     },
+     {
+      "anchor": "distance",
+      "text": "34.3 cm",
+      "side": "bottom",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Say the echo returns in 2 milliseconds.",
+    "2 milliseconds times 343, halved,",
+    "puts the wall 34.3 centimetres away."
+   ],
+   "ml": [
+    "Echo 2 millisecond-ൽ തിരിച്ചെത്തി എന്ന് കരുതൂ.",
+    "2 millisecond ഗുണം 343, അതിന്റെ പകുതി,",
+    "അതായത് wall 34.3 centimetre അകലെയാണ്."
+   ]
+  },
+  {
+   "heading": "Build a **parking beeper**",
+   "facts": [
+    "f10",
+    "f11"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "hc_sr04",
+       "id": "u3",
+       "waves": true
+      },
+      "name": "Ultrasonic sensor",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Arduino Uno",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "buzzer",
+       "id": "z1",
+       "on": true,
+       "volts": 5,
+       "ma": 30,
+       "vmin": 4,
+       "vmax": 7,
+       "hz": 2300
+      },
+      "name": "Buzzer",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Add an Arduino and a buzzer.",
+    "The closer the object gets,",
+    "the faster it beeps."
+   ],
+   "ml": [
+    "ഒരു Arduino-യും buzzer-ഉം ചേർക്കൂ.",
+    "Object എത്ര അടുത്ത് വരുന്നോ,",
+    "അത്രയും വേഗത്തിൽ beep ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f2",
+    "f6",
+    "f10"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Closer wall, **quicker echo**, faster beeps"
+   },
+   "en": [
+    "So that's why it beeps faster:",
+    "closer wall, quicker echo, faster beeps."
+   ],
+   "ml": [
+    "അതുകൊണ്ടാണ് അത് വേഗത്തിൽ beep ചെയ്യുന്നത്:",
+    "wall അടുത്ത്, echo വേഗം തിരിച്ചെത്തും, beep-ഉം വേഗത്തിൽ."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How does an automatic tap know your **hand** is there?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: how does an automatic tap",
+    "know your hand is there?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒരു automatic tap",
+    "നിങ്ങളുടെ കൈ അവിടെയുണ്ടെന്ന് എങ്ങനെ അറിയുന്നു?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "Why does it beep",
+  "title": "Faster as you get closer?",
+  "subtitle": "Ultrasonic sensor explained",
+  "hero": [
+   {
+    "kind": "hc_sr04",
+    "id": "u1",
+    "waves": true
+   },
+   {
+    "kind": "buzzer",
+    "id": "z1",
+    "on": true,
+    "volts": 5,
+    "ma": 30
+   }
+  ]
+ },
+ "caption": {
+  "en": "Why does a parking sensor beep faster as you get closer? 🤔\n\nIt sends out sound too high for you to hear, then times the echo. Sound travels about 343 metres a second, so half the echo time times that speed is the distance to the wall.\n\nSave this before you build your own parking sensor.\nChapter 45 of learning electronics from zero",
+  "ml": "അടുത്തേക്ക് പോകുംതോറും parking sensor എന്തിനാണ് വേഗത്തിൽ beep ചെയ്യുന്നത്? 🤔\n\nനമുക്ക് കേൾക്കാൻ പറ്റാത്ത sound അയച്ച്, അത് echo ആയി തിരിച്ചുവരുന്ന സമയം ഇത് അളക്കുന്നു. Sound ഒരു second-ൽ ഏകദേശം 343 metre സഞ്ചരിക്കും, അതുകൊണ്ട് echo സമയത്തിന്റെ പകുതിയെ ആ speed കൊണ്ട് ഗുണിച്ചാൽ wall-ലേക്കുള്ള ദൂരം കിട്ടും.\n\nസ്വന്തം parking sensor ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 45 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#ultrasonicsensor",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#ultrasonicsensor",
+   "#electropy"
+  ]
+ }
+}

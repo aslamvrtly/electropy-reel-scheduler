@@ -1,0 +1,265 @@
+{
+ "date": "2027-01-05",
+ "sheet_row": 43,
+ "chapter": 42,
+ "topic": "How Does an LDR Light Sensor Work?",
+ "publish_at": "2027-01-05T19:00:00+05:30",
+ "title": {
+  "en": "How Does a Night Lamp Know It's Dark? LDR Light Sensor | Electronics Chapter 42",
+  "ml": "Night lamp ഇരുട്ടായി എന്ന് എങ്ങനെ അറിയുന്നു? LDR Light Sensor | Electronics Chapter 42"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "A photoresistor, also called a light dependent resistor (LDR), is a light-sensitive resistor whose resistance decreases as the light falling on it increases.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Photocells",
+    "https://eepower.com/resistor-guide/resistor-types/photo-resistor/",
+    "https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-1c-photoresistor",
+    "https://hyperphysics.gsu.edu/hbase/Electronic/ligdet.html"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "LDRs are used in lights that switch on by themselves when it gets dark: night lights, street lights and security lights that turn on at night.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Photocells",
+    "https://hyperphysics.gsu.edu/hbase/Electronic/ligdet.html",
+    "https://eepower.com/resistor-guide/resistor-types/photo-resistor/",
+    "https://www.electronics-tutorials.ws/io/io_4.html"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "Construction: the light-sensitive material, most commonly cadmium sulphide (CdS), forms a zig-zag track across a ceramic substrate between two metal electrodes (interleaving combs / metal contacts), and the cell is encapsulated in clear plastic or epoxy. It has two terminals and is not polarized.",
+   "sources": [
+    "https://www.electronicsforu.com/technology-trends/learn-electronics/ldr-working-circuit",
+    "https://www.electronics-tutorials.ws/io/io_4.html",
+    "https://eepower.com/resistor-guide/resistor-types/photo-resistor/",
+    "https://www.electronics-notes.com/articles/electronic_components/resistors/light-dependent-resistor-ldr.php",
+    "https://www.digikey.sg/htmldatasheets/production/2014143/0/0/1/gl5528.html",
+    "https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-1c-photoresistor"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "In the dark an LDR's resistance is very high, in the range of 1 megaohm or more (the GL5528 datasheet gives a dark resistance of 1 MΩ minimum; other sources say several megaohms); in bright light it can drop to a few hundred ohms.",
+   "sources": [
+    "https://hyperphysics.gsu.edu/hbase/Electronic/ligdet.html",
+    "https://en.wikipedia.org/wiki/Photocells",
+    "https://www.digikey.sg/htmldatasheets/production/2014143/0/0/1/gl5528.html",
+    "https://www.electronics-notes.com/articles/electronic_components/resistors/light-dependent-resistor-ldr.php"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Why: photons absorbed by the semiconductor (cadmium sulphide) give bound electrons enough energy to jump into the conduction band; these freed charge carriers let current flow more easily, so the resistance decreases as light increases (photoconductivity).",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Photocells",
+    "https://eepower.com/resistor-guide/resistor-types/photo-resistor/",
+    "https://www.electronicsforu.com/technology-trends/learn-electronics/ldr-working-circuit",
+    "https://www.electronics-notes.com/articles/electronic_components/resistors/light-dependent-resistor-ldr.php"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The LDR's circuit symbol is based on the resistor symbol with arrows pointing at it for the incoming light, often drawn inside a circle.",
+   "sources": [
+    "https://eepower.com/resistor-guide/resistor-types/photo-resistor/",
+    "https://www.electronics-notes.com/articles/electronic_components/resistors/light-dependent-resistor-ldr.php"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "Night light project: the LDR and a fixed resistor form a voltage divider whose middle point goes to an Arduino analog pin, so the light level becomes a voltage; when it is dark the reading falls below a chosen threshold and the Arduino turns an LED on (off again when it is bright).",
+   "sources": [
+    "https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-1c-photoresistor",
+    "https://www.allaboutcircuits.com/projects/an-arduino-controlled-light-sensor/",
+    "https://docs.sunfounder.com/projects/summary-of-fun-projects/en/latest/arduino/night_light.html"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "The Uno has a 10-bit analog to digital converter: analogRead maps input voltages between 0 and 5 volts into integer values between 0 and 1023.",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/",
+    "https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-1c-photoresistor"
+   ]
+  }
+ ],
+ "terms": {},
+ "scenes": [
+  {
+   "heading": "It knows it's **dark**?",
+   "facts": ["f2"],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {"component": {"kind": "bulb", "id": "l1", "on": true}, "name": "Night lamp", "at": 0},
+     {"component": {"kind": "ldr", "id": "s0", "dark": true}, "name": "Light sensor", "at": 0}
+    ]
+   },
+   "en": ["How does a night lamp", "know it's dark?"],
+   "ml": ["ഒരു night lamp", "ഇരുട്ടായി എന്ന് എങ്ങനെ അറിയുന്നു?"]
+  },
+  {
+   "heading": "Meet the **LDR**",
+   "facts": ["f1", "f3", "f6"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "ldr", "id": "s1"},
+    "symbol_at": 1,
+    "labels": [
+     {"anchor": "track", "text": "Cadmium sulphide", "side": "right", "at": 2},
+     {"anchor": "electrode_left", "text": "Electrodes", "side": "left", "at": 3}
+    ]
+   },
+   "en": [
+    "The trick is this tiny part,",
+    "an LDR: Light Dependent Resistor.",
+    "This orange zig-zag is cadmium sulphide,",
+    "between two metal electrodes."
+   ],
+   "ml": [
+    "Trick ഈ ചെറിയ part-ലാണ്,",
+    "ഒരു LDR: Light Dependent Resistor.",
+    "ഈ orange zig-zag ആണ് cadmium sulphide,",
+    "രണ്ട് metal electrodes-ന്റെ ഇടയിൽ."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": ["f1", "f4"],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Dark",
+     "component": {"kind": "ldr", "id": "s2", "dark": true},
+     "points": ["Huge resistance", "1 MΩ or more"],
+     "at": 1
+    },
+    "right": {
+     "title": "Bright light",
+     "component": {"kind": "ldr", "id": "s3", "light": true},
+     "points": ["Low resistance", "Few hundred Ω"],
+     "at": 3
+    }
+   },
+   "en": [
+    "<short pause> Here's the secret.",
+    "In the dark, its RESISTANCE is huge,",
+    "1 megaohm or more.",
+    "Shine light on it, and it drops",
+    "to just a few hundred ohms."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് രഹസ്യം.",
+    "ഇരുട്ടിൽ ഇതിന്റെ resistance വളരെ കൂടുതലാണ്,",
+    "1 megaohm-ഓ അതിൽ കൂടുതലോ.",
+    "ഇതിൽ light അടിച്ചാൽ, അത് കുറഞ്ഞ്",
+    "ഏതാനും നൂറ് ohm മാത്രമാകും."
+   ]
+  },
+  {
+   "heading": "Why it **drops**",
+   "facts": ["f5"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "ldr", "id": "s4", "light": true, "electrons": true},
+    "symbol": false,
+    "labels": [
+     {"anchor": "light", "text": "Light", "side": "top", "at": 0},
+     {"anchor": "electrons", "text": "Free electrons", "side": "right", "at": 1}
+    ]
+   },
+   "en": [
+    "Light hits the cadmium sulphide,",
+    "and its energy frees ELECTRONS.",
+    "More free electrons carry current,",
+    "so the resistance falls."
+   ],
+   "ml": [
+    "Light cadmium sulphide-ൽ തട്ടുന്നു,",
+    "അതിന്റെ energy electrons-നെ free ആക്കുന്നു.",
+    "Free electrons കൂടുമ്പോൾ current എളുപ്പം ഒഴുകും,",
+    "അപ്പോൾ resistance കുറയുന്നു."
+   ]
+  },
+  {
+   "heading": "Build a **night lamp**",
+   "facts": ["f7", "f8"],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {"component": {"kind": "ldr", "id": "s5"}, "name": "LDR", "at": 0},
+     {"component": {"kind": "arduino_uno", "id": "a1"}, "name": "Arduino Uno", "at": 1},
+     {"component": {"kind": "led", "id": "d1", "color": "white", "on": true}, "name": "LED", "at": 2}
+    ]
+   },
+   "en": [
+    "Add a resistor, and light becomes voltage.",
+    "The Arduino reads it from 0 to 1023.",
+    "Too dark? It switches the LED on."
+   ],
+   "ml": [
+    "ഒരു resistor ചേർത്താൽ, light voltage ആയി മാറും.",
+    "Arduino അത് 0 മുതൽ 1023 വരെ വായിക്കും.",
+    "ഇരുട്ട് കൂടിയാലോ? അത് LED on ആക്കും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": ["f1", "f7"],
+   "visual": {
+    "type": "takeaway",
+    "text": "Less light, **more resistance**. That's how it knows."
+   },
+   "en": [
+    "So how does the lamp know it's dark?",
+    "Darkness raises the LDR's resistance,",
+    "and the circuit switches the light on."
+   ],
+   "ml": [
+    "അപ്പോൾ lamp എങ്ങനെ ഇരുട്ട് അറിയുന്നു?",
+    "ഇരുട്ട് LDR-ന്റെ resistance കൂട്ടുന്നു,",
+    "അപ്പോൾ circuit light on ആക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How does a device know the room is **hot**?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: how does a device",
+    "know the room is hot?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒരു device",
+    "room ചൂടാണെന്ന് എങ്ങനെ അറിയുന്നു?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "It has no eyes",
+  "title": "So how does it know it's dark?",
+  "subtitle": "LDR light sensor explained",
+  "hero": [
+   {"kind": "ldr", "id": "s1", "light": true},
+   {"kind": "bulb", "id": "l1", "on": true}
+  ]
+ },
+ "caption": {
+  "en": "How does a night lamp know it's dark? 🤔\n\nThe secret is an LDR, a Light Dependent Resistor. In the dark its resistance can be 1 megaohm or more; in bright light it drops to a few hundred ohms, and an Arduino reading from 0 to 1023 switches the lamp on.\n\nSave this before you build your own night lamp.\nChapter 42 of learning electronics from zero",
+  "ml": "ഒരു night lamp ഇരുട്ടായി എന്ന് എങ്ങനെ അറിയുന്നു? 🤔\n\nരഹസ്യം ഒരു LDR ആണ്, Light Dependent Resistor. ഇരുട്ടിൽ ഇതിന്റെ resistance 1 megaohm-ഓ അതിൽ കൂടുതലോ ആകും; നല്ല light-ൽ അത് ഏതാനും നൂറ് ohm ആയി കുറയും, 0 മുതൽ 1023 വരെ വായിക്കുന്ന Arduino lamp on ആക്കും.\n\nസ്വന്തം night lamp ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 42 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": ["#electronics", "#arduino", "#learnelectronics", "#ldr", "#electropy"],
+  "ml": ["#electronicsmalayalam", "#malayalam", "#arduino", "#ldr", "#electropy"]
+ }
+}

@@ -1,0 +1,497 @@
+{
+ "date": "2027-01-02",
+ "sheet_row": 40,
+ "chapter": 39,
+ "topic": "Using Buttons and Multiple LEDs with Arduino",
+ "publish_at": "2027-01-02T19:00:00+05:30",
+ "title": {
+  "en": "You Press the Crossing Button. How Do the Lights Know? | Electronics Chapter 39",
+  "ml": "Crossing button അമർത്തുമ്പോൾ lights എങ്ങനെ അറിയുന്നു? | Electronics Chapter 39"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "At a signalised crossing, pressing the pedestrian push button puts a call into the signal controller to say a pedestrian is waiting; the controller then runs its programmed sequence of signal phases (the button does not switch the lights directly or instantly).",
+   "sources": [
+    "https://cityofirvine.gov/pedestrian-signals",
+    "https://lincoln.ne.gov/city/ltu/engine/traffic/signal/pedestrian.htm"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "A standard vertical traffic signal has the red lamp at the top, yellow (amber) in the middle and green at the bottom; a steady yellow warns that the green is ending and red comes next.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Traffic_light",
+    "https://mutcd.fhwa.dot.gov/htm/2009r1r2/part4/part4d.htm"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "An LED connected to a voltage source above its forward voltage without a current-limiting resistor draws too much current and can burn out, so every LED needs a current-limiting resistor.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://www.jameco.com/Jameco/workshop/circuitnotes/circuit-notes-led.html"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "A typical red LED has a forward voltage of about 2 V (about 1.8-2.2 V) and a rated forward current of about 20 mA.",
+   "sources": [
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html",
+    "https://www.sparkfun.com/tutorials/222",
+    "https://sparkfun.com/products/9590"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "From a 5 V Uno pin through a 220 ohm resistor, a red LED (about 2 V) gets (5 - 2) / 220 = 13.6 mA, about 14 mA; 220 ohm is a standard E12 value.",
+   "sources": [
+    "code: electro.solve_circuit",
+    "code: electro.in_series",
+    "https://www.sparkfun.com/tutorials/219",
+    "https://makeabilitylab.github.io/physcomp/electronics/leds.html"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Each Arduino Uno I/O pin can provide 20 mA as the recommended operating condition; 40 mA per pin is the absolute maximum, above which the microcontroller can be permanently damaged.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arduino_Uno",
+    "https://www.arduino.cc/playground/Main/ArduinoPinCurrentLimitations/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "Arduino traffic-light builds give each LED its own digital output pin and its own resistor: the SunFounder traffic-light-with-button lesson uses 3 LEDs on 3 pins with 3 x 220 ohm resistors; the Arduino Project Hub pedestrian crossing uses pin 8 for green, pin 9 for yellow and pin 10 for red, with the button read in INPUT_PULLUP mode (pressed = LOW).",
+   "sources": [
+    "https://docs.sunfounder.com/projects/inventor-lab-kit/en/latest/lessons/8_traffic_light_button.html",
+    "https://projecthub.arduino.cc/njlrd/pedestrian-crossing-with-arduino-finite-state-machine-fff45e"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "With pinMode(2, INPUT_PULLUP) and a pushbutton between pin 2 and ground (GND), digitalRead(2) gives HIGH when the button is released and LOW when it is pressed, because pressing connects the pin to ground.",
+   "sources": [
+    "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/02.digital/InputPullupSerial/InputPullupSerial.md",
+    "https://wiki-content.arduino.cc/en/Tutorial/DigitalInputPullup",
+    "https://docs.sunfounder.com/projects/vincent-kit/en/latest/arduino/1.9_digital_input_pull-up.html"
+   ]
+  },
+  {
+   "id": "f9",
+   "claim": "After setup(), the loop() function runs again and again (loops consecutively) until the board is powered off; digitalWrite(pin, HIGH) puts 5 V on an Uno pin (LED on) and LOW puts 0 V (LED off).",
+   "sources": [
+    "https://docs.arduino.cc/language-reference/en/structure/sketch/loop/raw/",
+    "https://learn.adafruit.com/adafruit-arduino-lesson-1-blink.md?view=all",
+    "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalwrite/raw/",
+    "https://wiki-content.arduino.cc/en/Tutorial/BuiltInExamples/Blink"
+   ]
+  },
+  {
+   "id": "f10",
+   "claim": "Arduino pedestrian-crossing sketches hold the yellow light for 2 seconds (delay(2000) 'wait 2 seconds' in the DFRobot example; YELLOW_TIME = 2000 in the Project Hub example) and give pedestrians a crossing time of 5 seconds (crossTime = 5000 in the DFRobot example); this build uses the same demo timings.",
+   "sources": [
+    "https://wiki.dfrobot.com/dfr0100/docs/21615",
+    "https://projecthub.arduino.cc/njlrd/pedestrian-crossing-with-arduino-finite-state-machine-fff45e"
+   ]
+  }
+ ],
+ "terms": {
+  "LED": "Light Emitting Diode"
+ },
+ "scenes": [
+  {
+   "heading": "One **button**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "traffic_light",
+       "id": "t1",
+       "on": "red",
+       "pressed": true
+      },
+      "name": "Crossing button",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "You press the crossing button.",
+    "How do the lights know?"
+   ],
+   "ml": [
+    "നിങ്ങൾ crossing button അമർത്തുന്നു.",
+    "Lights അത് എങ്ങനെ അറിയുന്നു?"
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "traffic_light",
+     "id": "t2",
+     "on": "green",
+     "pressed": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "box",
+      "text": "Sends a call",
+      "side": "right",
+      "at": 1
+     },
+     {
+      "anchor": "housing",
+      "text": "Lights in order",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "<short pause> The secret?",
+    "The button just sends a call",
+    "to a controller, which runs the lights."
+   ],
+   "ml": [
+    "<short pause> രഹസ്യം എന്താണ്?",
+    "Button ഒരു call അയക്കുക മാത്രം ചെയ്യുന്നു,",
+    "ഒരു controller-ലേക്ക്. അതാണ് lights മാറ്റുന്നത്."
+   ]
+  },
+  {
+   "heading": "Build a **mini** one",
+   "facts": [
+    "f2",
+    "f7"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "red",
+       "on": true
+      },
+      "name": "Red",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d2",
+       "color": "yellow",
+       "on": true
+      },
+      "name": "Yellow",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d3",
+       "color": "green",
+       "on": true
+      },
+      "name": "Green",
+      "at": 1
+     }
+    ]
+   },
+   "en": [
+    "Let's build a mini one with Arduino.",
+    "Three LEDs: red, yellow, and green."
+   ],
+   "ml": [
+    "നമുക്ക് Arduino വെച്ച് ഒരു mini version ഉണ്ടാക്കാം.",
+    "മൂന്ന് LED: red, yellow, green."
+   ]
+  },
+  {
+   "heading": "Don't **skip** this",
+   "facts": [
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7"
+   ],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "No resistor",
+     "component": {
+      "kind": "led",
+      "id": "d4",
+      "color": "red"
+     },
+     "points": [
+      {
+       "text": "Too much current",
+       "cross": true
+      },
+      {
+       "text": "LED can burn",
+       "cross": true
+      }
+     ],
+     "at": 1
+    },
+    "right": {
+     "title": "220 Ω resistor",
+     "component": {
+      "kind": "resistor",
+      "id": "r1",
+      "ohms": 220,
+      "tolerance": 5,
+      "standard": "E12"
+     },
+     "points": [
+      "About 14 mA",
+      "Under the pin's 20 mA"
+     ],
+     "at": 2
+    }
+   },
+   "en": [
+    "But each LED needs its own RESISTOR,",
+    "or too much current can burn it.",
+    "With 220 ohm, the red LED gets",
+    "about 14 milliamps. Safe for the pin."
+   ],
+   "ml": [
+    "പക്ഷേ ഓരോ LED-ക്കും സ്വന്തം RESISTOR വേണം,",
+    "ഇല്ലെങ്കിൽ current കൂടി അത് കത്തിപ്പോകാം.",
+    "220 ohm വെച്ചാൽ red LED-ക്ക് കിട്ടുന്നത്",
+    "ഏകദേശം 14 milliamp. Pin-നും safe."
+   ]
+  },
+  {
+   "heading": "Three **outputs**, one **input**",
+   "facts": [
+    "f7",
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "arduino_uno",
+     "id": "a1"
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "digital_pins",
+      "text": "Pins 2, 8, 9, 10",
+      "side": "right",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "Each LED gets its own pin: 8, 9, 10.",
+    "The button goes to pin 2 and ground."
+   ],
+   "ml": [
+    "ഓരോ LED-ക്കും സ്വന്തം pin: 8, 9, 10.",
+    "Button pin 2-ലേക്കും ground-ലേക്കും."
+   ]
+  },
+  {
+   "heading": "Pressed means **LOW**",
+   "facts": [
+    "f8"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "button",
+     "id": "s1",
+     "pressed": true
+    },
+    "symbol_at": 1
+   },
+   "en": [
+    "In input pullup mode,",
+    "released, pin 2 reads HIGH.",
+    "Pressed, it reads LOW."
+   ],
+   "ml": [
+    "Input pullup mode-ൽ,",
+    "button വിട്ടാൽ pin 2 HIGH വായിക്കും.",
+    "അമർത്തിയാൽ LOW വായിക്കും."
+   ]
+  },
+  {
+   "heading": "Press, and **watch**",
+   "facts": [
+    "f2",
+    "f10"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "traffic_light",
+       "id": "t3",
+       "on": "green",
+       "button": false
+      },
+      "name": "Green",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "traffic_light",
+       "id": "t4",
+       "on": "yellow",
+       "button": false
+      },
+      "name": "Yellow: 2 s",
+      "at": 1
+     },
+     {
+      "component": {
+       "kind": "traffic_light",
+       "id": "t5",
+       "on": "red",
+       "button": false
+      },
+      "name": "Red: 5 s",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "Press it: green goes off,",
+    "yellow for 2 seconds,",
+    "red for 5 seconds,",
+    "then green again."
+   ],
+   "ml": [
+    "അമർത്തിയാൽ green off ആകും,",
+    "yellow 2 second നേരം,",
+    "red 5 second നേരം,",
+    "പിന്നെ വീണ്ടും green."
+   ]
+  },
+  {
+   "heading": "The **loop** listens",
+   "facts": [
+    "f9",
+    "f10"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "code_editor",
+     "id": "ide",
+     "code": "void loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(8, LOW);\n    digitalWrite(9, HIGH);\n    delay(2000);\n    digitalWrite(9, LOW);\n    digitalWrite(10, HIGH);\n    delay(5000);\n    digitalWrite(10, LOW);\n    digitalWrite(8, HIGH);\n  }\n}",
+     "hl": [
+      1
+     ]
+    },
+    "symbol": false
+   },
+   "en": [
+    "The loop keeps checking the button.",
+    "The moment it reads LOW,",
+    "it switches the pins in order."
+   ],
+   "ml": [
+    "Loop എപ്പോഴും button check ചെയ്യുന്നു.",
+    "LOW കിട്ടുന്ന നിമിഷം,",
+    "pins ഓരോന്നായി switch ചെയ്യും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f1",
+    "f9"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "The button only **asks**. The controller **decides**."
+   },
+   "en": [
+    "So how do the lights know?",
+    "The button asks. The controller decides."
+   ],
+   "ml": [
+    "അപ്പോൾ lights എങ്ങനെ അറിയുന്നു?",
+    "Button ചോദിക്കുന്നു. Controller തീരുമാനിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Press once. It stays on, then **switches off by itself**. How?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: press once, a light stays on,",
+    "then switches off by itself. How?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒന്ന് അമർത്തിയാൽ light on ആകും,",
+    "പിന്നെ തനിയെ off ആകും. എങ്ങനെ?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Arduino",
+  "pre": "One button",
+  "title": "How do the lights know?",
+  "subtitle": "Buttons and multiple LEDs",
+  "hero": [
+   {
+    "kind": "traffic_light",
+    "id": "t1",
+    "on": "red",
+    "pressed": true
+   },
+   {
+    "kind": "button",
+    "id": "s1"
+   }
+  ]
+ },
+ "caption": {
+  "en": "You press the crossing button. How do the lights know? 🤔\n\nThe button only sends a call. A controller runs the lights in order. Build a mini one with an Arduino: 3 LEDs, each with its own 220 ohm resistor, and one button.\n\nSave this before you build your first traffic light.\nChapter 39 of learning electronics from zero",
+  "ml": "നിങ്ങൾ crossing button അമർത്തുന്നു. Lights അത് എങ്ങനെ അറിയുന്നു? 🤔\n\nButton ഒരു call അയക്കുക മാത്രമേ ചെയ്യുന്നുള്ളൂ. Controller ആണ് lights ഓരോന്നായി മാറ്റുന്നത്. Arduino വെച്ച് ഒരു mini version ഉണ്ടാക്കാം: 3 LED, ഓരോന്നിനും സ്വന്തം 220 ohm resistor, പിന്നെ ഒരു button.\n\nആദ്യ traffic light ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 39 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#trafficlight",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#trafficlight",
+   "#electropy"
+  ]
+ }
+}

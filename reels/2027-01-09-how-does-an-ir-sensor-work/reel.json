@@ -1,0 +1,404 @@
+{
+ "date": "2027-01-09",
+ "sheet_row": 47,
+ "chapter": 46,
+ "topic": "How Does an IR Sensor Work?",
+ "publish_at": "2027-01-09T19:00:00+05:30",
+ "title": {
+  "en": "How Does an Automatic Tap Know Your Hand Is There? IR Sensor | Electronics Chapter 46",
+  "ml": "Automatic tap നിങ്ങളുടെ കൈ എങ്ങനെ അറിയുന്നു? IR Sensor | Electronics Chapter 46"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "Infrared sensor (touchless) faucets work by reflection: the sensor emits infrared light, the light reflects from your hands and some returns to the sensor's receiver; when enough light is reflected back, the faucet opens its electronic valve and water flows.",
+   "sources": [
+    "https://howeverythingworks.org/?p=1045",
+    "https://stories.oras.com/en/psd-sensors-the-power-behind-touchless-faucets"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "IR stands for Infrared. Infrared light lies just beyond the red end of the visible spectrum (longer wavelengths than visible light); the human eye cannot see it. TV remote controls use infrared light.",
+   "sources": [
+    "https://science.nasa.gov/ems/07_infraredwaves",
+    "https://livescience.com/50260-infrared-radiation.html"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "A hobby IR obstacle sensor module has an infrared emitter (an IR LED) and an infrared receiver side by side; the emitter sends out infrared light, and when an object is in front, the receiver picks up the infrared light reflected back from it.",
+   "sources": [
+    "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/08-component_ir_obstacle.html",
+    "https://microcontrollerslab.com/infrared-sensor-interfacing-arduino/",
+    "https://how2electronics.com/how-to-use-ir-sensor-module-with-arduino-simple-guide/"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "On the module, a comparator chip compares the received IR signal with a threshold set by an on-board trimmer potentiometer; turning the potentiometer adjusts the detection distance.",
+   "sources": [
+    "https://leap-tardate-com.netlify.app/electronics101/ir/fc-51-sensor-module",
+    "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/08-component_ir_obstacle.html",
+    "https://how2electronics.com/how-to-use-ir-sensor-module-with-arduino-simple-guide/"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "Typical IR obstacle modules detect objects from about 2 to 30 cm and run on 3.3 V to 5 V.",
+   "sources": [
+    "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/08-component_ir_obstacle.html",
+    "https://leap-tardate-com.netlify.app/electronics101/ir/fc-51-sensor-module",
+    "https://microcontrollerslab.com/infrared-sensor-interfacing-arduino/"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The module has 3 pins, VCC, GND and OUT. OUT is a digital output: HIGH when there is no obstacle and LOW when an obstacle is detected; an on-board obstacle indicator LED lights when an obstacle is detected (and a power LED is on when powered).",
+   "sources": [
+    "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/08-component_ir_obstacle.html",
+    "https://microcontrollerslab.com/infrared-sensor-interfacing-arduino/",
+    "https://leap-tardate-com.netlify.app/electronics101/ir/fc-51-sensor-module",
+    "https://how2electronics.com/how-to-use-ir-sensor-module-with-arduino-simple-guide/"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "An Arduino can read the module's OUT pin as a digital input (digitalRead) and switch on an LED when an obstacle is detected.",
+   "sources": [
+    "https://how2electronics.com/how-to-use-ir-sensor-module-with-arduino-simple-guide/",
+    "https://docs.sunfounder.com/projects/umsk/en/latest/02_arduino/uno_lesson08_ir_obstacle_avoidance.html"
+   ]
+  }
+ ],
+ "terms": {
+  "IR": "Infrared"
+ },
+ "scenes": [
+  {
+   "heading": "It **knows** you're there",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "ir_tap",
+       "id": "t1",
+       "hand": true,
+       "water": true
+      },
+      "name": "Automatic tap",
+      "at": 0
+     }
+    ]
+   },
+   "en": [
+    "How does an automatic tap",
+    "know your hand is there?"
+   ],
+   "ml": [
+    "ഒരു automatic tap",
+    "നിങ്ങളുടെ കൈ അവിടെ ഉണ്ടെന്ന് എങ്ങനെ അറിയുന്നു?"
+   ]
+  },
+  {
+   "heading": "An **invisible** light",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "ir_tap",
+     "id": "t2",
+     "beam": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "sensor",
+      "text": "Sensor",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "beam",
+      "text": "Infrared light",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "This little sensor shines a light",
+    "your eyes can't see:",
+    "INFRARED, or IR, like a remote control."
+   ],
+   "ml": [
+    "ഈ ചെറിയ sensor ഒരു light അയയ്ക്കുന്നുണ്ട്,",
+    "പക്ഷേ നമ്മുടെ കണ്ണിന് അത് കാണാൻ പറ്റില്ല:",
+    "infrared, അഥവാ IR, remote control-ലെ പോലെ."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": [
+    "f1"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "ir_tap",
+     "id": "t3",
+     "hand": true,
+     "beam": true,
+     "water": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "water",
+      "text": "Water on",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "<short pause> Here's the secret.",
+    "Your hand bounces that light back.",
+    "The sensor catches it, and water flows."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് രഹസ്യം.",
+    "നിങ്ങളുടെ കൈ ആ light തിരിച്ചു bounce ചെയ്യുന്നു.",
+    "Sensor അത് പിടിച്ചെടുക്കുന്നു, വെള്ളം വരുന്നു."
+   ]
+  },
+  {
+   "heading": "Build **your own**",
+   "facts": [
+    "f2",
+    "f3"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "ir_module",
+     "id": "m1",
+     "on": true,
+     "beam": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "ir_led",
+      "text": "IR LED",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "receiver",
+      "text": "Receiver",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "You can build one with this module.",
+    "An IR LED sends the light out,",
+    "and a RECEIVER right beside it",
+    "catches what bounces back."
+   ],
+   "ml": [
+    "ഈ module വെച്ച് നമുക്കും ഒന്ന് ഉണ്ടാക്കാം.",
+    "ഒരു IR LED light പുറത്തേക്ക് അയയ്ക്കുന്നു,",
+    "തൊട്ടടുത്തുള്ള ഒരു receiver",
+    "തിരിച്ചു വരുന്ന light പിടിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "How **far**?",
+   "facts": [
+    "f4",
+    "f5"
+   ],
+   "visual": {
+    "type": "component",
+    "component": {
+     "kind": "ir_module",
+     "id": "m2",
+     "on": true,
+     "hand": true,
+     "beam": true
+    },
+    "symbol": false,
+    "labels": [
+     {
+      "anchor": "chip",
+      "text": "Comparator",
+      "side": "left",
+      "at": 0
+     },
+     {
+      "anchor": "pot",
+      "text": "Distance knob",
+      "side": "right",
+      "at": 2
+     }
+    ]
+   },
+   "en": [
+    "A comparator chip asks:",
+    "is the reflection strong enough?",
+    "Turn this knob to set the distance,",
+    "from about 2 to 30 centimetres."
+   ],
+   "ml": [
+    "ഒരു comparator chip നോക്കുന്നു:",
+    "reflection ആവശ്യത്തിന് strong ആണോ?",
+    "ഈ knob തിരിച്ച് distance set ചെയ്യാം,",
+    "ഏകദേശം 2 മുതൽ 30 centimetre വരെ."
+   ]
+  },
+  {
+   "heading": "Hand **detected**",
+   "facts": [
+    "f6",
+    "f7"
+   ],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {
+      "component": {
+       "kind": "ir_module",
+       "id": "m3",
+       "on": true,
+       "hand": true,
+       "beam": true,
+       "detect": true
+      },
+      "name": "IR module",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Arduino Uno",
+      "at": 2
+     },
+     {
+      "component": {
+       "kind": "led",
+       "id": "d1",
+       "color": "green",
+       "on": true
+      },
+      "name": "LED on",
+      "at": 3
+     }
+    ]
+   },
+   "en": [
+    "Hand in front? Its little light comes on,",
+    "and the OUT pin goes LOW.",
+    "An Arduino reads that LOW",
+    "and switches on your LED."
+   ],
+   "ml": [
+    "കൈ മുന്നിൽ വന്നാൽ? ചെറിയ light on ആകും,",
+    "OUT pin LOW ആകും.",
+    "Arduino ആ LOW വായിക്കും,",
+    "നിങ്ങളുടെ LED on ആക്കും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": [
+    "f1",
+    "f2"
+   ],
+   "visual": {
+    "type": "takeaway",
+    "text": "Your hand **reflects invisible light** back to the sensor"
+   },
+   "en": [
+    "So how does the tap know?",
+    "It shines invisible infrared light,",
+    "and your hand reflects it back."
+   ],
+   "ml": [
+    "അപ്പോൾ tap എങ്ങനെ അറിയുന്നു?",
+    "അത് കാണാൻ പറ്റാത്ത infrared light അയയ്ക്കുന്നു,",
+    "നിങ്ങളുടെ കൈ അത് തിരിച്ചു reflect ചെയ്യുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How does a touch lamp switch on with **one tap**?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: how does a touch lamp",
+    "switch on with one tap?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒരു touch lamp",
+    "ഒറ്റ tap-ൽ എങ്ങനെ on ആകുന്നു?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "No touch, no button",
+  "title": "So how does the tap know?",
+  "subtitle": "IR sensor explained",
+  "hero": [
+   {
+    "kind": "ir_tap",
+    "id": "t1",
+    "hand": true,
+    "water": true,
+    "beam": true
+   },
+   {
+    "kind": "ir_module",
+    "id": "m1",
+    "on": true,
+    "detect": true
+   }
+  ]
+ },
+ "caption": {
+  "en": "How does an automatic tap know your hand is there? 🤔\n\nA tiny sensor shines infrared light that your eyes can't see. Your hand reflects it back, and the sensor turns the water on. A hobby IR module works the same way, from about 2 to 30 cm.\n\nSave this before you build your first touch-free project.\nChapter 46 of learning electronics from zero",
+  "ml": "ഒരു automatic tap നിങ്ങളുടെ കൈ അവിടെ ഉണ്ടെന്ന് എങ്ങനെ അറിയുന്നു? 🤔\n\nഒരു ചെറിയ sensor കണ്ണിന് കാണാൻ പറ്റാത്ത infrared light അയയ്ക്കുന്നു. കൈ അത് തിരിച്ചു reflect ചെയ്യുമ്പോൾ sensor വെള്ളം on ആക്കുന്നു. ഒരു IR module-ഉം ഇതുപോലെ തന്നെ, ഏകദേശം 2 മുതൽ 30 cm വരെ.\n\nആദ്യ touch-free project ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 46 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#irsensor",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#irsensor",
+   "#electropy"
+  ]
+ }
+}

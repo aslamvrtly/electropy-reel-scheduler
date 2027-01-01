@@ -1,0 +1,27 @@
+{
+  "reviewer": "independent-agent",
+  "verdict": "pass",
+  "issues": [],
+  "notes": [
+    "Non-blocking: Malayalam outro CTA is worded 'Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം.' while config.json accounts.ml.cta is 'Electropy Malayalam follow ചെയ്യൂ, electronics zero-യിൽ നിന്ന് പഠിക്കാം.' Same meaning; verify.py accepts it.",
+    "Non-blocking: 'a STOPWATCH' (scene 4) is a clearly figurative description of the Echo pin's HIGH time = round-trip time (f6); accurate.",
+    "f11 buzzer numbers are not spoken or shown on screen (only drawing parameters). Mouser, RS and SunFounder pages for f11 could not be fetched (permission timeout); typical values cross-checked via search: Digi-Key CI12E-07T230-C-5 (5 V, 30 mA, 2.3 kHz, 12 mm) and RS UK 0276813 (PUI, 4-7 V dc, 12 mm).",
+    "SunFounder parking project uses a passive buzzer; the reel draws an active buzzer. Both can beep at a rate set by the Arduino, and teachmemicro confirms a generic buzzer project, so f10 holds.",
+    "Worked example recomputed: 0.002 s x 343 m/s = 0.686 m; / 2 = 0.343 m = 34.3 cm. Correct.",
+    "English stills (frame0, scenes 1-9, thumbnail) checked: parts drawn correctly (HC-SR04 two transducers, crystal, Vcc/Trig/Echo/Gnd header; buzzer + on longer leg), no overlaps, nothing but subtitles below y=1400. out/ deleted.",
+    "verify.py --no-review: OK (only the missing-review warning)."
+  ],
+  "checked_sources": [
+    "https://en.wikipedia.org/wiki/Parktronic",
+    "https://www.mazdausa.com/static/manuals/2022/cx-5/contents/05370105.html",
+    "https://en.wikipedia.org/wiki/Ultrasound",
+    "https://cse.unl.edu/~jfalkinburg/cse_courses/2019/236/HC-SR04.pdf",
+    "https://randomnerdtutorials.com/complete-guide-for-ultrasonic-sensor-hc-sr04/",
+    "https://courses.physics.illinois.edu/ece110/fa2021/content/labs/Experiments/Sensor_US_tutorial.pdf",
+    "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound",
+    "https://docs.sunfounder.com/projects/summary-of-fun-projects/en/latest/arduino/parking_sensor2.0.html",
+    "https://www.teachmemicro.com/arduino-parking-sensor-project/",
+    "https://www.digikey.ca/en/products/detail/challenge-electronics/CI12E-07T230-C-5/15295304 (search result)",
+    "https://uk.rs-online.com/web/p/piezo-buzzers/0276813 (search result)"
+  ]
+}

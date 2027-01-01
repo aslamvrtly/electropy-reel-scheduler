@@ -1,0 +1,295 @@
+{
+ "date": "2027-01-07",
+ "sheet_row": 45,
+ "chapter": 44,
+ "topic": "How Does a PIR Motion Sensor Work?",
+ "publish_at": "2027-01-07T19:00:00+05:30",
+ "title": {
+  "en": "Why Do Washroom Lights Switch On by Themselves? PIR Motion Sensor | Electronics Chapter 44",
+  "ml": "Washroom light തനിയെ on ആകുന്നത് എങ്ങനെ? PIR Motion Sensor | Electronics Chapter 44"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "PIR stands for Passive Infrared. 'Passive' means PIR devices do not radiate energy for detection; they only detect infrared. PIR sensors are commonly used in automatic lighting, and PIR occupancy sensors suit spaces such as hallways, corridors and lavatories.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Passive_infrared_sensor",
+    "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide",
+    "https://www.lrc.rpi.edu/programs/NLPIP/pdf/print/SROS2.pdf"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "Human bodies give off infrared radiation. Infrared cannot be seen with the human eye, but we can sense it as heat.",
+   "sources": [
+    "https://science.nasa.gov/ems/07_infraredwaves",
+    "https://education.nationalgeographic.org/resource/infrared-vision/",
+    "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "The white faceted dome on a PIR module is a Fresnel lens (each facet is a Fresnel lens); it collects infrared and focuses it onto the sensor, increasing the sensing range.",
+   "sources": [
+    "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work",
+    "https://en.wikipedia.org/wiki/Passive_infrared_sensor",
+    "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide",
+    "https://components101.com/sensors/hc-sr501-pir-sensor"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "Under the lens is a pyroelectric sensor in a metal can with two sensing elements (two halves) side by side, each sensitive to infrared, behind an infrared filter window.",
+   "sources": [
+    "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work",
+    "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide",
+    "https://wolles-elektronikkiste.de/en/hc-sr501-pir-bewegungsmelder-2?lang=en",
+    "https://components101.com/sensors/hc-sr501-pir-sensor"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "When idle, both halves detect the same amount of infrared. When a warm body passes, it first reaches one half, causing a difference (differential change) between the two halves; these changes are what the sensor detects, so it responds to movement, and a slowly changing signal is ignored.",
+   "sources": [
+    "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work",
+    "https://en.wikipedia.org/wiki/Passive_infrared_sensor",
+    "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide",
+    "https://www.lrc.rpi.edu/programs/NLPIP/pdf/print/SROS2.pdf"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "The HC-SR501 PIR module has 3 pins: VCC, OUT and GND. OUT goes to 3.3 V when motion is detected and 0 V when there is none.",
+   "sources": [
+    "https://components101.com/sensors/hc-sr501-pir-sensor",
+    "https://wolles-elektronikkiste.de/en/hc-sr501-pir-bewegungsmelder-2?lang=en",
+    "https://cdn.shopify.com/s/files/1/0015/7571/4865/files/datasheet.pdf"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "The HC-SR501 has two trimmer potentiometers: sensitivity (sets the detection range, up to about 7 metres) and time delay (how long the output stays high).",
+   "sources": [
+    "https://components101.com/sensors/hc-sr501-pir-sensor",
+    "https://wolles-elektronikkiste.de/en/hc-sr501-pir-bewegungsmelder-2?lang=en",
+    "https://cdn.shopify.com/s/files/1/0015/7571/4865/files/datasheet.pdf"
+   ]
+  },
+  {
+   "id": "f8",
+   "claim": "PIR lighting sensors detect major movement, so they are prone to a 'false off' when an occupant sits still. If no motion is detected, the space is assumed empty, and the lights switch off after the time delay that follows the last detected motion.",
+   "sources": [
+    "https://www.csemag.com/articles/lighting-control-basics-occupancy-and-vacancy-sensors-explained",
+    "https://www.lrc.rpi.edu/programs/NLPIP/pdf/print/SROS2.pdf",
+    "https://en.wikipedia.org/wiki/Occupancy_sensor"
+   ]
+  }
+ ],
+ "terms": {
+  "PIR": "Passive Infrared"
+ },
+ "scenes": [
+  {
+   "heading": "It **knows** you're here",
+   "facts": ["f1"],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {"component": {"kind": "pir_module", "id": "p1"}, "name": "Motion sensor", "at": 0}
+    ]
+   },
+   "en": [
+    "Why does the washroom light",
+    "switch on when you walk in?"
+   ],
+   "ml": [
+    "Washroom-ൽ കയറുമ്പോൾ light",
+    "എന്തുകൊണ്ട് തനിയെ on ആകുന്നു?"
+   ]
+  },
+  {
+   "heading": "It feels your **heat**",
+   "facts": ["f2", "f3"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "pir_module", "id": "p2", "ir": true},
+    "symbol": false,
+    "labels": [
+     {"anchor": "ir", "text": "Infrared", "side": "top", "at": 1},
+     {"anchor": "dome", "text": "Fresnel lens", "side": "right", "at": 2}
+    ]
+   },
+   "en": [
+    "It has no camera. It feels heat.",
+    "Your body gives off invisible INFRARED.",
+    "This dome, a Fresnel lens, focuses it inside."
+   ],
+   "ml": [
+    "ഇതിൽ camera ഇല്ല. ഇത് ചൂട് അറിയുന്നു.",
+    "നമ്മുടെ ശരീരം കണ്ണിന് കാണാനാകാത്ത infrared പുറത്തുവിടുന്നു.",
+    "ഈ dome, ഒരു Fresnel lens, അതിനെ ഉള്ളിലേക്ക് focus ചെയ്യുന്നു."
+   ]
+  },
+  {
+   "heading": "**Passive** infrared",
+   "facts": ["f1"],
+   "visual": {
+    "type": "takeaway",
+    "text": "PIR = **Passive Infrared**: it sends nothing out"
+   },
+   "en": [
+    "That's why it's called PIR:",
+    "PASSIVE Infrared. It only receives."
+   ],
+   "ml": [
+    "അതുകൊണ്ടാണ് ഇതിനെ PIR എന്ന് വിളിക്കുന്നത്:",
+    "Passive Infrared. ഇത് receive ചെയ്യുക മാത്രം ചെയ്യുന്നു."
+   ]
+  },
+  {
+   "heading": "Look **inside**",
+   "facts": ["f4"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "pir_element", "id": "e1"},
+    "symbol": false,
+    "labels": [
+     {"anchor": "half_l", "text": "Half A", "side": "left", "at": 1},
+     {"anchor": "half_r", "text": "Half B", "side": "right", "at": 1}
+    ]
+   },
+   "en": [
+    "Under the dome: a sensor",
+    "with two halves, side by side."
+   ],
+   "ml": [
+    "Dome-ന്റെ അടിയിൽ ഒരു sensor ഉണ്ട്,",
+    "രണ്ട് halves, അടുത്തടുത്തായി."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": ["f5"],
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Empty room",
+     "component": {"kind": "pir_element", "id": "e2"},
+     "points": ["Both halves equal", {"text": "No signal", "cross": true}],
+     "at": 1
+    },
+    "right": {
+     "title": "You walk in",
+     "component": {"kind": "pir_element", "id": "e3", "heat": "left"},
+     "points": ["One half first", "Change = signal"],
+     "at": 2
+    }
+   },
+   "en": [
+    "<short pause> The secret? It compares the halves.",
+    "Empty room: both feel the same.",
+    "You walk in: one feels you first.",
+    "That CHANGE is the signal."
+   ],
+   "ml": [
+    "<short pause> രഹസ്യം എന്താ? ഇത് രണ്ട് halves-നെയും compare ചെയ്യുന്നു.",
+    "Room empty ആണെങ്കിൽ, രണ്ടും ഒരുപോലെ.",
+    "നിങ്ങൾ കയറുമ്പോൾ, ഒരു half ആദ്യം അറിയുന്നു.",
+    "ആ change ആണ് signal."
+   ]
+  },
+  {
+   "heading": "Build with **it**",
+   "facts": ["f6", "f7"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "pir_module", "id": "p3"},
+    "symbol": false,
+    "labels": [
+     {"anchor": "out", "text": "OUT pin", "side": "bottom", "at": 0},
+     {"anchor": "range", "text": "Range knob", "side": "left", "at": 2}
+    ]
+   },
+   "en": [
+    "On this module, the OUT pin",
+    "gives 3.3 volts when you move.",
+    "Its range: up to about 7 metres."
+   ],
+   "ml": [
+    "ഈ module-ൽ, OUT pin",
+    "നിങ്ങൾ അനങ്ങുമ്പോൾ 3.3 volt തരുന്നു.",
+    "ഇതിന്റെ range: ഏകദേശം 7 metre വരെ."
+   ]
+  },
+  {
+   "heading": "Sat too **still**?",
+   "facts": ["f5", "f8"],
+   "visual": {
+    "type": "takeaway",
+    "text": "No movement = **no change** = lights off"
+   },
+   "en": [
+    "Ever sat still and the light went off?",
+    "No movement, no change.",
+    "The timer ends, the light goes off."
+   ],
+   "ml": [
+    "അനങ്ങാതെ ഇരുന്നപ്പോൾ light off ആയിട്ടുണ്ടോ?",
+    "അനക്കമില്ല, change-ഉം ഇല്ല.",
+    "Timer തീരുമ്പോൾ, light off ആകുന്നു."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": ["f5", "f1"],
+   "visual": {
+    "type": "takeaway",
+    "text": "It feels your warm body **moving**"
+   },
+   "en": [
+    "So why does the light switch on?",
+    "Your warm body moves across its halves."
+   ],
+   "ml": [
+    "അപ്പോൾ light എന്തുകൊണ്ട് on ആകുന്നു?",
+    "നിങ്ങളുടെ ചൂടുള്ള ശരീരം അതിന്റെ halves-ന് മുന്നിലൂടെ നീങ്ങുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "How does a parking sensor beep **faster** as you get closer?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: how does a parking sensor",
+    "beep faster as you get closer?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: ഒരു parking sensor",
+    "അടുത്തെത്തുംതോറും എങ്ങനെ വേഗത്തിൽ beep ചെയ്യുന്നു?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "It has no camera",
+  "title": "So how does it see you?",
+  "subtitle": "PIR motion sensor explained",
+  "hero": [
+   {"kind": "pir_module", "id": "p1"},
+   {"kind": "pir_element", "id": "e1", "heat": "left"}
+  ]
+ },
+ "caption": {
+  "en": "Why does the washroom light switch on when you walk in? 🤔\n\nIt has no camera. A PIR sensor feels the invisible infrared from your body with two tiny halves, and reacts when one half warms before the other. This module sees movement up to about 7 metres away.\n\nSave this before you build your own motion light.\nChapter 44 of learning electronics from zero",
+  "ml": "Washroom-ൽ കയറുമ്പോൾ light എന്തുകൊണ്ട് തനിയെ on ആകുന്നു? 🤔\n\nഇതിൽ camera ഇല്ല. PIR sensor നമ്മുടെ ശരീരത്തിൽ നിന്നുള്ള infrared രണ്ട് ചെറിയ halves കൊണ്ട് അറിയുന്നു; ഒരു half മറ്റേതിനു മുമ്പ് ചൂടാകുമ്പോൾ അത് react ചെയ്യുന്നു. ഈ module ഏകദേശം 7 metre വരെ അനക്കം അറിയും.\n\nസ്വന്തം motion light ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 44 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": ["#electronics", "#arduino", "#learnelectronics", "#pirsensor", "#electropy"],
+  "ml": ["#electronicsmalayalam", "#malayalam", "#arduino", "#pirsensor", "#electropy"]
+ }
+}

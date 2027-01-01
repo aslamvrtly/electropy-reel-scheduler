@@ -1,0 +1,27 @@
+{
+  "reviewer": "independent-agent",
+  "verdict": "pass",
+  "issues": [],
+  "notes": [
+    "Non-blocking: scene 6 shows Arduino and fan as separate parts and says the fan switches on above 30 degrees; in a real build a transistor/MOSFET or relay drives the fan (the Arduino pin cannot power it directly). The reel never claims a direct connection, so this is not an error.",
+    "Non-blocking: Malayalam scene 4 line 3 says 'output voltage' where English says 'its output'; same meaning, no added claim.",
+    "Pin order verified: flat printed face towards viewer, leads down, left to right = +VS, VOUT, GND (TI datasheet pin 1-2-3; makerguides states pin 1 is leftmost with the flat face towards you). Drawing anchors vs (left), vout (middle), gnd (right) match.",
+    "Worked values recomputed: 10 x 20 = 200 mV, 10 x 30 = 300 mV, 250 / 10 = 25 degC. Hook (how does a smart fan know the room is hot) is answered in scenes 6-7.",
+    "Stills checked (frame0, scenes 1-8, thumbnail): no overlaps, no cut-off labels, nothing but subtitles below y=1400; hook caption shown big on frame0.",
+    "verify.py --no-review: OK (only warning: review.json missing, now written)."
+  ],
+  "checked_sources": [
+    "https://www.ti.com/lit/gpn/lm35",
+    "https://components101.com/node/42",
+    "https://randomnerdtutorials.com/arduino-lm35-lm335-lm34-temperature-sensor/",
+    "https://protosupplies.com/product/lm35/",
+    "https://www.makerguides.com/lm35-arduino-tutorial/",
+    "https://deepbluembedded.com/arduino-lm35-temperature-sensor-interfacing/",
+    "https://microcontrollerslab.com/lm35-temperature-sensor-pinout-interfacing-with-arduino-features/",
+    "https://en.wikipedia.org/wiki/Silicon_bandgap_temperature_sensor",
+    "https://circuitdigest.com/microcontroller-projects/interfacing-lm35-sensor-with-arduino",
+    "https://hackster.io/Manishkr/automatic-fan-control-system-using-lm35-temperature-sensor-edbd80",
+    "https://www.hackster.io/Ramji_Patel/temperature-controlled-fan-871eec",
+    "https://www.digikey.com/en/maker/projects/3-wires4-wires-fan-control-and-over-temperature-protection-using-lm35/61782d1aee614371a9d3f0a32df8b72f"
+  ]
+}

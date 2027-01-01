@@ -1,0 +1,25 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [],
+ "notes": [
+  "Non-blocking: scene 8 'Your warm body moves across its halves' is a simplification (strictly, the infrared from the body sweeps across the two elements via the lens); acceptable for the audience and backed by f5. The Malayalam ('moves in front of its halves') says the same thing.",
+  "Non-blocking: components101 describes a single pyroelectric crystal, but the two-element claim (f4) is confirmed by Adafruit, RS Online and wolles-elektronikkiste.",
+  "Non-blocking: csemag.com supports 'major movement / false off' but not the time-delay wording; the time-delay part of f8 is backed by the LRC/RPI report and Wikipedia (Occupancy sensor).",
+  "Cosmetic: on the thumbnail an automatic bench-prop LED glow sits just behind the small pyroelectric sensor hero; not misleading.",
+  "Non-blocking: the Malayalam outro CTA is reworded ('Follow ചെയ്യൂ, Electropy Malayalam. ...') rather than copied from config.json accounts.ml.cta ('Electropy Malayalam follow ചെയ്യൂ, ...'); same meaning, verify.py accepts it. Use the config text word for word if that is what you want."
+ ],
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Passive_infrared_sensor",
+  "https://my.rs-online.com/web/content/discovery/ideas-and-advice/pir-sensors-guide",
+  "https://www.lrc.rpi.edu/programs/NLPIP/pdf/print/SROS2.pdf",
+  "https://science.nasa.gov/ems/07_infraredwaves",
+  "https://education.nationalgeographic.org/resource/infrared-vision/",
+  "https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work",
+  "https://components101.com/sensors/hc-sr501-pir-sensor",
+  "https://wolles-elektronikkiste.de/en/hc-sr501-pir-bewegungsmelder-2?lang=en",
+  "https://cdn.shopify.com/s/files/1/0015/7571/4865/files/datasheet.pdf",
+  "https://www.csemag.com/articles/lighting-control-basics-occupancy-and-vacancy-sensors-explained",
+  "https://en.wikipedia.org/wiki/Occupancy_sensor"
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "date": "2027-01-06",
+ "sheet_row": 44,
+ "chapter": 43,
+ "topic": "How Does a Temperature Sensor Work?",
+ "publish_at": "2027-01-06T19:00:00+05:30",
+ "title": {
+  "en": "How Does a Smart Fan Know the Room Is Hot? Temperature Sensor | Electronics Chapter 43",
+  "ml": "Smart fan റൂം ചൂടാണെന്ന് എങ്ങനെ അറിയുന്നു? Temperature Sensor | Electronics Chapter 43"
+ },
+ "fact_sheet": [
+  {
+   "id": "f1",
+   "claim": "The LM35 is a precision integrated-circuit temperature sensor in a small 3-pin TO-92 package; its output voltage is linearly proportional to the temperature in degrees Celsius.",
+   "sources": [
+    "https://www.ti.com/lit/gpn/lm35",
+    "https://components101.com/node/42",
+    "https://randomnerdtutorials.com/arduino-lm35-lm335-lm34-temperature-sensor/",
+    "https://protosupplies.com/product/lm35/"
+   ]
+  },
+  {
+   "id": "f2",
+   "claim": "The LM35 scale factor is 10 mV per °C: VOUT = 10 mV/°C x T, so 0 °C gives 0 mV and 25 °C gives 250 mV.",
+   "sources": [
+    "https://www.ti.com/lit/gpn/lm35",
+    "https://www.makerguides.com/lm35-arduino-tutorial/",
+    "https://deepbluembedded.com/arduino-lm35-temperature-sensor-interfacing/",
+    "https://components101.com/node/42"
+   ]
+  },
+  {
+   "id": "f3",
+   "claim": "LM35 pins: pin 1 = +VS (power), pin 2 = VOUT (the middle pin, analog output), pin 3 = GND (ground). With the flat, printed face towards you and the leads down, pin 1 (+VS) is the leftmost pin.",
+   "sources": [
+    "https://www.ti.com/lit/gpn/lm35",
+    "https://www.makerguides.com/lm35-arduino-tutorial/",
+    "https://components101.com/node/42",
+    "https://microcontrollerslab.com/lm35-temperature-sensor-pinout-interfacing-with-arduino-features/"
+   ]
+  },
+  {
+   "id": "f4",
+   "claim": "The LM35 operates from a 4 V to 30 V supply and is typically powered from 5 V in Arduino projects.",
+   "sources": [
+    "https://www.ti.com/lit/gpn/lm35",
+    "https://www.makerguides.com/lm35-arduino-tutorial/",
+    "https://components101.com/node/42"
+   ]
+  },
+  {
+   "id": "f5",
+   "claim": "How it works: the LM35's sensing element uses a delta-VBE architecture: transistors (Q1, Q2 in the TI block diagram) whose base-emitter voltage changes with temperature; the difference is proportional to temperature and is amplified into the output voltage.",
+   "sources": [
+    "https://www.ti.com/lit/gpn/lm35",
+    "https://en.wikipedia.org/wiki/Silicon_bandgap_temperature_sensor",
+    "https://circuitdigest.com/microcontroller-projects/interfacing-lm35-sensor-with-arduino"
+   ]
+  },
+  {
+   "id": "f6",
+   "claim": "Worked values from VOUT = 10 mV/°C x T: 20 °C gives 10 x 20 = 200 mV, 30 °C gives 10 x 30 = 300 mV; and 250 mV / 10 = 25 °C.",
+   "sources": [
+    "code: 10*20=200, 10*30=300, 250/10=25 (formula from f2)",
+    "https://www.ti.com/lit/gpn/lm35"
+   ]
+  },
+  {
+   "id": "f7",
+   "claim": "Temperature-controlled fan projects: an Arduino reads the LM35 on an analog pin and switches the fan on when the temperature goes above a set value (30 °C in these projects); below it, the fan stays off.",
+   "sources": [
+    "https://hackster.io/Manishkr/automatic-fan-control-system-using-lm35-temperature-sensor-edbd80",
+    "https://www.hackster.io/Ramji_Patel/temperature-controlled-fan-871eec",
+    "https://www.digikey.com/en/maker/projects/3-wires4-wires-fan-control-and-over-temperature-protection-using-lm35/61782d1aee614371a9d3f0a32df8b72f"
+   ]
+  }
+ ],
+ "terms": {
+  "LM35": "LM35 precision temperature sensor IC (a part number)"
+ },
+ "scenes": [
+  {
+   "heading": "It **feels** the heat?",
+   "facts": ["f1", "f7"],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {"component": {"kind": "desk_fan", "id": "fan1", "on": true}, "name": "Fan", "at": 0},
+     {"component": {"kind": "lm35", "id": "t1", "warm": true}, "name": "Sensor", "at": 0}
+    ]
+   },
+   "en": [
+    "How does a smart fan",
+    "know the room is hot?"
+   ],
+   "ml": [
+    "ഒരു smart fan",
+    "റൂം ചൂടാണെന്ന് എങ്ങനെ അറിയുന്നു?"
+   ]
+  },
+  {
+   "heading": "Meet the **sensor**",
+   "facts": ["f1", "f3", "f4"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "lm35", "id": "t2"},
+    "symbol": false,
+    "labels": [
+     {"anchor": "vs", "text": "Power +", "side": "left", "at": 1},
+     {"anchor": "gnd", "text": "Ground", "side": "right", "at": 1},
+     {"anchor": "vout", "text": "Output", "side": "bottom", "at": 2}
+    ]
+   },
+   "en": [
+    "It has no skin to feel heat.",
+    "It uses this tiny chip, with 3 legs.",
+    "The middle leg gives out a VOLTAGE."
+   ],
+   "ml": [
+    "അതിന് ചൂട് അറിയാൻ തൊലിയില്ല.",
+    "3 കാലുള്ള ഈ ചെറിയ chip ആണ് അത് ഉപയോഗിക്കുന്നത്.",
+    "നടുവിലെ കാൽ ഒരു voltage തരുന്നു."
+   ]
+  },
+  {
+   "heading": "The **secret**",
+   "facts": ["f2", "f6"],
+   "visual": {
+    "type": "compare",
+    "left": {"title": "At 20 °C", "component": {"kind": "lm35", "id": "t3", "space": true}, "points": ["200 mV out"], "at": 2},
+    "right": {"title": "At 30 °C", "component": {"kind": "lm35", "id": "t4", "warm": true}, "points": ["300 mV out"], "at": 2}
+   },
+   "en": [
+    "<short pause> Here's the secret.",
+    "Every degree warmer adds 10 millivolts.",
+    "So 20 degrees gives 200, 30 gives 300."
+   ],
+   "ml": [
+    "<short pause> ഇതാണ് രഹസ്യം.",
+    "ഓരോ degree ചൂട് കൂടുമ്പോഴും 10 millivolt കൂടും.",
+    "അപ്പോൾ 20 degree-ക്ക് 200, 30-ന് 300."
+   ]
+  },
+  {
+   "heading": "Look **inside**",
+   "facts": ["f5"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "lm35", "id": "t5", "xray": true},
+    "symbol": false,
+    "labels": [
+     {"anchor": "die", "text": "Transistors", "side": "right", "at": 0},
+     {"anchor": "vout", "text": "Output", "side": "bottom", "at": 2}
+    ]
+   },
+   "en": [
+    "Inside is a silicon chip with transistors.",
+    "Their voltage changes with temperature,",
+    "and the chip turns that into its output."
+   ],
+   "ml": [
+    "ഉള്ളിൽ transistors ഉള്ള ഒരു silicon chip ഉണ്ട്.",
+    "Temperature മാറുമ്പോൾ അവയുടെ voltage മാറും,",
+    "chip അതിനെ output voltage ആക്കി മാറ്റുന്നു."
+   ]
+  },
+  {
+   "heading": "Read the **room**",
+   "facts": ["f2", "f6"],
+   "visual": {
+    "type": "component",
+    "component": {"kind": "lm35", "id": "t6"},
+    "symbol": false,
+    "labels": [
+     {"anchor": "vout", "text": "250 mV", "side": "bottom", "at": 0},
+     {"anchor": "face", "text": "25 °C room", "side": "right", "at": 2}
+    ]
+   },
+   "en": [
+    "Say the middle leg shows 250 millivolts.",
+    "Divide by 10,",
+    "and the room is 25 degrees."
+   ],
+   "ml": [
+    "നടുവിലെ കാലിൽ 250 millivolt ഉണ്ടെന്ന് വെക്കൂ.",
+    "10 കൊണ്ട് ഹരിക്കൂ,",
+    "റൂം 25 degree ആണ്."
+   ]
+  },
+  {
+   "heading": "Build a **smart fan**",
+   "facts": ["f4", "f7"],
+   "visual": {
+    "type": "parts",
+    "parts": [
+     {"component": {"kind": "lm35", "id": "t7", "warm": true}, "name": "Sensor", "at": 0},
+     {"component": {"kind": "arduino_uno", "id": "a1"}, "name": "Arduino Uno", "at": 0},
+     {"component": {"kind": "desk_fan", "id": "fan2", "on": true}, "name": "Fan", "at": 1}
+    ]
+   },
+   "en": [
+    "Now an Arduino reads that voltage.",
+    "Above 30 degrees? The fan switches ON.",
+    "Cooler again? The fan switches off."
+   ],
+   "ml": [
+    "ഇനി ഒരു Arduino ആ voltage വായിക്കുന്നു.",
+    "30 degree കടന്നോ? Fan on ആകും.",
+    "ചൂട് കുറഞ്ഞോ? Fan off ആകും."
+   ]
+  },
+  {
+   "heading": "Mystery **solved**",
+   "facts": ["f2", "f7"],
+   "visual": {
+    "type": "takeaway",
+    "text": "More heat, **more voltage**. That's how it knows."
+   },
+   "en": [
+    "So how does the fan know?",
+    "Heat raises the sensor's voltage,",
+    "and the Arduino reads it."
+   ],
+   "ml": [
+    "അപ്പോൾ fan എങ്ങനെ അറിയുന്നു?",
+    "ചൂട് sensor-ന്റെ voltage കൂട്ടുന്നു,",
+    "Arduino അത് വായിക്കുന്നു."
+   ]
+  },
+  {
+   "heading": "Up next",
+   "visual": {
+    "type": "outro",
+    "next": "Why do corridor lights switch on **when you walk in**?",
+    "cta_at": 2
+   },
+   "en": [
+    "Next: why do corridor lights",
+    "switch on when you walk in?",
+    "Follow Electropy and learn electronics from zero."
+   ],
+   "ml": [
+    "അടുത്തത്: നമ്മൾ നടന്നു വരുമ്പോൾ",
+    "corridor light എന്തുകൊണ്ട് on ആകുന്നു?",
+    "Follow ചെയ്യൂ, Electropy Malayalam. Electronics zero-യിൽ നിന്ന് പഠിക്കാം."
+   ]
+  }
+ ],
+ "thumbnail": {
+  "tag": "Sensors",
+  "pre": "It has no skin",
+  "title": "So how does it feel heat?",
+  "subtitle": "Temperature sensor explained",
+  "hero": [
+   {"kind": "lm35", "id": "t1", "warm": true},
+   {"kind": "desk_fan", "id": "fan1", "on": true}
+  ]
+ },
+ "caption": {
+  "en": "How does a smart fan know the room is hot? 🤔\n\nA tiny LM35 sensor gives out 10 millivolts for every degree Celsius. 250 mV means a 25 °C room, and an Arduino that reads it can switch the fan on above 30 °C.\n\nSave this before you build your first smart fan.\nChapter 43 of learning electronics from zero",
+  "ml": "ഒരു smart fan റൂം ചൂടാണെന്ന് എങ്ങനെ അറിയുന്നു? 🤔\n\nചെറിയ LM35 sensor ഓരോ degree Celsius-നും 10 millivolt തരുന്നു. 250 mV എന്നാൽ 25 °C റൂം; അത് വായിക്കുന്ന Arduino-ക്ക് 30 °C കടന്നാൽ fan on ആക്കാം.\n\nആദ്യ smart fan ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 43 of learning electronics from zero"
+ },
+ "hashtags": {
+  "en": ["#electronics", "#arduino", "#learnelectronics", "#temperaturesensor", "#electropy"],
+  "ml": ["#electronicsmalayalam", "#malayalam", "#arduino", "#temperaturesensor", "#electropy"]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {"where": "scene 5 (visual, non-blocking)", "problem": "The hand is drawn in front with the reflected ray reaching the receiver, but the module's obstacle LED is off (detect not set). Scene 6 then shows the same setup with the LED lit. This reads as a small inconsistency, though it can pass as 'below threshold'.", "fix": "Optional: set \"detect\": true on m2, or leave as is."},
+  {"where": "scene 2 (visual, non-blocking)", "problem": "The 'Infrared light' label's leader line runs across the basin rim and through the dashed arcs. It is readable, and no labels overlap.", "fix": "Optional: no change needed."},
+  {"where": "fact f7 (note, non-blocking)", "problem": "Only how2electronics shows the Arduino switching an LED from the sensor's LOW output. The SunFounder Arduino lesson only does digitalRead and prints to serial. digitalRead is backed by both sources; switching an LED from a digital input is trivial, standard Arduino behaviour.", "fix": "Optional: leave as is, or add a second source that drives an LED."}
+ ],
+ "checked_sources": [
+  "https://howeverythingworks.org/?p=1045",
+  "https://stories.oras.com/en/psd-sensors-the-power-behind-touchless-faucets",
+  "https://science.nasa.gov/ems/07_infraredwaves",
+  "https://livescience.com/50260-infrared-radiation.html",
+  "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/08-component_ir_obstacle.html",
+  "https://microcontrollerslab.com/infrared-sensor-interfacing-arduino/",
+  "https://leap-tardate-com.netlify.app/electronics101/ir/fc-51-sensor-module",
+  "https://how2electronics.com/how-to-use-ir-sensor-module-with-arduino-simple-guide/",
+  "https://docs.sunfounder.com/projects/umsk/en/latest/02_arduino/uno_lesson08_ir_obstacle_avoidance.html"
+ ]
+}

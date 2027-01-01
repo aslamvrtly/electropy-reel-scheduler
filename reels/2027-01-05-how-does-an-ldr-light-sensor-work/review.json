@@ -1,0 +1,25 @@
+{
+ "reviewer": "independent-agent",
+ "verdict": "pass",
+ "issues": [
+  {
+   "where": "scene 5 (non-blocking suggestion)",
+   "problem": "Line 0 says 'Add a resistor, and light becomes voltage' but the parts row shows only LDR, Arduino Uno and LED, so no resistor is on screen when it is mentioned. This is not false (f7 backs the divider), only a small voice/visual gap.",
+   "fix": "Optional: add a resistor part (e.g. 10 kΩ) to the parts row at line 0, or keep as is."
+  }
+ ],
+ "notes": "All claims checked against sources. f1: Wikipedia, EEPower, SparkFun confirm resistance falls as light rises. f2: Wikipedia (nightlights, streetlights), HyperPhysics (security lights turn on at night), EEPower (night lights), Electronics Tutorials (street lights on/off). f3: Electronics Tutorials and ElectronicsForU (zig-zag CdS on ceramic substrate), EEPower (interleaving comb electrodes, transparent plastic encapsulation), GL5528 datasheet (epoxy encapsulated), SparkFun (not polarized). f4: HyperPhysics (1 megohm range, drops to a few hundred ohms), GL5528 (dark 1.0 MOhm min), Wikipedia (several MOhm / few hundred ohms), Electronics Notes (several megohms / few hundred ohms) - '1 megaohm or more' and 'few hundred ohms' are supported. f5: Wikipedia, EEPower, ElectronicsForU, Electronics Notes (photons move electrons to conduction band, more carriers, lower resistance). f6: EEPower (IEC circled resistor with arrows), Electronics Notes (arrows). f7: SparkFun (divider to A0, LED on below threshold), AllAboutCircuits (divider output to analog pin, LEDs on below 150), SunFounder (divider output on A0, LED on when dark). f8: Arduino docs (Uno 10-bit ADC maps 0 to 5 V into 0 to 1023), SparkFun. Malayalam matches English line by line (same line counts, same numbers) and reads as natural Kerala Malayalam with English tech terms. Hook is true and paid off in scene 6. Stills (en + ml) checked: frame0 shows lamp + dark LDR with hook caption, nothing cut off; LDR drawing (CdS serpentine between interleaved electrodes, two unpolarized legs) and circled-resistor-with-arrows symbol are correct; no text below y=1400 other than subtitles; no overlaps. No mains voltage involved. verify.py --no-review: OK (only warning: review.json missing, now written).",
+ "checked_sources": [
+  "https://en.wikipedia.org/wiki/Photocells",
+  "https://eepower.com/resistor-guide/resistor-types/photo-resistor/",
+  "https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/circuit-1c-photoresistor",
+  "https://hyperphysics.gsu.edu/hbase/Electronic/ligdet.html",
+  "https://www.electronics-tutorials.ws/io/io_4.html",
+  "https://www.electronicsforu.com/technology-trends/learn-electronics/ldr-working-circuit",
+  "https://www.electronics-notes.com/articles/electronic_components/resistors/light-dependent-resistor-ldr.php",
+  "https://www.digikey.sg/htmldatasheets/production/2014143/0/0/1/gl5528.html",
+  "https://www.allaboutcircuits.com/projects/an-arduino-controlled-light-sensor/",
+  "https://docs.sunfounder.com/projects/summary-of-fun-projects/en/latest/arduino/night_light.html",
+  "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/raw/"
+ ]
+}
