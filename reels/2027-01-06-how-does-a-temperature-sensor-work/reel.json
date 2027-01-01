@@ -81,12 +81,31 @@
  "scenes": [
   {
    "heading": "It **feels** the heat?",
-   "facts": ["f1", "f7"],
+   "facts": [
+    "f1",
+    "f7"
+   ],
    "visual": {
     "type": "parts",
     "parts": [
-     {"component": {"kind": "desk_fan", "id": "fan1", "on": true}, "name": "Fan", "at": 0},
-     {"component": {"kind": "lm35", "id": "t1", "warm": true}, "name": "Sensor", "at": 0}
+     {
+      "component": {
+       "kind": "desk_fan",
+       "id": "fan1",
+       "on": true
+      },
+      "name": "Fan",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "lm35",
+       "id": "t1",
+       "warm": true
+      },
+      "name": "Sensor",
+      "at": 0
+     }
     ]
    },
    "en": [
@@ -100,15 +119,37 @@
   },
   {
    "heading": "Meet the **sensor**",
-   "facts": ["f1", "f3", "f4"],
+   "facts": [
+    "f1",
+    "f3",
+    "f4"
+   ],
    "visual": {
     "type": "component",
-    "component": {"kind": "lm35", "id": "t2"},
+    "component": {
+     "kind": "lm35",
+     "id": "t2"
+    },
     "symbol": false,
     "labels": [
-     {"anchor": "vs", "text": "Power +", "side": "left", "at": 1},
-     {"anchor": "gnd", "text": "Ground", "side": "right", "at": 1},
-     {"anchor": "vout", "text": "Output", "side": "bottom", "at": 2}
+     {
+      "anchor": "vs",
+      "text": "Power +",
+      "side": "left",
+      "at": 1
+     },
+     {
+      "anchor": "vout",
+      "text": "Output",
+      "side": "bottom",
+      "at": 2
+     },
+     {
+      "anchor": "gnd",
+      "text": "Ground",
+      "side": "right",
+      "at": 1
+     }
     ]
    },
    "en": [
@@ -124,11 +165,36 @@
   },
   {
    "heading": "The **secret**",
-   "facts": ["f2", "f6"],
+   "facts": [
+    "f2",
+    "f6"
+   ],
    "visual": {
     "type": "compare",
-    "left": {"title": "At 20 °C", "component": {"kind": "lm35", "id": "t3", "space": true}, "points": ["200 mV out"], "at": 2},
-    "right": {"title": "At 30 °C", "component": {"kind": "lm35", "id": "t4", "warm": true}, "points": ["300 mV out"], "at": 2}
+    "left": {
+     "title": "At 20 °C",
+     "component": {
+      "kind": "lm35",
+      "id": "t3",
+      "space": true
+     },
+     "points": [
+      "200 mV out"
+     ],
+     "at": 2
+    },
+    "right": {
+     "title": "At 30 °C",
+     "component": {
+      "kind": "lm35",
+      "id": "t4",
+      "warm": true
+     },
+     "points": [
+      "300 mV out"
+     ],
+     "at": 2
+    }
    },
    "en": [
     "<short pause> Here's the secret.",
@@ -143,14 +209,30 @@
   },
   {
    "heading": "Look **inside**",
-   "facts": ["f5"],
+   "facts": [
+    "f5"
+   ],
    "visual": {
     "type": "component",
-    "component": {"kind": "lm35", "id": "t5", "xray": true},
+    "component": {
+     "kind": "lm35",
+     "id": "t5",
+     "xray": true
+    },
     "symbol": false,
     "labels": [
-     {"anchor": "die", "text": "Transistors", "side": "right", "at": 0},
-     {"anchor": "vout", "text": "Output", "side": "bottom", "at": 2}
+     {
+      "anchor": "die",
+      "text": "Transistors",
+      "side": "right",
+      "at": 0
+     },
+     {
+      "anchor": "vout",
+      "text": "Output",
+      "side": "bottom",
+      "at": 2
+     }
     ]
    },
    "en": [
@@ -166,14 +248,30 @@
   },
   {
    "heading": "Read the **room**",
-   "facts": ["f2", "f6"],
+   "facts": [
+    "f2",
+    "f6"
+   ],
    "visual": {
     "type": "component",
-    "component": {"kind": "lm35", "id": "t6"},
+    "component": {
+     "kind": "lm35",
+     "id": "t6"
+    },
     "symbol": false,
     "labels": [
-     {"anchor": "vout", "text": "250 mV", "side": "bottom", "at": 0},
-     {"anchor": "face", "text": "25 °C room", "side": "right", "at": 2}
+     {
+      "anchor": "vout",
+      "text": "250 mV",
+      "side": "bottom",
+      "at": 0
+     },
+     {
+      "anchor": "face",
+      "text": "25 °C room",
+      "side": "right",
+      "at": 2
+     }
     ]
    },
    "en": [
@@ -189,13 +287,39 @@
   },
   {
    "heading": "Build a **smart fan**",
-   "facts": ["f4", "f7"],
+   "facts": [
+    "f4",
+    "f7"
+   ],
    "visual": {
     "type": "parts",
     "parts": [
-     {"component": {"kind": "lm35", "id": "t7", "warm": true}, "name": "Sensor", "at": 0},
-     {"component": {"kind": "arduino_uno", "id": "a1"}, "name": "Arduino Uno", "at": 0},
-     {"component": {"kind": "desk_fan", "id": "fan2", "on": true}, "name": "Fan", "at": 1}
+     {
+      "component": {
+       "kind": "lm35",
+       "id": "t7",
+       "warm": true
+      },
+      "name": "Sensor",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "arduino_uno",
+       "id": "a1"
+      },
+      "name": "Arduino Uno",
+      "at": 0
+     },
+     {
+      "component": {
+       "kind": "desk_fan",
+       "id": "fan2",
+       "on": true
+      },
+      "name": "Fan",
+      "at": 1
+     }
     ]
    },
    "en": [
@@ -211,7 +335,10 @@
   },
   {
    "heading": "Mystery **solved**",
-   "facts": ["f2", "f7"],
+   "facts": [
+    "f2",
+    "f7"
+   ],
    "visual": {
     "type": "takeaway",
     "text": "More heat, **more voltage**. That's how it knows."
@@ -252,8 +379,16 @@
   "title": "So how does it feel heat?",
   "subtitle": "Temperature sensor explained",
   "hero": [
-   {"kind": "lm35", "id": "t1", "warm": true},
-   {"kind": "desk_fan", "id": "fan1", "on": true}
+   {
+    "kind": "lm35",
+    "id": "t1",
+    "warm": true
+   },
+   {
+    "kind": "desk_fan",
+    "id": "fan1",
+    "on": true
+   }
   ]
  },
  "caption": {
@@ -261,7 +396,19 @@
   "ml": "ഒരു smart fan റൂം ചൂടാണെന്ന് എങ്ങനെ അറിയുന്നു? 🤔\n\nചെറിയ LM35 sensor ഓരോ degree Celsius-നും 10 millivolt തരുന്നു. 250 mV എന്നാൽ 25 °C റൂം; അത് വായിക്കുന്ന Arduino-ക്ക് 30 °C കടന്നാൽ fan on ആക്കാം.\n\nആദ്യ smart fan ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഇത് save ചെയ്തു വെക്കൂ.\nChapter 43 of learning electronics from zero"
  },
  "hashtags": {
-  "en": ["#electronics", "#arduino", "#learnelectronics", "#temperaturesensor", "#electropy"],
-  "ml": ["#electronicsmalayalam", "#malayalam", "#arduino", "#temperaturesensor", "#electropy"]
+  "en": [
+   "#electronics",
+   "#arduino",
+   "#learnelectronics",
+   "#temperaturesensor",
+   "#electropy"
+  ],
+  "ml": [
+   "#electronicsmalayalam",
+   "#malayalam",
+   "#arduino",
+   "#temperaturesensor",
+   "#electropy"
+  ]
  }
 }
