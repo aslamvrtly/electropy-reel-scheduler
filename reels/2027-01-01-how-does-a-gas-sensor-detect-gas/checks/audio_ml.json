@@ -1,0 +1,48 @@
+{
+ "verdict": "fail",
+ "issues": [
+  {
+   "severity": "error",
+   "where": "8.3",
+   "problem": "The channel name 'Electropy' is mispronounced as 'Electropay' (ഇലക്ട്രോപേ) instead of 'Electro-pie' (ഇലക്ട്രോപൈ).",
+   "fix": "Re-generate or phoneticize 'Electropy' as 'ഇലക്ട്രോപൈ' so the brand name is pronounced correctly."
+  },
+  {
+   "severity": "warning",
+   "where": "5.2",
+   "problem": "'Arduino' is pronounced slightly unclearly as 'Aadino' (ആഡിനോ), softening the 'r' and 'u' sounds.",
+   "fix": "Enunciate 'Arduino' more clearly (ആർഡ്വീനോ / ആർഡിനോ)."
+  },
+  {
+   "severity": "warning",
+   "where": "7.3 - 8.1",
+   "problem": "There is almost no pause between the end of line 7.3 ('മുഴക്കുന്നു.') and the start of line 8.1 ('അടുത്തത്:'), making the transition feel rushed.",
+   "fix": "Add a brief pause before 'അടുത്തത്:' to separate the summary from the next-episode teaser."
+  }
+ ],
+ "ok": false,
+ "model": [
+  "gemini-flash-latest",
+  "gemini-pro-latest",
+  "gemini-4-argon",
+  "gemini-4-carbon",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "gemini-4-helium",
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-transcribe",
+  "gemini-3.1-pro-preview",
+  "gemini-3.1-pro-preview-customtools",
+  "gemini-3-flash-preview",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-omni-1.1-flash",
+  "gemini-omni-1.2-flash",
+  "gemini-omni-flash-preview",
+  "gemini-helium",
+  "gemini-transcribe-1"
+ ]
+}
