@@ -3,9 +3,15 @@
  "issues": [
   {
    "severity": "warning",
-   "where": "01:02",
-   "problem": "There is a sudden burst of digital static/noise right after the final word 'zero'.",
-   "fix": "Trim the audio to remove the static burst at the end of the recording."
+   "where": "8.3 (00:53-00:54, after \"zero\")",
+   "problem": "There is a brief abrupt static/pop audio artifact immediately after the final word \"zero\".",
+   "fix": "Trim the tail end of the audio cleanly right after \"zero\" ends."
+  },
+  {
+   "severity": "warning",
+   "where": "6.1-6.5",
+   "problem": "The pacing during the LPG safety warning is noticeably brisk, which may give learners slightly less time to absorb the instructions.",
+   "fix": "Add slightly longer pauses between the safety warning sentences."
   }
  ],
  "ok": true,
