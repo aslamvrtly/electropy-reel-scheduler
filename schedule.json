@@ -309,7 +309,7 @@
    "date": "2026-12-23",
    "topic": "Using Buttons and Multiple LEDs with Arduino",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 39
   },
   {
@@ -317,7 +317,7 @@
    "date": "2026-12-24",
    "topic": "Understanding Arduino Programming – Variables, Conditions and Loops",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 40
   },
   {
@@ -325,7 +325,7 @@
    "date": "2026-12-25",
    "topic": "What is a Sensor?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 41
   },
   {
@@ -333,7 +333,7 @@
    "date": "2026-12-26",
    "topic": "How Does an LDR Light Sensor Work?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 42
   },
   {
@@ -341,7 +341,7 @@
    "date": "2026-12-27",
    "topic": "How Does a Temperature Sensor Work?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 43
   },
   {
@@ -349,7 +349,7 @@
    "date": "2026-12-28",
    "topic": "How Does a PIR Motion Sensor Work?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 44
   },
   {
@@ -357,7 +357,7 @@
    "date": "2026-12-29",
    "topic": "How Does an Ultrasonic Sensor Measure Distance?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 45
   },
   {
@@ -365,7 +365,7 @@
    "date": "2026-12-30",
    "topic": "How Does an IR Sensor Work?",
    "post_time": "19:00",
-   "status": "",
+   "status": "Uploaded",
    "chapter": 46
   },
   {
@@ -801,5 +801,5 @@
    "chapter": 100
   }
  ],
- "synced_at": "2027-01-01T03:26:17+00:00"
+ "synced_at": "2027-01-02T03:00:08+00:00"
 }
